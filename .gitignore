@@ -20,6 +20,8 @@ dist/
 
 # ===== Keil/IAR 编译产物 =====
 *.uvguix.*
+JLinkLog.txt
+JLinkSettings.ini
 *.dep
 *.map
 *.hex

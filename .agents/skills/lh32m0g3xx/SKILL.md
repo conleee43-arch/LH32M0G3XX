@@ -27,7 +27,7 @@ description: >-
 1. **上电 IWDG 与低功耗防锁死**：IWDG 上电默认使能且约 **20 秒复位**，`main()` 第一条有效语句必须是 `LHL_IWDG_Stop()` 或显式喂狗；涉及 `DeepSleep`/`Shutdown` 时，最开头须保留 `LHL_Delay_uS(1000000)` 防止烧录口锁死。
 2. **库隔离与头文件唯一入口**：应用层（`main.c`、`lh32m0xx_it.c`）统一 `#include "lh32m0xx_lhl.h"`；严禁混用 STM32 HAL/SPL 符号；**永不修改 `Drivers/LHL/**` 与 `Device/**`**（SDK Bug 一律在应用层绕行）。
 3. **工程结构与编码**：新工程使用 `tools/New-ExampleFromTemplate.ps1` 基于 `Template_Minimal` 生成，标准三件套为 `lh32m0xx_lhl.h` + `main.c` + `lh32m0xx_it.c`，一律 **UTF-8 无 BOM**。`printf` 重定向宏是 **`LHL_UART_PRINTF`**（非 `USE_LHL_PRINTF`），且 Keil 须开启 `Use MicroLIB`。
-4. **严禁踩中 SDK 缺陷与断链符号**：禁止调用 `.h` 有声明但 `.c` 未实现的函数（如 `LHL_UART_FlushData`、`LHL_LPTIM_PWM_Init`、`LHL_SPI_Transmit`、`LHL_I2C_Config`、`LHL_DMA_SGAInit`）及致命/严重缺陷路径（如裸调 `LHL_EEPROM_Init`、多字调 `LHL_FLASH_Program`、`LHL_ADC_GetPending`、`pMIO`、`ADC_InitTypeDef.Reference` 误填 V 而非 mV）。完整黑名单与绕行方案见 [sdk-errata-and-blocklist.md](./references/sdk-errata-and-blocklist.md)。
+4. **严禁踩中 SDK 缺陷与断链符号**：禁止调用 `.h` 有声明但 `.c` 未实现的函数（如 `LHL_UART_FlushData`、`LHL_LPTIM_PWM_Init`、`LHL_SPI_Transmit`、`LHL_I2C_Config`、`LHL_DMA_SGAInit`）及致命/严重缺陷路径（如裸调 `LHL_EEPROM_Init`、多字调 `LHL_FLASH_Program`、`LHL_ADC_GetPending`、`pMIO`、`ADC_InitTypeDef.Reference` 单位混用（`GetTemperature` 须 mV、`GetVoltage` 按 V，不可混用））。完整黑名单与绕行方案见 [sdk-errata-and-blocklist.md](./references/sdk-errata-and-blocklist.md)。
 5. **中断与共享向量纪律**：IRQHandler 名称必须与启动文件逐字符一致——注意 **`QSPI_IRQHandlern`**（Keil 版末尾带 `n`，IAR 版无 `n`）、**`DMA1_CH2_3_IRQHandler`**（枚举为 `DMA1_CH2_CH3_IRQn`）、`TIM5_IRQHandler`（对应 `BTIMER_0`）、`TIM6_IRQHandler`（对应 `BTIMER_1`）。共享中断（`EXTI0_1`/`2_3`/`4_7`、`DMA1_CH2_3`、`UARTx`）必须先判源再清标志；ISR 共享变量加 `volatile`，ISR 内禁 `LHL_Delay()`/`printf`；调用 `LHL_Delay()` 前必须先调用 `LHL_SysTick_Init()`。
 6. **依赖链初始化顺序**：
    - 基础链：`[低功耗软延时]` → `IWDG` 处理 → `SystemClock_Config()` → `GPIO`/`UART`
@@ -49,7 +49,7 @@ description: >-
 
 | 资源 | 用途 |
 |---|---|
-| [sdk-errata-and-blocklist.md](./references/sdk-errata-and-blocklist.md) | 2 项致命 Bug、13 项严重源码 Bug、13 个断链禁用符号、拼写陷阱与症状速查 |
+| [sdk-errata-and-blocklist.md](./references/sdk-errata-and-blocklist.md) | 2 项致命 Bug、严重源码 Bug、断链禁用符号、拼写陷阱、症状速查与七遍复核增补 |
 | [docs-and-examples-map.md](./references/docs-and-examples-map.md) | `docs/` 参考文档与手册、`Example/LH32M0G3x/`、`FreeRTOS`/`IAP` 具体例程路由索引 |
 | [hardware-and-analog-notes.md](./references/hardware-and-analog-notes.md) | 封装/SWD/默认脚位、ADC/IEXC/RTD、DAC 电压与 4-20mA/HART、低功耗/RS485 核对项 |
 | [keil-build-and-toolchain.md](./references/keil-build-and-toolchain.md) | 工程布局规律、`New-ExampleFromTemplate.ps1`、`.uvprojx` 补文件、Keil 编译与 `CleanTarget.bat` |

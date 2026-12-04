@@ -188,7 +188,7 @@ if ($sourceFiles.Count -eq 0) {
 $patternRules = @(
     # Unimplemented / commented-out symbols in LHL V4.0.0
     @{ Sev = 'ERROR'; Id = 'UNIMPL-UART-FLUSH'; Pat = '\bLHL_UART_FlushData\s*\('; Msg = 'LHL_UART_FlushData() is declared in .h but commented out in .c (linker error).'; Fix = 'Drain RX with: while (pUARTx->LSR & UART_FLAG_DR) { (void)LHL_UART_ReadData(pUARTx); }' },
-    @{ Sev = 'ERROR'; Id = 'UNIMPL-ADC-MV'; Pat = '\bLHL_ADC_GetmVoltage\s*\('; Msg = 'LHL_ADC_GetmVoltage() is not implemented in .c.'; Fix = 'Use LHL_ADC_GetVoltage() with Reference in mV.' },
+    @{ Sev = 'ERROR'; Id = 'UNIMPL-ADC-MV'; Pat = '\bLHL_ADC_GetmVoltage\s*\('; Msg = 'LHL_ADC_GetmVoltage() is not implemented in .c.'; Fix = 'Use LHL_ADC_GetVoltage() (Reference in V returns V, in mV returns mV; do not share Reference with LHL_ADC_GetTemperature() which requires mV).' },
     @{ Sev = 'ERROR'; Id = 'UNIMPL-ADC-SEQ0'; Pat = '\bLHL_ADC_ChannelSequencer0Init\s*\('; Msg = 'LHL_ADC_ChannelSequencer0Init() is deprecated/unimplemented.'; Fix = 'Use LHL_ADC_SingleChannelSequencerInit() or DualChannelSequencerInit().' },
     @{ Sev = 'ERROR'; Id = 'UNIMPL-DMA-SGA'; Pat = '\bLHL_DMA_SGAInit\s*\('; Msg = 'LHL_DMA_SGAInit() is commented out in .c (linker error).'; Fix = 'Use LHL_DMA_Init() with Mode = DMA_SCATTER_GATHER_MODE.' },
     @{ Sev = 'ERROR'; Id = 'UNIMPL-SPI-TXRX'; Pat = '\bLHL_SPI_(Transmit|Receive)\s*\('; Msg = 'LHL_SPI_Transmit()/Receive() are unimplemented in .c (linker error).'; Fix = 'Use LHL_SPI_TransmitReceive() or SPI_FLAG_TXE/RXNE polling.' },
@@ -204,8 +204,8 @@ $patternRules = @(
     @{ Sev = 'ERROR'; Id = 'UNIMPL-MIO-FLEXIO'; Pat = '\b(MIO_SetShifterConfig|MIO_SetTimerConfig|MIO_GetShifterBufferAddress|MIO_RegisterHandleIRQ|MIO_UnregisterHandleIRQ|MIO_SetPinConfig)\s*\('; Msg = 'Old FlexIO-style MIO_* API is unimplemented in .c (linker error).'; Fix = 'Use LHL_MIO_* APIs or MIO->... registers.' },
     @{ Sev = 'ERROR'; Id = 'UNIMPL-SDK-COMMON'; Pat = '\b(SDK_Malloc|SDK_Free|SDK_DelayAtLeastUs)\s*\('; Msg = 'sdk_mio_common.h helper has no .c implementation.'; Fix = 'Use LHL_Delay_uS() instead of SDK_DelayAtLeastUs().' },
     @{ Sev = 'ERROR'; Id = 'UNIMPL-OWI-FUNC'; Pat = '\bLHL_OWI_\w+\s*\('; Msg = 'No LHL_OWI_* functions exist (lh32m0g3x_owi.c is absent).'; Fix = 'Use GPIO open-drain bit-banging for 1-Wire sensors or pOWI registers.' },
-    @{ Sev = 'ERROR'; Id = 'UNIMPL-GPIO-SPEED'; Pat = '\bGPIO_Speed_(2|25|50|100)MHz\b'; Msg = 'GPIO_Speed_* macros reference undefined symbols and fail compilation.'; Fix = 'Use GPIO_InitTypeDef.Current = GPIO_CURRENT_4mA/8mA/16mA/32mA.' },
-    @{ Sev = 'ERROR'; Id = 'UNIMPL-GPIO-PIN'; Pat = '\bGPIO_PIN_([89]|1[0-5]|All)\b'; Msg = 'GPIO_PIN_8~15/All are invalid for 8-bit Port0/1/2 and cause UB shift.'; Fix = 'Use GPIO_PIN_0 ~ GPIO_PIN_7.' },
+    @{ Sev = 'ERROR'; Id = 'UNIMPL-GPIO-SPEED'; Pat = '\bGPIO_Speed_(2|25|50|100)MHz\b'; Msg = 'GPIO_Speed_* legacy macros (gpio.h:44-47) expand to undefined GPIO_*_Speed symbols and fail compilation.'; Fix = 'Use GPIO_InitTypeDef.Current = GPIO_CURRENT_2mA/4mA/8mA/16mA.' },
+    @{ Sev = 'WARNING'; Id = 'UNIMPL-GPIO-PIN'; Pat = '\bGPIO_PIN_([89]|1[0-5]|All)\b'; Msg = 'GPIO_PIN_8~15/All are defined in gpio.h:108-116, but LH32M0G3x ports have no physical pins 8~15 and LHL_GPIO_Init() shifts pinpos*4 >= 32 (UB).'; Fix = 'Use GPIO_PIN_0 ~ GPIO_PIN_7.' },
 
     # Fatal / Severe SDK Bugs
     @{ Sev = 'ERROR'; Id = 'BUG-FLASH-PROG'; Pat = '\bLHL_FLASH_Program\s*\('; Msg = 'LHL_FLASH_Program() clears PROGRAM_EN and re-enables IRQs inside wait loop (fails for Size > 1).'; Fix = 'Use FLASH_ProgramWords_Safe() wrapping LHL_FLASH_ProgramWord() (see docs/27_LH32M0G_FLASH.md).' },
@@ -215,9 +215,12 @@ $patternRules = @(
     @{ Sev = 'ERROR'; Id = 'BUG-BTIM-STOP'; Pat = '\bLHL_BTIM_Stop\s*\(\s*BTIMER\s*\)'; Msg = 'LHL_BTIM_Stop(BTIMER) uses %= instead of &= and cannot stop BTIMER_1.'; Fix = 'Call LHL_BTIM_Stop(BTIMER_0); LHL_BTIM_Stop(BTIMER_1); separately.' },
     @{ Sev = 'ERROR'; Id = 'BUG-BTIM-PEND'; Pat = '\bLHL_BTIM_GetPending\s*\(\s*BTIMER\s*\)'; Msg = 'LHL_BTIM_GetPending(BTIMER) reads TFLG_0 instead of TFLG_1.'; Fix = 'Pass BTIMER_1 in chained-mode ISR.' },
     @{ Sev = 'ERROR'; Id = 'BUG-PMIO-PTR'; Pat = '\bpMIO\b'; Msg = 'pMIO in lh32m0g3x.h casts to deleted MIO_TypeDef and fails compilation.'; Fix = 'Use MIO (defined in lh32m0g3x_mio.h).' },
-    @{ Sev = 'ERROR'; Id = 'BUG-SPI-ITOR'; Pat = '\bLHL_SPI_ITConfig\s*\([^;\)]*\|'; Msg = 'LHL_SPI_ITConfig() uses == instead of &; bitwise OR loses RXNE/other flags.'; Fix = 'Call LHL_SPI_ITConfig() separately for each SPI_IT_* source.' },
+    @{ Sev = 'ERROR'; Id = 'BUG-SPI-ITOR'; Pat = '\bLHL_SPI_ITConfig\s*\([^;\)]*\|'; Msg = 'LHL_SPI_ITConfig() decodes a single encoded byte (itpos = SPI_IT >> 4); bitwise OR loses RXNE/other flags.'; Fix = 'Call LHL_SPI_ITConfig() separately for each SPI_IT_* source.' },
     @{ Sev = 'ERROR'; Id = 'BUG-RCC-CAL32M'; Pat = '\bLHL_RCC_CalibrateHSI\s*\([^;\)]*32000000'; Msg = 'LHL_RCC_CalibrateHSI(..., 32000000) overflows uint32 multiplication.'; Fix = 'Calibrate at 16 MHz (HSI/2) or scale both arguments to <= 16000000.' },
     @{ Sev = 'ERROR'; Id = 'BUG-MACL-ADDR'; Pat = '\bADDR_MACL_\w+\b'; Msg = 'ADDR_MACL_* (0x400234xx) at end of lh32m0g3x.h is wrong/obsolete.'; Fix = 'Use pMACL / MACL_BASE (0x40024000).' },
+    @{ Sev = 'ERROR'; Id = 'BUG-GPIO-INTSEL'; Pat = '\bpGPIO[0-4]\s*->\s*INT_SEL\b'; Msg = 'GPIO_TypeDef.INT_SEL has wrong offset 0x3C (manual is 0x13C).'; Fix = 'Use pINT_SEL->INT_SEL (INT_SEL_ADDR = 0x4001093C) instead.' },
+    @{ Sev = 'WARNING'; Id = 'BUG-GPIO-SMT-RESET'; Pat = '\bGPIO_SMT_RESET\b'; Msg = 'GPIO_SMT_RESET is 0 in lh32m0g3x.h (manual reset value is 0xFF); writing it disables all 8 Schmitt triggers.'; Fix = 'Use 0xFFU when resetting pGPIOx->SMT.' },
+    @{ Sev = 'WARNING'; Id = 'BUG-DMA-COPYTCD'; Pat = '\bLHL_DMA_CopyTCD\s*\('; Msg = 'LHL_DMA_CopyTCD() writes CSR before BITER; unsafe with Auto_Start / Scatter-Gather.'; Fix = 'Write BITER before CSR (with START last), or avoid SG + Auto_Start.' },
     @{ Sev = 'WARNING'; Id = 'BUG-RCC-FREQ'; Pat = '\bLHL_RCC_Get(SystemClock|Clocks)Freq\s*\('; Msg = 'LHL_RCC_GetSystemClockFreq/GetClocksFreq miss >> RCC_CFGR_SWS_Pos for HSE/LSI/LSE.'; Fix = 'Use SystemCoreClockUpdate() + LHL_RCC_GetHCLKFreq()/GetPCLK1Freq()/GetPCLK2Freq().' },
     @{ Sev = 'WARNING'; Id = 'BUG-MCAL-DEMO'; Pat = '\bMACL_[su][if]mula0a1\s*\('; Msg = 'SDK MACL_*mul* functions do not enable MCALEN clock, lack volatile, and only printf.'; Fix = 'Use register wrapper in docs/30_LH32M0G_MCAL.md.' },
 
@@ -264,7 +267,7 @@ foreach ($file in $sourceFiles) {
     if ($stripped -match '\bLHL_XLINK_Init\b' -and $stripped -match '\bXLINK0_OUTPUT_LPTIM2_CL\b') {
         $m = [regex]::Match($stripped, '\bXLINK0_OUTPUT_LPTIM2_CL\b')
         $line = Get-LineNumberAtIndex -Text $stripped -Index $m.Index
-        Add-Finding -Severity 'ERROR' -RuleId 'BUG-XLINK-LPT2' -File $rel -Line $line -Message 'LHL_XLINK_Init() truncates XLINK0_OUTPUT_LPTIM2_CL (0x0010 & 0x0F -> 0x00) and overwrites ED0.' -Fix 'Write pCROSSLINK->CROSS_LINK0_SEL4 directly (see docs/26_LH32M0G_XLINK.md).'
+        Add-Finding -Severity 'ERROR' -RuleId 'BUG-XLINK-LPT2' -File $rel -Line $line -Message 'LHL_XLINK_Init() truncates XLINK0_OUTPUT_LPTIM2_CL (0x0010 & 0x0F -> 0x00) and overwrites ED0.' -Fix 'Write pCROSSLINK->CROSS_LINK0_SEL4 directly with ((uint32_t)input & 0x1FU) (see docs/26_LH32M0G_XLINK.md).'
     }
 
     # ADC Reference value check (< 50 suggests Volts like 2.5f instead of mV 2500.0f)
@@ -274,8 +277,11 @@ foreach ($file in $sourceFiles) {
         if ($val -gt 0 -and $val -lt 50) {
             $line = Get-LineNumberAtIndex -Text $stripped -Index $rm.Index
             $usesTemp = ($stripped -match '\bLHL_ADC_GetTemperature\b' -or $stripped -match '\bADC1_AINP_TEMPP\b')
-            $sev = if ($usesTemp) { 'ERROR' } else { 'WARNING' }
-            Add-Finding -Severity $sev -RuleId 'BUG-ADC-REF-UNIT' -File $rel -Line $line -Message "ADC Reference=$($rm.Groups[1].Value) looks like Volts; LHL_ADC_GetTemperature() requires mV (e.g. 2500.0f)." -Fix 'Use 2500.0f (mV) for voltage reference, or confirm Rref in Ohms for ratiometric RTD.'
+            if ($usesTemp) {
+                Add-Finding -Severity 'ERROR' -RuleId 'BUG-ADC-REF-UNIT' -File $rel -Line $line -Message "ADC Reference=$($rm.Groups[1].Value) looks like Volts; LHL_ADC_GetTemperature() requires Reference in mV (e.g. 2500.0f)." -Fix 'Use 2500.0f (mV) for LHL_ADC_GetTemperature(); do not share Reference with LHL_ADC_GetVoltage() if it expects V.'
+            } else {
+                Add-Finding -Severity 'WARNING' -RuleId 'BUG-ADC-REF-UNIT' -File $rel -Line $line -Message "ADC Reference=$($rm.Groups[1].Value) is in Volts (LHL_ADC_GetVoltage() returns V; official ADC_Single_Polling passes mV to get mV; LHL_ADC_GetTemperature() requires mV - verify unit consistency and never share across GetVoltage/GetTemperature)." -Fix 'Confirm expected unit: V for LHL_ADC_GetVoltage() in Volts, mV for LHL_ADC_GetTemperature() or mV output, or Rref in Ohms for ratiometric RTD.'
+            }
         }
     }
 }
@@ -306,6 +312,10 @@ foreach ($mf in $mainFiles) {
 
 if (($allCode -match '\bLHL_Delay\s*\(') -and ($allCode -notmatch '\bLHL_SysTick_Init\s*\(')) {
     Add-Finding -Severity 'WARNING' -RuleId 'RULE-SYSTICK' -File '(project)' -Line 0 -Message 'LHL_Delay() is called without LHL_SysTick_Init() in project sources (risk of infinite loop).' -Fix 'Call LHL_SysTick_Init(LHL_TICK_PRIO_LOWEST) and ensure SysTick_Handler calls LHL_IncTick().'
+}
+
+if (($allCode -match '\bLHL_DAC_Init\s*\(') -and ($allCode -notmatch '\bLHL_DAC_Start\s*\(') -and ($allCode -notmatch '\bDAC_CTRL_DAC_EN_Msk\b')) {
+    Add-Finding -Severity 'WARNING' -RuleId 'BUG-DAC-NO-START' -File '(project)' -Line 0 -Message 'LHL_DAC_Init() does not set DAC_EN; call LHL_DAC_Start() to output.' -Fix 'Call LHL_DAC_Start() after LHL_DAC_Init().'
 }
 
 # .uvprojx consistency checks
