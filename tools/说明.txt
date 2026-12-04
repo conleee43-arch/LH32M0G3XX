@@ -1,0 +1,19 @@
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\New-ExampleFromTemplate.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\New-ExampleFromTemplate.ps1 -Name GPIO_2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\New-ExampleFromTemplate.ps1 -Name GPIO_Custo2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name GPIO_2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name LanShi
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name AIN4_AVSS
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name 2CH3WRTD
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name Modbus_RTD
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name RS_485
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 -Name RS485_GPIO
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name 2CH3WRTD_Modbus
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name Flash_Test
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name High_REF3WRTD
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name RTT_JLINK
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name CYX19
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name G314_HART
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name UART_ADC_TIME_DMA
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name UART_Sleep
+powershell -NoProfile -ExecutionPolicy Bypass -File .\New-ExampleFromTemplate.ps1 --Name MIO_TM1622B

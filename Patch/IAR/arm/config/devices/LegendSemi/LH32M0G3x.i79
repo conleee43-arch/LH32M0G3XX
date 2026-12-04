@@ -1,0 +1,28 @@
+[FILEFORMAT]
+rev=1.6
+
+[CHIP]
+name=LH32M0G3x
+endiansupport=le
+thumbsupport=true
+armsupport=false
+fpu=false
+trustzone=false
+
+JTAG=false
+RTCK=false
+SWD=true
+SWO_TraceD0=false
+
+[CORE]
+name=Cortex-M0+
+
+[DDF FILE]
+name=$TOOLKIT_DIR$\config\debugger\LegendSemi\LH32M0G3x.ddf
+
+[LINKER FILE]
+name=$TOOLKIT_DIR$\config\linker\LegendSemi\LH32M0G3x.icf
+
+
+[FLASH LOADER]
+little=$TOOLKIT_DIR$\config\flashloader\LegendSemi\FlashLH32M0G3x.board

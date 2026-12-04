@@ -1,0 +1,2 @@
+TeraTerm 是一款开源的功能强大的串口终端工具，广泛应用于嵌入式开发和测试领域。
+官网地址：https://teratermproject.github.io/index-en.html

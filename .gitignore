@@ -1,0 +1,44 @@
+# ===== 本地工具目录 =====
+.codeartsdoer/
+.security/
+.claude/
+.vscode/
+
+# ===== 压缩包（对应目录已解压，避免仓库臃肿） =====
+*.rar
+
+# ===== Python 编译产物与缓存 =====
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+pytest-cache-files-*/
+.test-temp/
+build/
+dist/
+*.exe
+
+# ===== Keil/IAR 编译产物 =====
+*.uvguix.*
+*.dep
+*.map
+*.hex
+*.bin
+*.axf
+*.o
+*.d
+*.crf
+*.lnp
+*.sct
+*.htm
+*.bak
+Objects/
+Listings/
+Output/
+Debug/
+Release/
+
+# ===== 系统文件 =====
+Thumbs.db
+desktop.ini
+.DS_Store

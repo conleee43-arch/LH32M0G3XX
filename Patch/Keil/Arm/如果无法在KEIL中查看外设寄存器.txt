@@ -1,0 +1,9 @@
+如果无法在KEIL中查看外设寄存器，需要拷贝SFR文件到KEIL的相应路径下。
+
+对于低版本KEIL，可能的路径如下：Keil_v5\ARM\PACK\LegendSemi
+
+对于高版本KEL，可能的路径如下：{USER}\AppData\Local\Arm\Packs\LegendSemi
+
+对于任何版本，都可以打开安装目录下的Keil_v5\TOOLS.INI文件，找到RETPATH，后面的路径就是ARM Packs目录。 
+
+最新版本的SVD和SFR文件附录如下。

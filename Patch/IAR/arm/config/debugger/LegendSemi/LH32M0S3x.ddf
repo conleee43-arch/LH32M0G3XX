@@ -1,0 +1,1457 @@
+/* ==============================================
+    Project: LH32M3C0x
+    Description: IAR EWARM Device Description File Format. 
+    Copyright (c) 2018 LegendSemi, Inc.  All Rights Reserved.
+    This software is proprietary and confidential to LegendSemi, Inc. and
+    its licensors.
+================================================*/
+[Sfr]
+;*-------------*
+;  TIMER2  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "TIMER2_TIMx_CR1",                      "Memory",0x40000000,4,base=16
+sfr = "TIMER2_TIMx_CR1.CEN",                      "Memory",0x40000000,4,base=16,bitRange=0
+sfr = "TIMER2_TIMx_CR1.UDIS",                      "Memory",0x40000000,4,base=16,bitRange=1
+sfr = "TIMER2_TIMx_CR1.URS",                      "Memory",0x40000000,4,base=16,bitRange=2
+sfr = "TIMER2_TIMx_CR1.OPM",                      "Memory",0x40000000,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_CR1.DIR",                      "Memory",0x40000000,4,base=16,bitRange=4
+sfr = "TIMER2_TIMx_CR1.CMS",                      "Memory",0x40000000,4,base=16,bitRange=5-6
+sfr = "TIMER2_TIMx_CR1.ARPE",                      "Memory",0x40000000,4,base=16,bitRange=7
+sfr = "TIMER2_TIMx_CR1.CKD",                      "Memory",0x40000000,4,base=16,bitRange=8-9
+sfr = "TIMER2_TIMx_CR2",                      "Memory",0x40000004,4,base=16
+sfr = "TIMER2_TIMx_CR2.CCDS",                      "Memory",0x40000004,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_CR2.MMS",                      "Memory",0x40000004,4,base=16,bitRange=4-6
+sfr = "TIMER2_TIMx_CR2.TI1S",                      "Memory",0x40000004,4,base=16,bitRange=7
+sfr = "TIMER2_TIMx_SMCR",                      "Memory",0x40000008,4,base=16
+sfr = "TIMER2_TIMx_SMCR.SMS",                      "Memory",0x40000008,4,base=16,bitRange=0-2
+sfr = "TIMER2_TIMx_SMCR.TS",                      "Memory",0x40000008,4,base=16,bitRange=4-6
+sfr = "TIMER2_TIMx_SMCR.MSM",                      "Memory",0x40000008,4,base=16,bitRange=7
+sfr = "TIMER2_TIMx_SMCR.ETF",                      "Memory",0x40000008,4,base=16,bitRange=8-11
+sfr = "TIMER2_TIMx_SMCR.ETPS",                      "Memory",0x40000008,4,base=16,bitRange=12-13
+sfr = "TIMER2_TIMx_SMCR.ECE",                      "Memory",0x40000008,4,base=16,bitRange=14
+sfr = "TIMER2_TIMx_SMCR.ETP",                      "Memory",0x40000008,4,base=16,bitRange=15
+sfr = "TIMER2_TIMx_DIER",                      "Memory",0x4000000c,4,base=16
+sfr = "TIMER2_TIMx_DIER.UIE",                      "Memory",0x4000000c,4,base=16,bitRange=0
+sfr = "TIMER2_TIMx_DIER.CC1IE",                      "Memory",0x4000000c,4,base=16,bitRange=1
+sfr = "TIMER2_TIMx_DIER.CC2IE",                      "Memory",0x4000000c,4,base=16,bitRange=2
+sfr = "TIMER2_TIMx_DIER.CC3IE",                      "Memory",0x4000000c,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_DIER.CC4IE",                      "Memory",0x4000000c,4,base=16,bitRange=4
+sfr = "TIMER2_TIMx_DIER.TIE",                      "Memory",0x4000000c,4,base=16,bitRange=6
+sfr = "TIMER2_TIMx_DIER.UDE",                      "Memory",0x4000000c,4,base=16,bitRange=8
+sfr = "TIMER2_TIMx_DIER.CC1DE",                      "Memory",0x4000000c,4,base=16,bitRange=9
+sfr = "TIMER2_TIMx_DIER.CC2DE",                      "Memory",0x4000000c,4,base=16,bitRange=10
+sfr = "TIMER2_TIMx_DIER.CC3DE",                      "Memory",0x4000000c,4,base=16,bitRange=11
+sfr = "TIMER2_TIMx_DIER.CC4DE",                      "Memory",0x4000000c,4,base=16,bitRange=12
+sfr = "TIMER2_TIMx_DIER.TDE",                      "Memory",0x4000000c,4,base=16,bitRange=14
+sfr = "TIMER2_TIMx_SR",                      "Memory",0x40000010,4,base=16
+sfr = "TIMER2_TIMx_SR.UIF",                      "Memory",0x40000010,4,base=16,bitRange=0
+sfr = "TIMER2_TIMx_SR.CC1IF",                      "Memory",0x40000010,4,base=16,bitRange=1
+sfr = "TIMER2_TIMx_SR.CC2IF",                      "Memory",0x40000010,4,base=16,bitRange=2
+sfr = "TIMER2_TIMx_SR.CC3IF",                      "Memory",0x40000010,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_SR.CC4IF",                      "Memory",0x40000010,4,base=16,bitRange=4
+sfr = "TIMER2_TIMx_SR.TIF",                      "Memory",0x40000010,4,base=16,bitRange=6
+sfr = "TIMER2_TIMx_SR.CC1OF",                      "Memory",0x40000010,4,base=16,bitRange=9
+sfr = "TIMER2_TIMx_SR.CC2OF",                      "Memory",0x40000010,4,base=16,bitRange=10
+sfr = "TIMER2_TIMx_SR.CC3OF",                      "Memory",0x40000010,4,base=16,bitRange=11
+sfr = "TIMER2_TIMx_SR.CC4OF",                      "Memory",0x40000010,4,base=16,bitRange=12
+sfr = "TIMER2_TIMx_EGR",                      "Memory",0x40000014,4,base=16
+sfr = "TIMER2_TIMx_EGR.UG",                      "Memory",0x40000014,4,base=16,bitRange=0
+sfr = "TIMER2_TIMx_EGR.CC1G",                      "Memory",0x40000014,4,base=16,bitRange=1
+sfr = "TIMER2_TIMx_EGR.CC2G",                      "Memory",0x40000014,4,base=16,bitRange=2
+sfr = "TIMER2_TIMx_EGR.CC3G",                      "Memory",0x40000014,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_EGR.CC4G",                      "Memory",0x40000014,4,base=16,bitRange=4
+sfr = "TIMER2_TIMx_EGR.TG",                      "Memory",0x40000014,4,base=16,bitRange=6
+sfr = "TIMER2_TIMx_CCMR1",                      "Memory",0x40000018,4,base=16
+sfr = "TIMER2_TIMx_CCMR1.CC1S",                      "Memory",0x40000018,4,base=16,bitRange=0-1
+sfr = "TIMER2_TIMx_CCMR1.OC1FE",                      "Memory",0x40000018,4,base=16,bitRange=2
+sfr = "TIMER2_TIMx_CCMR1.OC1PE",                      "Memory",0x40000018,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_CCMR1.OC1M",                      "Memory",0x40000018,4,base=16,bitRange=4-6
+sfr = "TIMER2_TIMx_CCMR1.OC1CE",                      "Memory",0x40000018,4,base=16,bitRange=7
+sfr = "TIMER2_TIMx_CCMR1.CC2S",                      "Memory",0x40000018,4,base=16,bitRange=8-9
+sfr = "TIMER2_TIMx_CCMR1.OC2FE",                      "Memory",0x40000018,4,base=16,bitRange=10
+sfr = "TIMER2_TIMx_CCMR1.OC2PE",                      "Memory",0x40000018,4,base=16,bitRange=11
+sfr = "TIMER2_TIMx_CCMR1.OC2M",                      "Memory",0x40000018,4,base=16,bitRange=12-14
+sfr = "TIMER2_TIMx_CCMR1.OC2CE",                      "Memory",0x40000018,4,base=16,bitRange=15
+sfr = "TIMER2_TIMx_CCMR2",                      "Memory",0x4000001c,4,base=16
+sfr = "TIMER2_TIMx_CCMR2.CC3S",                      "Memory",0x4000001c,4,base=16,bitRange=0-1
+sfr = "TIMER2_TIMx_CCMR2.OC3FE",                      "Memory",0x4000001c,4,base=16,bitRange=2
+sfr = "TIMER2_TIMx_CCMR2.OC3PE",                      "Memory",0x4000001c,4,base=16,bitRange=3
+sfr = "TIMER2_TIMx_CCMR2.OC3M",                      "Memory",0x4000001c,4,base=16,bitRange=4-6
+sfr = "TIMER2_TIMx_CCMR2.OC3CE",                      "Memory",0x4000001c,4,base=16,bitRange=7
+sfr = "TIMER2_TIMx_CCMR2.CC4S",                      "Memory",0x4000001c,4,base=16,bitRange=8-9
+sfr = "TIMER2_TIMx_CCMR2.OC4FE",                      "Memory",0x4000001c,4,base=16,bitRange=10
+sfr = "TIMER2_TIMx_CCMR2.OC4PE",                      "Memory",0x4000001c,4,base=16,bitRange=11
+sfr = "TIMER2_TIMx_CCMR2.OC4M",                      "Memory",0x4000001c,4,base=16,bitRange=12-14
+sfr = "TIMER2_TIMx_CCMR2.OC4CE",                      "Memory",0x4000001c,4,base=16,bitRange=15
+sfr = "TIMER2_TIMx_CCER",                      "Memory",0x40000020,4,base=16
+sfr = "TIMER2_TIMx_CCER.CC1E",                      "Memory",0x40000020,4,base=16,bitRange=0
+sfr = "TIMER2_TIMx_CCER.CC1P",                      "Memory",0x40000020,4,base=16,bitRange=1
+sfr = "TIMER2_TIMx_CCER.CC2E",                      "Memory",0x40000020,4,base=16,bitRange=4
+sfr = "TIMER2_TIMx_CCER.CC2P",                      "Memory",0x40000020,4,base=16,bitRange=5
+sfr = "TIMER2_TIMx_CCER.CC3E",                      "Memory",0x40000020,4,base=16,bitRange=8
+sfr = "TIMER2_TIMx_CCER.CC3P",                      "Memory",0x40000020,4,base=16,bitRange=9
+sfr = "TIMER2_TIMx_CCER.CC4E",                      "Memory",0x40000020,4,base=16,bitRange=12
+sfr = "TIMER2_TIMx_CCER.CC4P",                      "Memory",0x40000020,4,base=16,bitRange=13
+sfr = "TIMER2_TIMx_CNT",                      "Memory",0x40000024,4,base=16
+sfr = "TIMER2_TIMx_CNT.CNT",                      "Memory",0x40000024,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_PSC",                      "Memory",0x40000028,4,base=16
+sfr = "TIMER2_TIMx_PSC.PSC",                      "Memory",0x40000028,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_ARR",                      "Memory",0x4000002c,4,base=16
+sfr = "TIMER2_TIMx_ARR.ARR",                      "Memory",0x4000002c,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_CCR1",                      "Memory",0x40000034,4,base=16
+sfr = "TIMER2_TIMx_CCR1.CCR1",                      "Memory",0x40000034,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_CCR2",                      "Memory",0x40000038,4,base=16
+sfr = "TIMER2_TIMx_CCR2.CCR2",                      "Memory",0x40000038,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_CCR3",                      "Memory",0x4000003c,4,base=16
+sfr = "TIMER2_TIMx_CCR3.CCR3",                      "Memory",0x4000003c,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_CCR4",                      "Memory",0x40000040,4,base=16
+sfr = "TIMER2_TIMx_CCR4.CCR4",                      "Memory",0x40000040,4,base=16,bitRange=0-15
+sfr = "TIMER2_TIMx_DCR",                      "Memory",0x40000048,4,base=16
+sfr = "TIMER2_TIMx_DCR.DBA",                      "Memory",0x40000048,4,base=16,bitRange=0-4
+sfr = "TIMER2_TIMx_DCR.DBL",                      "Memory",0x40000048,4,base=16,bitRange=8-12
+sfr = "TIMER2_TIMx_DMAR",                      "Memory",0x4000004c,4,base=16
+sfr = "TIMER2_TIMx_DMAR.DMAB",                      "Memory",0x4000004c,4,base=16,bitRange=0-15
+
+
+
+
+[SfrGroupInfo]
+group = "TIMER2_TIMER2","TIMER2_TIMx_CR1","TIMER2_TIMx_CR2","TIMER2_TIMx_SMCR","TIMER2_TIMx_DIER","TIMER2_TIMx_SR","TIMER2_TIMx_EGR","TIMER2_TIMx_CCMR1","TIMER2_TIMx_CCMR2","TIMER2_TIMx_CCER","TIMER2_TIMx_CNT","TIMER2_TIMx_PSC","TIMER2_TIMx_ARR","TIMER2_TIMx_CCR1","TIMER2_TIMx_CCR2","TIMER2_TIMx_CCR3","TIMER2_TIMx_CCR4","TIMER2_TIMx_DCR","TIMER2_TIMx_DMAR"
+
+
+[Sfr]
+;*-------------*
+;  RTC  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "RTC_RTC_CRH",                      "Memory",0x40002800,2,base=16
+sfr = "RTC_RTC_CRH.SECIE",                      "Memory",0x40002800,2,base=16,bitRange=0
+sfr = "RTC_RTC_CRH.ALRIE",                      "Memory",0x40002800,2,base=16,bitRange=1
+sfr = "RTC_RTC_CRH.OWIE",                      "Memory",0x40002800,2,base=16,bitRange=2
+sfr = "RTC_RTC_CRL",                      "Memory",0x40002804,2,base=16
+sfr = "RTC_RTC_CRL.SECF",                      "Memory",0x40002804,2,base=16,bitRange=0
+sfr = "RTC_RTC_CRL.ALRF",                      "Memory",0x40002804,2,base=16,bitRange=1
+sfr = "RTC_RTC_CRL.OWF",                      "Memory",0x40002804,2,base=16,bitRange=2
+sfr = "RTC_RTC_CRL.RSF",                      "Memory",0x40002804,2,base=16,bitRange=3
+sfr = "RTC_RTC_CRL.CNF",                      "Memory",0x40002804,2,base=16,bitRange=4
+sfr = "RTC_RTC_CRL.RTOFF",                      "Memory",0x40002804,2,base=16,bitRange=5
+sfr = "RTC_RTC_PRLH",                      "Memory",0x40002808,2,base=16
+sfr = "RTC_RTC_PRLH.PRLH",                      "Memory",0x40002808,2,base=16,bitRange=0-3
+sfr = "RTC_RTC_PRLL",                      "Memory",0x4000280c,2,base=16
+sfr = "RTC_RTC_PRLL.PRLL",                      "Memory",0x4000280c,2,base=16,bitRange=0-15
+sfr = "RTC_RTC_DIVH",                      "Memory",0x40002810,2,base=16
+sfr = "RTC_RTC_DIVH.RTC_DIVH",                      "Memory",0x40002810,2,base=16,bitRange=0-3
+sfr = "RTC_RTC_DIVL",                      "Memory",0x40002814,2,base=16
+sfr = "RTC_RTC_DIVL.RTC_DIVL",                      "Memory",0x40002814,2,base=16,bitRange=0-15
+sfr = "RTC_RTC_CNTH",                      "Memory",0x40002818,2,base=16
+sfr = "RTC_RTC_CNTH.RTC_CNTH",                      "Memory",0x40002818,2,base=16,bitRange=0-15
+sfr = "RTC_RTC_CNTL",                      "Memory",0x4000281c,2,base=16
+sfr = "RTC_RTC_CNTL.RTC_CNTL",                      "Memory",0x4000281c,2,base=16,bitRange=0-15
+sfr = "RTC_RTC_ALRH",                      "Memory",0x40002820,2,base=16
+sfr = "RTC_RTC_ALRH.RTC_ALRH",                      "Memory",0x40002820,2,base=16,bitRange=0-15
+sfr = "RTC_RTC_ALRL",                      "Memory",0x40002824,2,base=16
+sfr = "RTC_RTC_ALRL.RTC_ALRL",                      "Memory",0x40002824,2,base=16,bitRange=0-15
+
+
+
+
+[SfrGroupInfo]
+group = "RTC_RTC","RTC_RTC_CRH","RTC_RTC_CRL","RTC_RTC_PRLH","RTC_RTC_PRLL","RTC_RTC_DIVH","RTC_RTC_DIVL","RTC_RTC_CNTH","RTC_RTC_CNTL","RTC_RTC_ALRH","RTC_RTC_ALRL"
+
+
+[Sfr]
+;*-------------*
+;  IWDG  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "IWDG_IWDG_KR",                      "Memory",0x40003000,4,base=16
+sfr = "IWDG_IWDG_KR.KEY",                      "Memory",0x40003000,4,base=16,bitRange=0-15
+sfr = "IWDG_IWDG_PR",                      "Memory",0x40003004,4,base=16
+sfr = "IWDG_IWDG_PR.PR",                      "Memory",0x40003004,4,base=16,bitRange=0-2
+sfr = "IWDG_IWDG_RLR",                      "Memory",0x40003008,4,base=16
+sfr = "IWDG_IWDG_RLR.RL",                      "Memory",0x40003008,4,base=16,bitRange=0-11
+sfr = "IWDG_IWDG_SR",                      "Memory",0x4000300c,4,base=16
+sfr = "IWDG_IWDG_SR.PVU",                      "Memory",0x4000300c,4,base=16,bitRange=0
+sfr = "IWDG_IWDG_SR.RVU",                      "Memory",0x4000300c,4,base=16,bitRange=1
+sfr = "IWDG_IWDG_EN",                      "Memory",0x40003010,4,base=16
+sfr = "IWDG_IWDG_EN.IWDG_AUTO_EN",                      "Memory",0x40003010,4,base=16,bitRange=0
+sfr = "IWDG_IWDG_LOCK",                      "Memory",0x40003014,4,base=16
+sfr = "IWDG_IWDG_LOCK.IWDG_LOCK",                      "Memory",0x40003014,4,base=16,bitRange=0
+
+
+
+
+[SfrGroupInfo]
+group = "IWDG_IWDG","IWDG_IWDG_KR","IWDG_IWDG_PR","IWDG_IWDG_RLR","IWDG_IWDG_SR","IWDG_IWDG_EN","IWDG_IWDG_LOCK"
+
+
+[Sfr]
+;*-------------*
+;  QSPI  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "QSPI_CR",                      "Memory",0x40003c00,4,base=16
+sfr = "QSPI_CR.EN",                      "Memory",0x40003c00,4,base=16,bitRange=0
+sfr = "QSPI_CR.ABORT",                      "Memory",0x40003c00,4,base=16,bitRange=1
+sfr = "QSPI_CR.SSHIFT",                      "Memory",0x40003c00,4,base=16,bitRange=4
+sfr = "QSPI_CR.TEIE",                      "Memory",0x40003c00,4,base=16,bitRange=16
+sfr = "QSPI_CR.TCIE",                      "Memory",0x40003c00,4,base=16,bitRange=17
+sfr = "QSPI_CR.SMIE",                      "Memory",0x40003c00,4,base=16,bitRange=19
+sfr = "QSPI_CR.APMS",                      "Memory",0x40003c00,4,base=16,bitRange=22
+sfr = "QSPI_CR.PMM",                      "Memory",0x40003c00,4,base=16,bitRange=23
+sfr = "QSPI_CR.PRESCALER",                      "Memory",0x40003c00,4,base=16,bitRange=24-31
+sfr = "QSPI_DCR",                      "Memory",0x40003c04,4,base=16
+sfr = "QSPI_DCR.CKMODE",                      "Memory",0x40003c04,4,base=16,bitRange=0
+sfr = "QSPI_DCR.CSHT",                      "Memory",0x40003c04,4,base=16,bitRange=8-10
+sfr = "QSPI_DCR.FSIZE",                      "Memory",0x40003c04,4,base=16,bitRange=16-20
+sfr = "QSPI_SR",                      "Memory",0x40003c08,4,base=16
+sfr = "QSPI_SR.TEF",                      "Memory",0x40003c08,4,base=16,bitRange=0
+sfr = "QSPI_SR.TCF",                      "Memory",0x40003c08,4,base=16,bitRange=1
+sfr = "QSPI_SR.SMF",                      "Memory",0x40003c08,4,base=16,bitRange=3
+sfr = "QSPI_SR.BUSY",                      "Memory",0x40003c08,4,base=16,bitRange=5
+sfr = "QSPI_FCR",                      "Memory",0x40003c0c,4,base=16
+sfr = "QSPI_FCR.CTEF",                      "Memory",0x40003c0c,4,base=16,bitRange=0
+sfr = "QSPI_FCR.CTCF",                      "Memory",0x40003c0c,4,base=16,bitRange=1
+sfr = "QSPI_FCR.CSMF",                      "Memory",0x40003c0c,4,base=16,bitRange=3
+sfr = "QSPI_DLR",                      "Memory",0x40003c10,4,base=16
+sfr = "QSPI_DLR.DL",                      "Memory",0x40003c10,4,base=16,bitRange=0-1
+sfr = "QSPI_CCR",                      "Memory",0x40003c14,4,base=16
+sfr = "QSPI_CCR.INSTRUCTION",                      "Memory",0x40003c14,4,base=16,bitRange=0-7
+sfr = "QSPI_CCR.IMODE",                      "Memory",0x40003c14,4,base=16,bitRange=8-9
+sfr = "QSPI_CCR.ADMODE",                      "Memory",0x40003c14,4,base=16,bitRange=10-11
+sfr = "QSPI_CCR.ADSIZE",                      "Memory",0x40003c14,4,base=16,bitRange=12-13
+sfr = "QSPI_CCR.ABMODE",                      "Memory",0x40003c14,4,base=16,bitRange=14-15
+sfr = "QSPI_CCR.ABSIZE",                      "Memory",0x40003c14,4,base=16,bitRange=16-17
+sfr = "QSPI_CCR.DCYC",                      "Memory",0x40003c14,4,base=16,bitRange=18-22
+sfr = "QSPI_CCR.DMODE",                      "Memory",0x40003c14,4,base=16,bitRange=24-25
+sfr = "QSPI_CCR.FMODE",                      "Memory",0x40003c14,4,base=16,bitRange=26-27
+sfr = "QSPI_AR",                      "Memory",0x40003c18,4,base=16
+sfr = "QSPI_AR.ADDRESS",                      "Memory",0x40003c18,4,base=16,bitRange=0-31
+sfr = "QSPI_ABR",                      "Memory",0x40003c1c,4,base=16
+sfr = "QSPI_ABR.ALTERNATE",                      "Memory",0x40003c1c,4,base=16,bitRange=0-31
+sfr = "QSPI_DR",                      "Memory",0x40003c20,4,base=16
+sfr = "QSPI_DR.DATA",                      "Memory",0x40003c20,4,base=16,bitRange=0-31
+sfr = "QSPI_PSMAKR",                      "Memory",0x40003c24,4,base=16
+sfr = "QSPI_PSMAKR.MASK",                      "Memory",0x40003c24,4,base=16,bitRange=0-31
+sfr = "QSPI_PSMAR",                      "Memory",0x40003c28,4,base=16
+sfr = "QSPI_PSMAR.MATCH",                      "Memory",0x40003c28,4,base=16,bitRange=0
+sfr = "QSPI_OPRUNR",                      "Memory",0x40003c30,4,base=16
+sfr = "QSPI_OPRUNR.OP_RUN",                      "Memory",0x40003c30,4,base=16,bitRange=0
+
+
+
+
+[SfrGroupInfo]
+group = "QSPI_QSPI","QSPI_CR","QSPI_DCR","QSPI_SR","QSPI_FCR","QSPI_DLR","QSPI_CCR","QSPI_AR","QSPI_ABR","QSPI_DR","QSPI_PSMAKR","QSPI_PSMAR","QSPI_OPRUNR"
+
+
+[Sfr]
+;*-------------*
+;  BEEPER  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "BEEPER_CTL",                      "Memory",0x40005000,2,base=16
+sfr = "BEEPER_CTL.BEEP_EN",                      "Memory",0x40005000,2,base=16,bitRange=0
+sfr = "BEEPER_CTL.SEQ_REPEAT",                      "Memory",0x40005000,2,base=16,bitRange=1-8
+sfr = "BEEPER_CTL.IRQ_TONEA_START",                      "Memory",0x40005000,2,base=16,bitRange=9
+sfr = "BEEPER_CTL.IRQ_TONEA_END",                      "Memory",0x40005000,2,base=16,bitRange=10
+sfr = "BEEPER_CTL.IRQ_TONEB_START",                      "Memory",0x40005000,2,base=16,bitRange=11
+sfr = "BEEPER_CTL.IRQ_TONEB_END",                      "Memory",0x40005000,2,base=16,bitRange=12
+sfr = "BEEPER_CTL.IRQ_SEQ_NEAR_END",                      "Memory",0x40005000,2,base=16,bitRange=13
+sfr = "BEEPER_CTL.IRQ_SEQ_END",                      "Memory",0x40005000,2,base=16,bitRange=14
+sfr = "BEEPER_STAT",                      "Memory",0x40005004,2,base=16
+sfr = "BEEPER_STAT.BEEP_BUSY",                      "Memory",0x40005004,2,base=16,bitRange=0
+sfr = "BEEPER_STAT.SEQ_REMAIN",                      "Memory",0x40005004,2,base=16,bitRange=1-8
+sfr = "BEEPER_STAT.IRQ_TONEA_START",                      "Memory",0x40005004,2,base=16,bitRange=9
+sfr = "BEEPER_STAT.IRQ_TONEA_END",                      "Memory",0x40005004,2,base=16,bitRange=10
+sfr = "BEEPER_STAT.IRQ_TONEB_START",                      "Memory",0x40005004,2,base=16,bitRange=11
+sfr = "BEEPER_STAT.IRQ_TONEB_END",                      "Memory",0x40005004,2,base=16,bitRange=12
+sfr = "BEEPER_STAT.IRQ_SEQ_NEAR_END",                      "Memory",0x40005004,2,base=16,bitRange=13
+sfr = "BEEPER_STAT.IRQ_SEQ_END",                      "Memory",0x40005004,2,base=16,bitRange=14
+sfr = "BEEPER_TONE_A",                      "Memory",0x40005008,2,base=16
+sfr = "BEEPER_TONE_A.FREQ",                      "Memory",0x40005008,2,base=16,bitRange=0-6
+sfr = "BEEPER_TONE_A.DUR",                      "Memory",0x40005008,2,base=16,bitRange=7-14
+sfr = "BEEPER_TONE_A.DISABLE",                      "Memory",0x40005008,2,base=16,bitRange=15
+sfr = "BEEPER_TONE_B",                      "Memory",0x4000500c,2,base=16
+sfr = "BEEPER_TONE_B.FREQ",                      "Memory",0x4000500c,2,base=16,bitRange=0-6
+sfr = "BEEPER_TONE_B.DUR",                      "Memory",0x4000500c,2,base=16,bitRange=7-14
+sfr = "BEEPER_TONE_B.DISABLE",                      "Memory",0x4000500c,2,base=16,bitRange=15
+
+
+
+
+[SfrGroupInfo]
+group = "BEEPER_BEEPER","BEEPER_CTL","BEEPER_STAT","BEEPER_TONE_A","BEEPER_TONE_B"
+
+
+[Sfr]
+;*-------------*
+;  I2C  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "I2C_I2C_CR1",                      "Memory",0x40005400,2,base=16
+sfr = "I2C_I2C_CR1.PE",                      "Memory",0x40005400,2,base=16,bitRange=0
+sfr = "I2C_I2C_CR1.ENPEC",                      "Memory",0x40005400,2,base=16,bitRange=5
+sfr = "I2C_I2C_CR1.ENGC",                      "Memory",0x40005400,2,base=16,bitRange=6
+sfr = "I2C_I2C_CR1.NOSTRETCH",                      "Memory",0x40005400,2,base=16,bitRange=7
+sfr = "I2C_I2C_CR1.START",                      "Memory",0x40005400,2,base=16,bitRange=8
+sfr = "I2C_I2C_CR1.STOP",                      "Memory",0x40005400,2,base=16,bitRange=9
+sfr = "I2C_I2C_CR1.ACK",                      "Memory",0x40005400,2,base=16,bitRange=10
+sfr = "I2C_I2C_CR1.POS",                      "Memory",0x40005400,2,base=16,bitRange=11
+sfr = "I2C_I2C_CR1.PEC",                      "Memory",0x40005400,2,base=16,bitRange=12
+sfr = "I2C_I2C_CR1.SWRST",                      "Memory",0x40005400,2,base=16,bitRange=15
+sfr = "I2C_I2C_CR2",                      "Memory",0x40005404,2,base=16
+sfr = "I2C_I2C_CR2.FREQ",                      "Memory",0x40005404,2,base=16,bitRange=0-6
+sfr = "I2C_I2C_CR2.ITERREN",                      "Memory",0x40005404,2,base=16,bitRange=8
+sfr = "I2C_I2C_CR2.ITEVTEN",                      "Memory",0x40005404,2,base=16,bitRange=9
+sfr = "I2C_I2C_CR2.ITBUFEN",                      "Memory",0x40005404,2,base=16,bitRange=10
+sfr = "I2C_I2C_CR2.DMAEN",                      "Memory",0x40005404,2,base=16,bitRange=11
+sfr = "I2C_I2C_CR2.LAST",                      "Memory",0x40005404,2,base=16,bitRange=12
+sfr = "I2C_I2C_OAR1",                      "Memory",0x40005408,2,base=16
+sfr = "I2C_I2C_OAR1.ADD0",                      "Memory",0x40005408,2,base=16,bitRange=0
+sfr = "I2C_I2C_OAR1.ADD_7_1",                      "Memory",0x40005408,2,base=16,bitRange=1-7
+sfr = "I2C_I2C_OAR1.ADD_9_8",                      "Memory",0x40005408,2,base=16,bitRange=8-9
+sfr = "I2C_I2C_OAR1.ADDMODE",                      "Memory",0x40005408,2,base=16,bitRange=15
+sfr = "I2C_I2C_OAR2",                      "Memory",0x4000540c,2,base=16
+sfr = "I2C_I2C_OAR2.ADD2",                      "Memory",0x4000540c,2,base=16,bitRange=1-7
+sfr = "I2C_I2C_OAR2.ENDUAL",                      "Memory",0x4000540c,2,base=16,bitRange=0
+sfr = "I2C_I2C_DR",                      "Memory",0x40005410,2,base=16
+sfr = "I2C_I2C_DR.DR",                      "Memory",0x40005410,2,base=16,bitRange=0-7
+sfr = "I2C_I2C_SR1",                      "Memory",0x40005414,2,base=16
+sfr = "I2C_I2C_SR1.SB",                      "Memory",0x40005414,2,base=16,bitRange=0
+sfr = "I2C_I2C_SR1.ADDR",                      "Memory",0x40005414,2,base=16,bitRange=1
+sfr = "I2C_I2C_SR1.BTF",                      "Memory",0x40005414,2,base=16,bitRange=2
+sfr = "I2C_I2C_SR1.ADD10",                      "Memory",0x40005414,2,base=16,bitRange=3
+sfr = "I2C_I2C_SR1.STOPF",                      "Memory",0x40005414,2,base=16,bitRange=4
+sfr = "I2C_I2C_SR1.TxSRE",                      "Memory",0x40005414,2,base=16,bitRange=5
+sfr = "I2C_I2C_SR1.RxNE",                      "Memory",0x40005414,2,base=16,bitRange=6
+sfr = "I2C_I2C_SR1.TxE",                      "Memory",0x40005414,2,base=16,bitRange=7
+sfr = "I2C_I2C_SR1.BERR",                      "Memory",0x40005414,2,base=16,bitRange=8
+sfr = "I2C_I2C_SR1.ARLO",                      "Memory",0x40005414,2,base=16,bitRange=9
+sfr = "I2C_I2C_SR1.AF",                      "Memory",0x40005414,2,base=16,bitRange=10
+sfr = "I2C_I2C_SR1.OVR",                      "Memory",0x40005414,2,base=16,bitRange=11
+sfr = "I2C_I2C_SR1.PECERR",                      "Memory",0x40005414,2,base=16,bitRange=12
+sfr = "I2C_I2C_SR2",                      "Memory",0x40005418,2,base=16
+sfr = "I2C_I2C_SR2.MSL",                      "Memory",0x40005418,2,base=16,bitRange=0
+sfr = "I2C_I2C_SR2.BUSY",                      "Memory",0x40005418,2,base=16,bitRange=1
+sfr = "I2C_I2C_SR2.TRA",                      "Memory",0x40005418,2,base=16,bitRange=2
+sfr = "I2C_I2C_SR2.GENCALL",                      "Memory",0x40005418,2,base=16,bitRange=4
+sfr = "I2C_I2C_SR2.DUALF",                      "Memory",0x40005418,2,base=16,bitRange=7
+sfr = "I2C_I2C_SR2.PEC",                      "Memory",0x40005418,2,base=16,bitRange=8-15
+sfr = "I2C_I2C_CCR",                      "Memory",0x4000541c,2,base=16
+sfr = "I2C_I2C_CCR.CLKC",                      "Memory",0x4000541c,2,base=16,bitRange=0-11
+sfr = "I2C_I2C_CCR.DUTY",                      "Memory",0x4000541c,2,base=16,bitRange=14
+sfr = "I2C_I2C_CCR.F_S",                      "Memory",0x4000541c,2,base=16,bitRange=15
+sfr = "I2C_I2C_TRISE",                      "Memory",0x40005420,2,base=16
+sfr = "I2C_I2C_TRISE.TRISE",                      "Memory",0x40005420,2,base=16,bitRange=0-6
+sfr = "I2C_I2C_FMPCFG",                      "Memory",0x40005424,2,base=16
+sfr = "I2C_I2C_FMPCFG.FMPEN ",                      "Memory",0x40005424,2,base=16,bitRange=0
+sfr = "I2C_I2C_FMPCFG.FIFO_EN ",                      "Memory",0x40005424,2,base=16,bitRange=1
+sfr = "I2C_I2C_FMPCFG.RX_FIFO_FULL ",                      "Memory",0x40005424,2,base=16,bitRange=2
+sfr = "I2C_I2C_FMPCFG.TX_FIFO_FULL ",                      "Memory",0x40005424,2,base=16,bitRange=3
+
+
+
+
+[SfrGroupInfo]
+group = "I2C_I2C","I2C_I2C_CR1","I2C_I2C_CR2","I2C_I2C_OAR1","I2C_I2C_OAR2","I2C_I2C_DR","I2C_I2C_SR1","I2C_I2C_SR2","I2C_I2C_CCR","I2C_I2C_TRISE","I2C_I2C_FMPCFG"
+
+
+[Sfr]
+;*-------------*
+;  PWR  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "PWR_CR",                      "Memory",0x40007000,4,base=16
+sfr = "PWR_CR.LPDS",                      "Memory",0x40007000,4,base=16,bitRange=0
+sfr = "PWR_CR.PDM",                      "Memory",0x40007000,4,base=16,bitRange=1
+sfr = "PWR_CR.DBP",                      "Memory",0x40007000,4,base=16,bitRange=8
+sfr = "PWR_CSR",                      "Memory",0x40007004,4,base=16
+sfr = "PWR_CSR.LVDO",                      "Memory",0x40007004,4,base=16,bitRange=2
+
+
+
+
+[SfrGroupInfo]
+group = "PWR_PWR","PWR_CR","PWR_CSR"
+
+
+[Sfr]
+;*-------------*
+;  PLTFORM  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "PLTFORM_LVDCON",                      "Memory",0x40007700,4,base=16
+sfr = "PLTFORM_LVDCON.PD",                      "Memory",0x40007700,4,base=16,bitRange=0
+sfr = "PLTFORM_LVDCON.INPAIR",                      "Memory",0x40007700,4,base=16,bitRange=1
+sfr = "PLTFORM_LVDCON.REFSEL",                      "Memory",0x40007700,4,base=16,bitRange=2-6
+sfr = "PLTFORM_LVDCON.SELP",                      "Memory",0x40007700,4,base=16,bitRange=7-8
+sfr = "PLTFORM_LVDCON.SELN",                      "Memory",0x40007700,4,base=16,bitRange=9
+sfr = "PLTFORM_LVDCON.Hysts_sel",                      "Memory",0x40007700,4,base=16,bitRange=16-17
+sfr = "PLTFORM_LVDCON.Comp_polarity",                      "Memory",0x40007700,4,base=16,bitRange=18
+sfr = "PLTFORM_LVDCON.INTEN",                      "Memory",0x40007700,4,base=16,bitRange=21
+sfr = "PLTFORM_LVDCON.INTSTA",                      "Memory",0x40007700,4,base=16,bitRange=22
+sfr = "PLTFORM_ANAPLT_CON",                      "Memory",0x4000770c,4,base=16
+sfr = "PLTFORM_ANAPLT_CON.TS_PD",                      "Memory",0x4000770c,4,base=16,bitRange=0
+sfr = "PLTFORM_ANAPLT_CON.TSCHP_EN",                      "Memory",0x4000770c,4,base=16,bitRange=1
+sfr = "PLTFORM_ANAPLT_CON.HPBG_PD",                      "Memory",0x4000770c,4,base=16,bitRange=2
+sfr = "PLTFORM_ANAPLT_CON.VCM_PD",                      "Memory",0x4000770c,4,base=16,bitRange=3
+sfr = "PLTFORM_ANAPLT_CON.GBIAS_PD",                      "Memory",0x4000770c,4,base=16,bitRange=4
+sfr = "PLTFORM_ANAPLT_CON.VCM_PULLDOWN",                      "Memory",0x4000770c,4,base=16,bitRange=17
+sfr = "PLTFORM_ANAPLT_CON.ANAPLT_p2_0_Isource_EN",                      "Memory",0x4000770c,4,base=16,bitRange=18
+sfr = "PLTFORM_ANAPLT_CON.ANAPLT_p2_1_Isource_EN",                      "Memory",0x4000770c,4,base=16,bitRange=19
+sfr = "PLTFORM_ANAPLT_CON.ISOURCEPD",                      "Memory",0x4000770c,4,base=16,bitRange=24
+sfr = "PLTFORM_ANAPLT_CON.ISOURCERAGE",                      "Memory",0x4000770c,4,base=16,bitRange=25-26
+sfr = "PLTFORM_LPOSCCON",                      "Memory",0x40007714,4,base=16
+sfr = "PLTFORM_XTALCON",                      "Memory",0x40007718,4,base=16
+sfr = "PLTFORM_XTALCON.EN",                      "Memory",0x40007718,4,base=16,bitRange=0
+sfr = "PLTFORM_XTALCON.BYPASS",                      "Memory",0x40007718,4,base=16,bitRange=1
+sfr = "PLTFORM_XTALCON.mode",                      "Memory",0x40007718,4,base=16,bitRange=2-3
+sfr = "PLTFORM_CHIPID",                      "Memory",0x40007728,4,base=16
+sfr = "PLTFORM_userkey",                      "Memory",0x40007730,4,base=16
+sfr = "PLTFORM_userkey.userkey",                      "Memory",0x40007730,4,base=16,bitRange=0-31
+
+
+
+
+[SfrGroupInfo]
+group = "PLTFORM_PLTFORM","PLTFORM_LVDCON","PLTFORM_PLT_TRIM1","PLTFORM_PLT_TRIM2","PLTFORM_ANAPLT_CON","PLTFORM_DIGPLT_CON","PLTFORM_LPOSCCON","PLTFORM_XTALCON","PLTFORM_PLT_TRIM3","PLTFORM_PLT_TRIM4","PLTFORM_PLT_TEST","PLTFORM_CHIPID","PLTFORM_OSC32MCON","PLTFORM_userkey","PLTFORM_lckey0","PLTFORM_lckey1","PLTFORM_OTPCFG"
+
+
+[Sfr]
+;*-------------*
+;  FLASH  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "FLASH_SR",                      "Memory",0x40010000,4,base=16
+sfr = "FLASH_SR.BUSY",                      "Memory",0x40010000,4,base=16,bitRange=0
+sfr = "FLASH_SR.COMP",                      "Memory",0x40010000,4,base=16,bitRange=2
+sfr = "FLASH_SR.WRALCOMP",                      "Memory",0x40010000,4,base=16,bitRange=3
+sfr = "FLASH_SR.CMDFAIL",                      "Memory",0x40010000,4,base=16,bitRange=4-5
+sfr = "FLASH_SR.SLEEP",                      "Memory",0x40010000,4,base=16,bitRange=31
+sfr = "FLASH_IER",                      "Memory",0x40010004,4,base=16
+sfr = "FLASH_IER.CMD",                      "Memory",0x40010004,4,base=16,bitRange=0
+sfr = "FLASH_IER.WRALCOMP",                      "Memory",0x40010004,4,base=16,bitRange=1
+sfr = "FLASH_IER.ERR",                      "Memory",0x40010004,4,base=16,bitRange=2
+sfr = "FLASH_CMD",                      "Memory",0x40010008,4,base=16
+sfr = "FLASH_CMD.CMD",                      "Memory",0x40010008,4,base=16,bitRange=0-4
+sfr = "FLASH_ADR",                      "Memory",0x4001000c,4,base=16
+sfr = "FLASH_ADR.ADDRESS",                      "Memory",0x4001000c,4,base=16,bitRange=0-18
+sfr = "FLASH_DATA",                      "Memory",0x40010010,4,base=16
+sfr = "FLASH_DATA.DATA",                      "Memory",0x40010010,4,base=16,bitRange=0-31
+sfr = "FLASH_PADDRS",                      "Memory",0x40010018,4,base=16
+sfr = "FLASH_PADDRS.ADDRESS",                      "Memory",0x40010018,4,base=16,bitRange=0-17
+sfr = "FLASH_PADDRE",                      "Memory",0x4001001c,4,base=16
+sfr = "FLASH_PADDRE.ADDRESS",                      "Memory",0x4001001c,4,base=16,bitRange=0-17
+sfr = "FLASH_KEY",                      "Memory",0x40010020,4,base=16
+sfr = "FLASH_KEY.KEY",                      "Memory",0x40010020,4,base=16,bitRange=0-31
+sfr = "FLASH_WS",                      "Memory",0x40010024,4,base=16
+sfr = "FLASH_WS.WAIT",                      "Memory",0x40010024,4,base=16,bitRange=0-2
+sfr = "FLASH_PROT",                      "Memory",0x40010028,4,base=16
+sfr = "FLASH_PROT.PROT",                      "Memory",0x40010028,4,base=16,bitRange=0-31
+sfr = "FLASH_SIGN",                      "Memory",0x40010034,4,base=16
+sfr = "FLASH_SIGN.SIGN",                      "Memory",0x40010034,4,base=16,bitRange=0-31
+sfr = "FLASH_CR",                      "Memory",0x40010038,4,base=16
+sfr = "FLASH_CR.DEBUGEN",                      "Memory",0x40010038,4,base=16,bitRange=0
+sfr = "FLASH_CR.DMAEN",                      "Memory",0x40010038,4,base=16,bitRange=1
+sfr = "FLASH_CR.AUTOINC",                      "Memory",0x40010038,4,base=16,bitRange=2
+sfr = "FLASH_VOLCFG",                      "Memory",0x400100a0,4,base=16
+
+
+
+
+[SfrGroupInfo]
+group = "FLASH_FLASH","FLASH_SR","FLASH_IER","FLASH_CMD","FLASH_ADR","FLASH_DATA","FLASH_PADDRS","FLASH_PADDRE","FLASH_KEY","FLASH_WS","FLASH_PROT","FLASH_SIGN","FLASH_CR","FLASH_SETUP","FLASH_TESTKEY","FLASH_VOLCFG"
+
+
+[Sfr]
+;*-------------*
+;  EXTI  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "EXTI_EXTI_IMR",                      "Memory",0x40010400,4,base=16
+sfr = "EXTI_EXTI_IMR.MRx",                      "Memory",0x40010400,4,base=16,bitRange=0-10
+sfr = "EXTI_EXTI_EMR",                      "Memory",0x40010404,4,base=16
+sfr = "EXTI_EXTI_EMR.MRx",                      "Memory",0x40010404,4,base=16,bitRange=0-10
+sfr = "EXTI_EXTI_RTSR",                      "Memory",0x40010408,4,base=16
+sfr = "EXTI_EXTI_RTSR.TRx",                      "Memory",0x40010408,4,base=16,bitRange=0-10
+sfr = "EXTI_EXTI_FTSR",                      "Memory",0x4001040c,4,base=16
+sfr = "EXTI_EXTI_FTSR.TRx",                      "Memory",0x4001040c,4,base=16,bitRange=0-10
+sfr = "EXTI_EXTI_SWIER",                      "Memory",0x40010410,4,base=16
+sfr = "EXTI_EXTI_SWIER.SWIERx",                      "Memory",0x40010410,4,base=16,bitRange=0-10
+sfr = "EXTI_EXTI_PR",                      "Memory",0x40010414,4,base=16
+sfr = "EXTI_EXTI_PR.PRx",                      "Memory",0x40010414,4,base=16,bitRange=0-10
+
+
+
+
+[SfrGroupInfo]
+group = "EXTI_EXTI","EXTI_EXTI_IMR","EXTI_EXTI_EMR","EXTI_EXTI_RTSR","EXTI_EXTI_FTSR","EXTI_EXTI_SWIER","EXTI_EXTI_PR"
+
+
+[Sfr]
+;*-------------*
+;  GPIO0  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "GPIO0_CON0",                      "Memory",0x40010800,4,base=16
+sfr = "GPIO0_CON0.PORT0_0_SEL",                      "Memory",0x40010800,4,base=16,bitRange=0-3
+sfr = "GPIO0_CON0.PORT0_1_SEL",                      "Memory",0x40010800,4,base=16,bitRange=4-7
+sfr = "GPIO0_CON0.PORT0_2_SEL",                      "Memory",0x40010800,4,base=16,bitRange=8-11
+sfr = "GPIO0_CON0.PORT0_3_SEL",                      "Memory",0x40010800,4,base=16,bitRange=12-15
+sfr = "GPIO0_CON0.PORT0_4_SEL",                      "Memory",0x40010800,4,base=16,bitRange=16-19
+sfr = "GPIO0_CON0.PORT0_5_SEL",                      "Memory",0x40010800,4,base=16,bitRange=20-23
+sfr = "GPIO0_CON0.PORT0_6_SEL",                      "Memory",0x40010800,4,base=16,bitRange=24-27
+sfr = "GPIO0_CON0.PORT0_7_SEL",                      "Memory",0x40010800,4,base=16,bitRange=28-31
+sfr = "GPIO0_OE",                      "Memory",0x40010804,4,base=16
+sfr = "GPIO0_OE.PORT0_OE",                      "Memory",0x40010804,4,base=16,bitRange=0-7
+sfr = "GPIO0_PUE",                      "Memory",0x40010808,4,base=16
+sfr = "GPIO0_PUE.PORT0_PUE",                      "Memory",0x40010808,4,base=16,bitRange=0-7
+sfr = "GPIO0_PDE",                      "Memory",0x4001080c,4,base=16
+sfr = "GPIO0_PDE.PORT0_PDE",                      "Memory",0x4001080c,4,base=16,bitRange=0-15
+sfr = "GPIO0_OD",                      "Memory",0x40010810,4,base=16
+sfr = "GPIO0_OD.PORT0_OD",                      "Memory",0x40010810,4,base=16,bitRange=0-7
+sfr = "GPIO0_IE",                      "Memory",0x40010814,4,base=16
+sfr = "GPIO0_IE.PORT0_OD",                      "Memory",0x40010814,4,base=16,bitRange=0-7
+sfr = "GPIO0_SMT",                      "Memory",0x40010818,4,base=16
+sfr = "GPIO0_SMT.PORT0_SMT",                      "Memory",0x40010818,4,base=16,bitRange=0-7
+sfr = "GPIO0_SL",                      "Memory",0x4001081c,4,base=16
+sfr = "GPIO0_SL.PORT0_SL",                      "Memory",0x4001081c,4,base=16,bitRange=0-7
+sfr = "GPIO0_DR",                      "Memory",0x40010820,4,base=16
+sfr = "GPIO0_DR.PORT0_0_DR",                      "Memory",0x40010820,4,base=16,bitRange=0-3
+sfr = "GPIO0_DR.PORT0_1_DR",                      "Memory",0x40010820,4,base=16,bitRange=4-7
+sfr = "GPIO0_DR.PORT0_2_DR",                      "Memory",0x40010820,4,base=16,bitRange=8-11
+sfr = "GPIO0_DR.PORT0_3_DR",                      "Memory",0x40010820,4,base=16,bitRange=12-15
+sfr = "GPIO0_DR.PORT0_4_DR",                      "Memory",0x40010820,4,base=16,bitRange=16-19
+sfr = "GPIO0_DR.PORT0_5_DR",                      "Memory",0x40010820,4,base=16,bitRange=20-23
+sfr = "GPIO0_DR.PORT0_6_DR",                      "Memory",0x40010820,4,base=16,bitRange=24-27
+sfr = "GPIO0_DR.PORT0_7_DR",                      "Memory",0x40010820,4,base=16,bitRange=28-31
+sfr = "GPIO0_DATA_IN",                      "Memory",0x40010824,4,base=16
+sfr = "GPIO0_DATA_IN.PORT0_DIN",                      "Memory",0x40010824,4,base=16,bitRange=0-7
+sfr = "GPIO0_DATA_OUT",                      "Memory",0x40010828,4,base=16
+sfr = "GPIO0_DATA_OUT.PORT0_OUT",                      "Memory",0x40010828,4,base=16,bitRange=0-7
+sfr = "GPIO0_OSET",                      "Memory",0x4001082c,4,base=16
+sfr = "GPIO0_OSET.PORT0_OSET",                      "Memory",0x4001082c,4,base=16,bitRange=0-7
+sfr = "GPIO0_OCLR",                      "Memory",0x40010830,4,base=16
+sfr = "GPIO0_OCLR.PORT0_OCLR",                      "Memory",0x40010830,4,base=16,bitRange=0-7
+sfr = "GPIO0_OTGL",                      "Memory",0x40010834,4,base=16
+sfr = "GPIO0_OTGL.PORT0_OTGL",                      "Memory",0x40010834,4,base=16,bitRange=0-7
+sfr = "GPIO0_INT_SEL",                      "Memory",0x4001083c,4,base=16
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_3_0",                      "Memory",0x4001083c,4,base=16,bitRange=0-3
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_7_4",                      "Memory",0x4001083c,4,base=16,bitRange=4-7
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_11_8",                      "Memory",0x4001083c,4,base=16,bitRange=8-11
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_15_12",                      "Memory",0x4001083c,4,base=16,bitRange=12-15
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_19_16",                      "Memory",0x4001083c,4,base=16,bitRange=16-19
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_23_20",                      "Memory",0x4001083c,4,base=16,bitRange=20-23
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_27_24",                      "Memory",0x4001083c,4,base=16,bitRange=24-27
+sfr = "GPIO0_INT_SEL.INT_SEL_BIT_31_28",                      "Memory",0x4001083c,4,base=16,bitRange=28-31
+
+
+
+
+[SfrGroupInfo]
+group = "GPIO0_GPIO0","GPIO0_CON0","GPIO0_OE","GPIO0_PUE","GPIO0_PDE","GPIO0_OD","GPIO0_IE","GPIO0_SMT","GPIO0_SL","GPIO0_DR","GPIO0_DATA_IN","GPIO0_DATA_OUT","GPIO0_OSET","GPIO0_OCLR","GPIO0_OTGL","GPIO0_INT_SEL"
+
+
+[Sfr]
+;*-------------*
+;  GPIO1  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "GPIO1_CON0",                      "Memory",0x40010840,4,base=16
+sfr = "GPIO1_CON0.PORT1_0_SEL",                      "Memory",0x40010840,4,base=16,bitRange=0-3
+sfr = "GPIO1_CON0.PORT1_1_SEL",                      "Memory",0x40010840,4,base=16,bitRange=4-7
+sfr = "GPIO1_CON0.PORT1_2_SEL",                      "Memory",0x40010840,4,base=16,bitRange=8-11
+sfr = "GPIO1_CON0.PORT1_3_SEL",                      "Memory",0x40010840,4,base=16,bitRange=12-15
+sfr = "GPIO1_CON0.PORT1_4_SEL",                      "Memory",0x40010840,4,base=16,bitRange=16-19
+sfr = "GPIO1_CON0.PORT1_5_SEL",                      "Memory",0x40010840,4,base=16,bitRange=20-23
+sfr = "GPIO1_CON0.PORT1_6_SEL",                      "Memory",0x40010840,4,base=16,bitRange=24-27
+sfr = "GPIO1_CON0.PORT1_7_SEL",                      "Memory",0x40010840,4,base=16,bitRange=28-31
+sfr = "GPIO1_OE",                      "Memory",0x40010844,4,base=16
+sfr = "GPIO1_OE.PORT0_OE",                      "Memory",0x40010844,4,base=16,bitRange=0-7
+sfr = "GPIO1_PUE",                      "Memory",0x40010848,4,base=16
+sfr = "GPIO1_PUE.PORT1_PUE",                      "Memory",0x40010848,4,base=16,bitRange=0-7
+sfr = "GPIO1_PDE",                      "Memory",0x4001084c,4,base=16
+sfr = "GPIO1_PDE.PORT1_PDE",                      "Memory",0x4001084c,4,base=16,bitRange=0-2
+sfr = "GPIO1_OD",                      "Memory",0x40010850,4,base=16
+sfr = "GPIO1_OD.PORT1_OD",                      "Memory",0x40010850,4,base=16,bitRange=0-7
+sfr = "GPIO1_IE",                      "Memory",0x40010854,4,base=16
+sfr = "GPIO1_IE.PORT1_OD",                      "Memory",0x40010854,4,base=16,bitRange=0-7
+sfr = "GPIO1_SMT",                      "Memory",0x40010858,4,base=16
+sfr = "GPIO1_SMT.PORT1_SMT",                      "Memory",0x40010858,4,base=16,bitRange=0-2
+sfr = "GPIO1_SL",                      "Memory",0x4001085c,4,base=16
+sfr = "GPIO1_SL.PORT1_SL",                      "Memory",0x4001085c,4,base=16,bitRange=0-2
+sfr = "GPIO1_DR",                      "Memory",0x40010860,4,base=16
+sfr = "GPIO1_DR.PORT1_0_DR",                      "Memory",0x40010860,4,base=16,bitRange=0-3
+sfr = "GPIO1_DR.PORT1_1_DR",                      "Memory",0x40010860,4,base=16,bitRange=4-7
+sfr = "GPIO1_DR.PORT1_2_DR",                      "Memory",0x40010860,4,base=16,bitRange=8-11
+sfr = "GPIO1_DATA_IN",                      "Memory",0x40010864,4,base=16
+sfr = "GPIO1_DATA_IN.PORT1_DIN",                      "Memory",0x40010864,4,base=16,bitRange=0-7
+sfr = "GPIO1_DATA_OUT",                      "Memory",0x40010868,4,base=16
+sfr = "GPIO1_DATA_OUT.PORT1_OUT",                      "Memory",0x40010868,4,base=16,bitRange=0-7
+sfr = "GPIO1_OSET",                      "Memory",0x4001086c,4,base=16
+sfr = "GPIO1_OSET.PORT1_OSET",                      "Memory",0x4001086c,4,base=16,bitRange=0-7
+sfr = "GPIO1_OCLR",                      "Memory",0x40010870,4,base=16
+sfr = "GPIO1_OCLR.PORT1_OCLR",                      "Memory",0x40010870,4,base=16,bitRange=0-7
+sfr = "GPIO1_OTGL",                      "Memory",0x40010874,4,base=16
+sfr = "GPIO1_OTGL.PORT1_OTGL",                      "Memory",0x40010874,4,base=16,bitRange=0-7
+sfr = "GPIO1_INT_SEL",                      "Memory",0x4001087c,4,base=16
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_3_0",                      "Memory",0x4001087c,4,base=16,bitRange=0-3
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_7_4",                      "Memory",0x4001087c,4,base=16,bitRange=4-7
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_11_8",                      "Memory",0x4001087c,4,base=16,bitRange=8-11
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_15_12",                      "Memory",0x4001087c,4,base=16,bitRange=12-15
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_19_16",                      "Memory",0x4001087c,4,base=16,bitRange=16-19
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_23_20",                      "Memory",0x4001087c,4,base=16,bitRange=20-23
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_27_24",                      "Memory",0x4001087c,4,base=16,bitRange=24-27
+sfr = "GPIO1_INT_SEL.INT_SEL_BIT_31_28",                      "Memory",0x4001087c,4,base=16,bitRange=28-31
+
+
+
+
+[SfrGroupInfo]
+group = "GPIO1_GPIO1","GPIO1_CON0","GPIO1_OE","GPIO1_PUE","GPIO1_PDE","GPIO1_OD","GPIO1_IE","GPIO1_SMT","GPIO1_SL","GPIO1_DR","GPIO1_DATA_IN","GPIO1_DATA_OUT","GPIO1_OSET","GPIO1_OCLR","GPIO1_OTGL","GPIO1_INT_SEL"
+
+
+[Sfr]
+;*-------------*
+;  GPIO2  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "GPIO2_CON0",                      "Memory",0x40010880,4,base=16
+sfr = "GPIO2_CON0.PORT2_0_SEL",                      "Memory",0x40010880,4,base=16,bitRange=0-3
+sfr = "GPIO2_CON0.PORT2_1_SEL",                      "Memory",0x40010880,4,base=16,bitRange=4-7
+sfr = "GPIO2_CON0.PORT2_2_SEL",                      "Memory",0x40010880,4,base=16,bitRange=8-11
+sfr = "GPIO2_CON0.PORT2_3_SEL",                      "Memory",0x40010880,4,base=16,bitRange=12-15
+sfr = "GPIO2_CON0.PORT2_4_SEL",                      "Memory",0x40010880,4,base=16,bitRange=16-19
+sfr = "GPIO2_CON0.PORT2_5_SEL",                      "Memory",0x40010880,4,base=16,bitRange=20-23
+sfr = "GPIO2_CON0.PORT2_6_SEL",                      "Memory",0x40010880,4,base=16,bitRange=24-27
+sfr = "GPIO2_CON0.PORT2_7_SEL",                      "Memory",0x40010880,4,base=16,bitRange=28-31
+sfr = "GPIO2_OE",                      "Memory",0x40010884,4,base=16
+sfr = "GPIO2_OE.PORT0_OE",                      "Memory",0x40010884,4,base=16,bitRange=0-7
+sfr = "GPIO2_PUE",                      "Memory",0x40010888,4,base=16
+sfr = "GPIO2_PUE.PORT2_PUE",                      "Memory",0x40010888,4,base=16,bitRange=0-7
+sfr = "GPIO2_PDE",                      "Memory",0x4001088c,4,base=16
+sfr = "GPIO2_PDE.PORT0_PDE",                      "Memory",0x4001088c,4,base=16,bitRange=0-15
+sfr = "GPIO2_OD",                      "Memory",0x40010890,4,base=16
+sfr = "GPIO2_OD.PORT2_OD",                      "Memory",0x40010890,4,base=16,bitRange=0-7
+sfr = "GPIO2_IE",                      "Memory",0x40010894,4,base=16
+sfr = "GPIO2_IE.PORT2_OD",                      "Memory",0x40010894,4,base=16,bitRange=0-7
+sfr = "GPIO2_SMT",                      "Memory",0x40010898,4,base=16
+sfr = "GPIO2_SMT.PORT0_SMT",                      "Memory",0x40010898,4,base=16,bitRange=0-15
+sfr = "GPIO2_DR",                      "Memory",0x400108a0,4,base=16
+sfr = "GPIO2_DR.PORT0_0_DR",                      "Memory",0x400108a0,4,base=16,bitRange=0-1
+sfr = "GPIO2_DR.PORT0_1_DR",                      "Memory",0x400108a0,4,base=16,bitRange=2-3
+sfr = "GPIO2_DR.PORT0_2_DR",                      "Memory",0x400108a0,4,base=16,bitRange=4-5
+sfr = "GPIO2_DR.PORT0_3_DR",                      "Memory",0x400108a0,4,base=16,bitRange=6-7
+sfr = "GPIO2_DR.PORT0_4_DR",                      "Memory",0x400108a0,4,base=16,bitRange=8-9
+sfr = "GPIO2_DR.PORT0_5_DR",                      "Memory",0x400108a0,4,base=16,bitRange=10-11
+sfr = "GPIO2_DR.PORT0_6_DR",                      "Memory",0x400108a0,4,base=16,bitRange=12-13
+sfr = "GPIO2_DR.PORT0_7_DR",                      "Memory",0x400108a0,4,base=16,bitRange=14-15
+sfr = "GPIO2_DATA_IN",                      "Memory",0x400108a4,4,base=16
+sfr = "GPIO2_DATA_IN.PORT2_DIN",                      "Memory",0x400108a4,4,base=16,bitRange=0-7
+sfr = "GPIO2_DATA_OUT",                      "Memory",0x400108a8,4,base=16
+sfr = "GPIO2_DATA_OUT.PORT2_OSET",                      "Memory",0x400108a8,4,base=16,bitRange=0-7
+sfr = "GPIO2_OSET",                      "Memory",0x400108ac,4,base=16
+sfr = "GPIO2_OSET.PORT2_OSET",                      "Memory",0x400108ac,4,base=16,bitRange=0-7
+sfr = "GPIO2_OCLR",                      "Memory",0x400108b0,4,base=16
+sfr = "GPIO2_OCLR.PORT2_OCLR",                      "Memory",0x400108b0,4,base=16,bitRange=0-7
+sfr = "GPIO2_OTGL",                      "Memory",0x400108b4,4,base=16
+sfr = "GPIO2_OTGL.PORT2_OTGL",                      "Memory",0x400108b4,4,base=16,bitRange=0-7
+sfr = "GPIO2_INT_SEL",                      "Memory",0x400108bc,4,base=16
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_3_0",                      "Memory",0x400108bc,4,base=16,bitRange=0-3
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_7_4",                      "Memory",0x400108bc,4,base=16,bitRange=4-7
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_11_8",                      "Memory",0x400108bc,4,base=16,bitRange=8-11
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_15_12",                      "Memory",0x400108bc,4,base=16,bitRange=12-15
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_19_16",                      "Memory",0x400108bc,4,base=16,bitRange=16-19
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_23_20",                      "Memory",0x400108bc,4,base=16,bitRange=20-23
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_27_24",                      "Memory",0x400108bc,4,base=16,bitRange=24-27
+sfr = "GPIO2_INT_SEL.INT_SEL_BIT_31_28",                      "Memory",0x400108bc,4,base=16,bitRange=28-31
+
+
+
+
+[SfrGroupInfo]
+group = "GPIO2_GPIO2","GPIO2_CON0","GPIO2_OE","GPIO2_PUE","GPIO2_PDE","GPIO2_OD","GPIO2_IE","GPIO2_SMT","GPIO2_DR","GPIO2_DATA_IN","GPIO2_DATA_OUT","GPIO2_OSET","GPIO2_OCLR","GPIO2_OTGL","GPIO2_INT_SEL"
+
+
+[Sfr]
+;*-------------*
+;  GPIO3  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "GPIO3_CON0",                      "Memory",0x400108c0,4,base=16
+sfr = "GPIO3_CON0.PORT3_0_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=0-3
+sfr = "GPIO3_CON0.PORT3_1_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=4-7
+sfr = "GPIO3_CON0.PORT3_2_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=8-11
+sfr = "GPIO3_CON0.PORT3_3_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=12-15
+sfr = "GPIO3_CON0.PORT3_4_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=16-19
+sfr = "GPIO3_CON0.PORT3_5_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=20-23
+sfr = "GPIO3_CON0.PORT3_6_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=24-27
+sfr = "GPIO3_CON0.PORT3_7_SEL",                      "Memory",0x400108c0,4,base=16,bitRange=28-31
+sfr = "GPIO3_OE",                      "Memory",0x400108c4,4,base=16
+sfr = "GPIO3_OE.PORT0_OE",                      "Memory",0x400108c4,4,base=16,bitRange=0-7
+sfr = "GPIO3_PUE",                      "Memory",0x400108c8,4,base=16
+sfr = "GPIO3_PUE.PORT3_PUE",                      "Memory",0x400108c8,4,base=16,bitRange=0-7
+sfr = "GPIO3_PDE",                      "Memory",0x400108cc,4,base=16
+sfr = "GPIO3_PDE.PORT0_PDE",                      "Memory",0x400108cc,4,base=16,bitRange=0-15
+sfr = "GPIO3_OD",                      "Memory",0x400108d0,4,base=16
+sfr = "GPIO3_OD.PORT3_OD",                      "Memory",0x400108d0,4,base=16,bitRange=0-7
+sfr = "GPIO3_IE",                      "Memory",0x400108d4,4,base=16
+sfr = "GPIO3_IE.PORT3_OD",                      "Memory",0x400108d4,4,base=16,bitRange=0-7
+sfr = "GPIO3_SMT",                      "Memory",0x400108d8,4,base=16
+sfr = "GPIO3_SMT.PORT0_SMT",                      "Memory",0x400108d8,4,base=16,bitRange=0-15
+sfr = "GPIO3_DR",                      "Memory",0x400108e0,4,base=16
+sfr = "GPIO3_DR.PORT0_0_DR",                      "Memory",0x400108e0,4,base=16,bitRange=0-1
+sfr = "GPIO3_DR.PORT0_1_DR",                      "Memory",0x400108e0,4,base=16,bitRange=2-3
+sfr = "GPIO3_DR.PORT0_2_DR",                      "Memory",0x400108e0,4,base=16,bitRange=4-5
+sfr = "GPIO3_DR.PORT0_3_DR",                      "Memory",0x400108e0,4,base=16,bitRange=6-7
+sfr = "GPIO3_DR.PORT0_4_DR",                      "Memory",0x400108e0,4,base=16,bitRange=8-9
+sfr = "GPIO3_DR.PORT0_5_DR",                      "Memory",0x400108e0,4,base=16,bitRange=10-11
+sfr = "GPIO3_DR.PORT0_6_DR",                      "Memory",0x400108e0,4,base=16,bitRange=12-13
+sfr = "GPIO3_DR.PORT0_7_DR",                      "Memory",0x400108e0,4,base=16,bitRange=14-15
+sfr = "GPIO3_DATA_IN",                      "Memory",0x400108e4,4,base=16
+sfr = "GPIO3_DATA_IN.PORT3_DIN",                      "Memory",0x400108e4,4,base=16,bitRange=0-7
+sfr = "GPIO3_DATA_OUT",                      "Memory",0x400108e8,4,base=16
+sfr = "GPIO3_DATA_OUT.PORT3_OUT",                      "Memory",0x400108e8,4,base=16,bitRange=0-7
+sfr = "GPIO3_OSET",                      "Memory",0x400108ec,4,base=16
+sfr = "GPIO3_OSET.PORT3_OSET",                      "Memory",0x400108ec,4,base=16,bitRange=0-7
+sfr = "GPIO3_OCLR",                      "Memory",0x400108f0,4,base=16
+sfr = "GPIO3_OCLR.PORT3_OCLR",                      "Memory",0x400108f0,4,base=16,bitRange=0-7
+sfr = "GPIO3_OTGL",                      "Memory",0x400108f4,4,base=16
+sfr = "GPIO3_OTGL.PORT3_OTGL",                      "Memory",0x400108f4,4,base=16,bitRange=0-7
+sfr = "GPIO3_INT_SEL",                      "Memory",0x400108fc,4,base=16
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_3_0",                      "Memory",0x400108fc,4,base=16,bitRange=0-3
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_7_4",                      "Memory",0x400108fc,4,base=16,bitRange=4-7
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_11_8",                      "Memory",0x400108fc,4,base=16,bitRange=8-11
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_15_12",                      "Memory",0x400108fc,4,base=16,bitRange=12-15
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_19_16",                      "Memory",0x400108fc,4,base=16,bitRange=16-19
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_23_20",                      "Memory",0x400108fc,4,base=16,bitRange=20-23
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_27_24",                      "Memory",0x400108fc,4,base=16,bitRange=24-27
+sfr = "GPIO3_INT_SEL.INT_SEL_BIT_31_28",                      "Memory",0x400108fc,4,base=16,bitRange=28-31
+
+
+
+
+[SfrGroupInfo]
+group = "GPIO3_GPIO3","GPIO3_CON0","GPIO3_OE","GPIO3_PUE","GPIO3_PDE","GPIO3_OD","GPIO3_IE","GPIO3_SMT","GPIO3_DR","GPIO3_DATA_IN","GPIO3_DATA_OUT","GPIO3_OSET","GPIO3_OCLR","GPIO3_OTGL","GPIO3_INT_SEL"
+
+
+[Sfr]
+;*-------------*
+;  GPIO4  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "GPIO4_CON0",                      "Memory",0x40010900,4,base=16
+sfr = "GPIO4_CON0.PORT4_0_SEL",                      "Memory",0x40010900,4,base=16,bitRange=0-3
+sfr = "GPIO4_CON0.PORT4_1_SEL",                      "Memory",0x40010900,4,base=16,bitRange=4-7
+sfr = "GPIO4_CON0.PORT4_2_SEL",                      "Memory",0x40010900,4,base=16,bitRange=8-11
+sfr = "GPIO4_CON0.PORT4_3_SEL",                      "Memory",0x40010900,4,base=16,bitRange=12-15
+sfr = "GPIO4_CON0.PORT4_4_SEL",                      "Memory",0x40010900,4,base=16,bitRange=16-19
+sfr = "GPIO4_CON0.PORT4_5_SEL",                      "Memory",0x40010900,4,base=16,bitRange=20-23
+sfr = "GPIO4_CON0.PORT4_6_SEL",                      "Memory",0x40010900,4,base=16,bitRange=24-27
+sfr = "GPIO4_CON0.PORT4_7_SEL",                      "Memory",0x40010900,4,base=16,bitRange=28-31
+sfr = "GPIO4_OE",                      "Memory",0x40010904,4,base=16
+sfr = "GPIO4_OE.PORT0_OE",                      "Memory",0x40010904,4,base=16,bitRange=0-2
+sfr = "GPIO4_PUE",                      "Memory",0x40010908,4,base=16
+sfr = "GPIO4_PUE.PORT4_PUE",                      "Memory",0x40010908,4,base=16,bitRange=0-2
+sfr = "GPIO4_PDE",                      "Memory",0x4001090c,4,base=16
+sfr = "GPIO4_PDE.PORT0_PDE",                      "Memory",0x4001090c,4,base=16,bitRange=0-15
+sfr = "GPIO4_OD",                      "Memory",0x40010910,4,base=16
+sfr = "GPIO4_OD.PORT4_OD",                      "Memory",0x40010910,4,base=16,bitRange=0-2
+sfr = "GPIO4_IE",                      "Memory",0x40010914,4,base=16
+sfr = "GPIO4_IE.PORT4_OD",                      "Memory",0x40010914,4,base=16,bitRange=0-2
+sfr = "GPIO4_SMT",                      "Memory",0x40010918,4,base=16
+sfr = "GPIO4_SMT.PORT0_SMT",                      "Memory",0x40010918,4,base=16,bitRange=0-15
+sfr = "GPIO4_DR",                      "Memory",0x40010920,4,base=16
+sfr = "GPIO4_DR.PORT0_0_DR",                      "Memory",0x40010920,4,base=16,bitRange=0-1
+sfr = "GPIO4_DR.PORT0_1_DR",                      "Memory",0x40010920,4,base=16,bitRange=2-3
+sfr = "GPIO4_DR.PORT0_2_DR",                      "Memory",0x40010920,4,base=16,bitRange=4-5
+sfr = "GPIO4_DR.PORT0_3_DR",                      "Memory",0x40010920,4,base=16,bitRange=6-7
+sfr = "GPIO4_DR.PORT0_4_DR",                      "Memory",0x40010920,4,base=16,bitRange=8-9
+sfr = "GPIO4_DR.PORT0_5_DR",                      "Memory",0x40010920,4,base=16,bitRange=10-11
+sfr = "GPIO4_DR.PORT0_6_DR",                      "Memory",0x40010920,4,base=16,bitRange=12-13
+sfr = "GPIO4_DR.PORT0_7_DR",                      "Memory",0x40010920,4,base=16,bitRange=14-15
+sfr = "GPIO4_DATA_IN",                      "Memory",0x40010924,4,base=16
+sfr = "GPIO4_DATA_IN.PORT4_DIN",                      "Memory",0x40010924,4,base=16,bitRange=0-2
+sfr = "GPIO4_DATA_OUT",                      "Memory",0x40010928,4,base=16
+sfr = "GPIO4_DATA_OUT.PORT0_OSET",                      "Memory",0x40010928,4,base=16,bitRange=0-2
+sfr = "GPIO4_OSET",                      "Memory",0x4001092c,4,base=16
+sfr = "GPIO4_OSET.PORT4_OSET",                      "Memory",0x4001092c,4,base=16,bitRange=0-2
+sfr = "GPIO4_OCLR",                      "Memory",0x40010930,4,base=16
+sfr = "GPIO4_OCLR.PORT4_OCLR",                      "Memory",0x40010930,4,base=16,bitRange=0-2
+sfr = "GPIO4_OTGL",                      "Memory",0x40010934,4,base=16
+sfr = "GPIO4_OTGL.PORT4_OTGL",                      "Memory",0x40010934,4,base=16,bitRange=0-2
+sfr = "GPIO4_INT_SEL",                      "Memory",0x4001093c,4,base=16
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_3_0",                      "Memory",0x4001093c,4,base=16,bitRange=0-3
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_7_4",                      "Memory",0x4001093c,4,base=16,bitRange=4-7
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_11_8",                      "Memory",0x4001093c,4,base=16,bitRange=8-11
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_15_12",                      "Memory",0x4001093c,4,base=16,bitRange=12-15
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_19_16",                      "Memory",0x4001093c,4,base=16,bitRange=16-19
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_23_20",                      "Memory",0x4001093c,4,base=16,bitRange=20-23
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_27_24",                      "Memory",0x4001093c,4,base=16,bitRange=24-27
+sfr = "GPIO4_INT_SEL.INT_SEL_BIT_31_28",                      "Memory",0x4001093c,4,base=16,bitRange=28-31
+
+
+
+
+[SfrGroupInfo]
+group = "GPIO4_GPIO4","GPIO4_CON0","GPIO4_OE","GPIO4_PUE","GPIO4_PDE","GPIO4_OD","GPIO4_IE","GPIO4_SMT","GPIO4_DR","GPIO4_DATA_IN","GPIO4_DATA_OUT","GPIO4_OSET","GPIO4_OCLR","GPIO4_OTGL","GPIO4_INT_SEL"
+
+
+[Sfr]
+;*-------------*
+;  DISPLAY  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "DISPLAY_LCDCON",                      "Memory",0x40011800,4,base=16
+sfr = "DISPLAY_LCDCON.CLKCD",                      "Memory",0x40011800,4,base=16,bitRange=0-12
+sfr = "DISPLAY_LCDCON.COMNUM",                      "Memory",0x40011800,4,base=16,bitRange=20-22
+sfr = "DISPLAY_LCDCON.ABWAVE",                      "Memory",0x40011800,4,base=16,bitRange=28
+sfr = "DISPLAY_LCDCON.LCDEN",                      "Memory",0x40011800,4,base=16,bitRange=30
+sfr = "DISPLAY_LCDCON.CLKSEL",                      "Memory",0x40011800,4,base=16,bitRange=16-17
+sfr = "DISPLAY_SEGOFCOM0",                      "Memory",0x40011804,4,base=16
+sfr = "DISPLAY_SEGOFCOM0.value",                      "Memory",0x40011804,4,base=16,bitRange=0-19
+sfr = "DISPLAY_SEGOFCOM1",                      "Memory",0x40011808,4,base=16
+sfr = "DISPLAY_SEGOFCOM1.value",                      "Memory",0x40011808,4,base=16,bitRange=0-19
+sfr = "DISPLAY_SEGOFCOM2",                      "Memory",0x4001180c,4,base=16
+sfr = "DISPLAY_SEGOFCOM2.value",                      "Memory",0x4001180c,4,base=16,bitRange=0-19
+sfr = "DISPLAY_SEGOFCOM3",                      "Memory",0x40011810,4,base=16
+sfr = "DISPLAY_SEGOFCOM3.value",                      "Memory",0x40011810,4,base=16,bitRange=0-19
+sfr = "DISPLAY_LEDCON",                      "Memory",0x40011828,4,base=16
+sfr = "DISPLAY_LEDCON.CLKCD",                      "Memory",0x40011828,4,base=16,bitRange=0-20
+sfr = "DISPLAY_LEDCON.leden",                      "Memory",0x40011828,4,base=16,bitRange=21
+sfr = "DISPLAY_LEDCON.LEDNUM",                      "Memory",0x40011828,4,base=16,bitRange=24-25
+sfr = "DISPLAY_LEDCON.ledrange",                      "Memory",0x40011828,4,base=16,bitRange=28-29
+sfr = "DISPLAY_LED32",                      "Memory",0x4001182c,4,base=16
+sfr = "DISPLAY_LED32.onoff",                      "Memory",0x4001182c,4,base=16,bitRange=0-31
+sfr = "DISPLAY_LED24",                      "Memory",0x40011830,4,base=16
+sfr = "DISPLAY_LED24.onoff",                      "Memory",0x40011830,4,base=16,bitRange=0-23
+sfr = "DISPLAY_LEDG0123DUTYCYCLE",                      "Memory",0x40011834,4,base=16
+sfr = "DISPLAY_LEDG0123DUTYCYCLE.G0",                      "Memory",0x40011834,4,base=16,bitRange=0-7
+sfr = "DISPLAY_LEDG0123DUTYCYCLE.G1",                      "Memory",0x40011834,4,base=16,bitRange=8-15
+sfr = "DISPLAY_LEDG0123DUTYCYCLE.G2",                      "Memory",0x40011834,4,base=16,bitRange=16-23
+sfr = "DISPLAY_LEDG0123DUTYCYCLE.G3",                      "Memory",0x40011834,4,base=16,bitRange=24-31
+sfr = "DISPLAY_LEDG4567DUTYCYCLE",                      "Memory",0x40011838,4,base=16
+sfr = "DISPLAY_LEDG4567DUTYCYCLE.G4",                      "Memory",0x40011838,4,base=16,bitRange=0-7
+sfr = "DISPLAY_LEDG4567DUTYCYCLE.G5",                      "Memory",0x40011838,4,base=16,bitRange=8-15
+sfr = "DISPLAY_LEDG4567DUTYCYCLE.G6",                      "Memory",0x40011838,4,base=16,bitRange=16-23
+sfr = "DISPLAY_LEDG4567DUTYCYCLE.G7",                      "Memory",0x40011838,4,base=16,bitRange=24-31
+sfr = "DISPLAY_LEDSCAN",                      "Memory",0x4001183c,4,base=16
+sfr = "DISPLAY_LEDSCAN.GRP1DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=12-13
+sfr = "DISPLAY_LEDSCAN.GRP2DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=14-15
+sfr = "DISPLAY_LEDSCAN.GRP3DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=16-17
+sfr = "DISPLAY_LEDSCAN.GRP4DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=18-19
+sfr = "DISPLAY_LEDSCAN.GRP5DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=20-21
+sfr = "DISPLAY_LEDSCAN.GRP6DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=22-23
+sfr = "DISPLAY_LEDSCAN.GRP7DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=24-25
+sfr = "DISPLAY_LEDSCAN.GRP8DRVCAPABILITY",                      "Memory",0x4001183c,4,base=16,bitRange=26-27
+sfr = "DISPLAY_LEDSCAN.AUTODRVCAPACITY",                      "Memory",0x4001183c,4,base=16,bitRange=31
+sfr = "DISPLAY_CPCON",                      "Memory",0x40011840,4,base=16
+sfr = "DISPLAY_CPCON.PD",                      "Memory",0x40011840,4,base=16,bitRange=0
+sfr = "DISPLAY_CPCON.BYPASS",                      "Memory",0x40011840,4,base=16,bitRange=1
+sfr = "DISPLAY_CPCON.LCDOUT",                      "Memory",0x40011840,4,base=16,bitRange=2-4
+sfr = "DISPLAY_CPCON.LCDREF",                      "Memory",0x40011840,4,base=16,bitRange=5-6
+sfr = "DISPLAY_CPCON.LEVEL",                      "Memory",0x40011840,4,base=16,bitRange=8
+sfr = "DISPLAY_CPCON.VLCDOK",                      "Memory",0x40011840,4,base=16,bitRange=16
+sfr = "DISPLAY_CPCON.CPGD",                      "Memory",0x40011840,4,base=16,bitRange=17
+sfr = "DISPLAY_COMSEGEN",                      "Memory",0x40011844,4,base=16
+sfr = "DISPLAY_COMSEGEN.LCDSEGEN",                      "Memory",0x40011844,4,base=16,bitRange=0-19
+sfr = "DISPLAY_COMSEGEN.LCDCOMEN",                      "Memory",0x40011844,4,base=16,bitRange=20-23
+sfr = "DISPLAY_INTCON",                      "Memory",0x40011848,4,base=16
+sfr = "DISPLAY_INTCON.VLCDOKINTEN",                      "Memory",0x40011848,4,base=16,bitRange=0
+sfr = "DISPLAY_INTCON.CPGDINTEN",                      "Memory",0x40011848,4,base=16,bitRange=1
+sfr = "DISPLAY_INTCON.VLCDOKSTA",                      "Memory",0x40011848,4,base=16,bitRange=2
+sfr = "DISPLAY_INTCON.CPGDSTA",                      "Memory",0x40011848,4,base=16,bitRange=3
+sfr = "DISPLAY_LEDCURRNET",                      "Memory",0x4001184c,4,base=16
+sfr = "DISPLAY_LEDCURRNET.CURRENT",                      "Memory",0x4001184c,4,base=16,bitRange=4-5
+
+
+
+
+[SfrGroupInfo]
+group = "DISPLAY_DISPLAY","DISPLAY_LCDCON","DISPLAY_SEGOFCOM0","DISPLAY_SEGOFCOM1","DISPLAY_SEGOFCOM2","DISPLAY_SEGOFCOM3","DISPLAY_SEGWAVE","DISPLAY_COM0PHASE","DISPLAY_COM1PHASE","DISPLAY_COM2PHASE","DISPLAY_COM3PHASE","DISPLAY_LEDCON","DISPLAY_LED32","DISPLAY_LED24","DISPLAY_LEDG0123DUTYCYCLE","DISPLAY_LEDG4567DUTYCYCLE","DISPLAY_LEDSCAN","DISPLAY_CPCON","DISPLAY_COMSEGEN","DISPLAY_INTCON","DISPLAY_LEDCURRNET"
+
+
+[Sfr]
+;*-------------*
+;  ADC  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "ADC_CONFIG1",                      "Memory",0x40012800,4,base=16
+sfr = "ADC_CONFIG1.DR",                      "Memory",0x40012800,4,base=16,bitRange=0-3
+sfr = "ADC_CONFIG1.SINGLE_SHOT",                      "Memory",0x40012800,4,base=16,bitRange=4
+sfr = "ADC_CONFIG1.CONSCNV",                      "Memory",0x40012800,4,base=16,bitRange=8
+sfr = "ADC_CONFIG1.SINCTYPE",                      "Memory",0x40012800,4,base=16,bitRange=16-17
+sfr = "ADC_ADCCHCON",                      "Memory",0x40012804,4,base=16
+sfr = "ADC_ADCCHCON.PSEL",                      "Memory",0x40012804,4,base=16,bitRange=0-3
+sfr = "ADC_ADCCHCON.NSEL",                      "Memory",0x40012804,4,base=16,bitRange=4-7
+sfr = "ADC_ADCBUFCON",                      "Memory",0x40012808,4,base=16
+sfr = "ADC_ADCBUFCON.EN",                      "Memory",0x40012808,4,base=16,bitRange=0
+sfr = "ADC_ADCBUFCON.RANGE",                      "Memory",0x40012808,4,base=16,bitRange=1-2
+sfr = "ADC_ADCBUFCON.USER_TRIM",                      "Memory",0x40012808,4,base=16,bitRange=4-8
+sfr = "ADC_ADCBUFCON.VS_TRIM_SEL",                      "Memory",0x40012808,4,base=16,bitRange=9
+sfr = "ADC_ADCBUFCON.PULLDOWN",                      "Memory",0x40012808,4,base=16,bitRange=10
+sfr = "ADC_ADC_CTRL",                      "Memory",0x4001280c,4,base=16
+sfr = "ADC_ADC_CTRL.MOD_PDB",                      "Memory",0x4001280c,4,base=16,bitRange=0
+sfr = "ADC_ADC_CTRL.MOD_PDB_AMP",                      "Memory",0x4001280c,4,base=16,bitRange=1
+sfr = "ADC_PGA_CTRL",                      "Memory",0x40012810,4,base=16
+sfr = "ADC_PGA_CTRL.PGA_PD",                      "Memory",0x40012810,4,base=16,bitRange=0
+sfr = "ADC_PGA_CTRL.PGA_BYP",                      "Memory",0x40012810,4,base=16,bitRange=1
+sfr = "ADC_PGA_CTRL.PGA_RESET",                      "Memory",0x40012810,4,base=16,bitRange=2
+sfr = "ADC_PGA_CTRL.PGA_LP_EN",                      "Memory",0x40012810,4,base=16,bitRange=3
+sfr = "ADC_PGA_CTRL.BOOST",                      "Memory",0x40012810,4,base=16,bitRange=8
+sfr = "ADC_PGACTRL1",                      "Memory",0x40012814,4,base=16
+sfr = "ADC_PGACTRL1.PGA_CHOP",                      "Memory",0x40012814,4,base=16,bitRange=0-1
+sfr = "ADC_PGA_GAIN",                      "Memory",0x40012818,4,base=16
+sfr = "ADC_PGA_GAIN.GAIN",                      "Memory",0x40012818,4,base=16,bitRange=0-3
+sfr = "ADC_ADCGAINDIFF",                      "Memory",0x4001281c,4,base=16
+sfr = "ADC_ADCGAINDIFF.GAIN",                      "Memory",0x4001281c,4,base=16,bitRange=0-23
+sfr = "ADC_ADCOFFSETDIFF",                      "Memory",0x40012820,4,base=16
+sfr = "ADC_ADCOFFSETDIFF.OFFSET",                      "Memory",0x40012820,4,base=16,bitRange=0-23
+sfr = "ADC_ADCGAINSE",                      "Memory",0x40012824,4,base=16
+sfr = "ADC_ADCGAINSE.GAIN",                      "Memory",0x40012824,4,base=16,bitRange=0-23
+sfr = "ADC_ADCOFFSETSE",                      "Memory",0x40012828,4,base=16
+sfr = "ADC_ADCOFFSETSE.OFFSET",                      "Memory",0x40012828,4,base=16,bitRange=0-23
+sfr = "ADC_ADCDATA0",                      "Memory",0x40012830,4,base=16
+sfr = "ADC_ADCDATA0.OVF",                      "Memory",0x40012830,4,base=16,bitRange=0
+sfr = "ADC_ADCDATA0.RDY",                      "Memory",0x40012830,4,base=16,bitRange=1
+sfr = "ADC_ADCDATA0.DATA",                      "Memory",0x40012830,4,base=16,bitRange=8-31
+sfr = "ADC_ADCDATA1",                      "Memory",0x40012834,4,base=16
+sfr = "ADC_ADCDATA1.OVF",                      "Memory",0x40012834,4,base=16,bitRange=0
+sfr = "ADC_ADCDATA1.RDY",                      "Memory",0x40012834,4,base=16,bitRange=1
+sfr = "ADC_ADCDATA1.DATA",                      "Memory",0x40012834,4,base=16,bitRange=8-31
+sfr = "ADC_ADCDATA2",                      "Memory",0x40012838,4,base=16
+sfr = "ADC_ADCDATA2.OVF",                      "Memory",0x40012838,4,base=16,bitRange=0
+sfr = "ADC_ADCDATA2.RDY",                      "Memory",0x40012838,4,base=16,bitRange=1
+sfr = "ADC_ADCDATA2.DATA",                      "Memory",0x40012838,4,base=16,bitRange=8-31
+sfr = "ADC_ADCDATA3",                      "Memory",0x4001283c,4,base=16
+sfr = "ADC_ADCDATA3.OVF",                      "Memory",0x4001283c,4,base=16,bitRange=0
+sfr = "ADC_ADCDATA3.RDY",                      "Memory",0x4001283c,4,base=16,bitRange=1
+sfr = "ADC_ADCDATA3.DATA",                      "Memory",0x4001283c,4,base=16,bitRange=8-31
+sfr = "ADC_ADCDATA4",                      "Memory",0x40012840,4,base=16
+sfr = "ADC_ADCDATA4.OVF",                      "Memory",0x40012840,4,base=16,bitRange=0
+sfr = "ADC_ADCDATA4.RDY",                      "Memory",0x40012840,4,base=16,bitRange=1
+sfr = "ADC_ADCDATA4.DATA",                      "Memory",0x40012840,4,base=16,bitRange=8-31
+sfr = "ADC_ADCDATA5",                      "Memory",0x40012844,4,base=16
+sfr = "ADC_ADCDATA5.OVF",                      "Memory",0x40012844,4,base=16,bitRange=0
+sfr = "ADC_ADCDATA5.RDY",                      "Memory",0x40012844,4,base=16,bitRange=1
+sfr = "ADC_ADCDATA5.DATA",                      "Memory",0x40012844,4,base=16,bitRange=8-31
+sfr = "ADC_SEQCFGDIFFCH",                      "Memory",0x40012860,4,base=16
+sfr = "ADC_SEQCFGDIFFCH.ch0diff",                      "Memory",0x40012860,4,base=16,bitRange=0-1
+sfr = "ADC_SEQCFGDIFFCH.ch1diff",                      "Memory",0x40012860,4,base=16,bitRange=2-3
+sfr = "ADC_SEQCFGDIFFCH.ch2diff",                      "Memory",0x40012860,4,base=16,bitRange=4-5
+sfr = "ADC_SEQCFGDIFFCH.ch3diff",                      "Memory",0x40012860,4,base=16,bitRange=6-7
+sfr = "ADC_SEQCFGDIFFCH.ch4diff",                      "Memory",0x40012860,4,base=16,bitRange=8-9
+sfr = "ADC_SEQCFGDIFFCH.ch5diff",                      "Memory",0x40012860,4,base=16,bitRange=10-11
+sfr = "ADC_ADCDIGCON",                      "Memory",0x40012864,4,base=16
+sfr = "ADC_ADCDIGCON.CHEN",                      "Memory",0x40012864,4,base=16,bitRange=0-7
+sfr = "ADC_ADCDIGCON.seqen",                      "Memory",0x40012864,4,base=16,bitRange=8
+sfr = "ADC_ADCDIGCON.seqstall",                      "Memory",0x40012864,4,base=16,bitRange=9
+sfr = "ADC_ADCDIGCON.seqdmaen",                      "Memory",0x40012864,4,base=16,bitRange=10
+sfr = "ADC_ADCDIGCON.seqinten",                      "Memory",0x40012864,4,base=16,bitRange=11
+sfr = "ADC_ADCDIGCON.adcdmaen",                      "Memory",0x40012864,4,base=16,bitRange=12
+sfr = "ADC_ADCDIGCON.adcinten",                      "Memory",0x40012864,4,base=16,bitRange=13
+sfr = "ADC_ADCDIGCON.adcintsta",                      "Memory",0x40012864,4,base=16,bitRange=14
+sfr = "ADC_ADCDIGCON.seqintsta",                      "Memory",0x40012864,4,base=16,bitRange=15
+sfr = "ADC_ADCDIGCON.RESTART",                      "Memory",0x40012864,4,base=16,bitRange=16
+sfr = "ADC_TEMPGAIN",                      "Memory",0x40012868,4,base=16
+sfr = "ADC_TEMPGAIN.Gain",                      "Memory",0x40012868,4,base=16,bitRange=0
+sfr = "ADC_TEMPOFFSET",                      "Memory",0x4001286c,4,base=16
+sfr = "ADC_TEMPOFFSET.Offset",                      "Memory",0x4001286c,4,base=16,bitRange=0
+sfr = "ADC_DIGCOMTH",                      "Memory",0x40012870,4,base=16
+sfr = "ADC_DIGCOMTH.TH",                      "Memory",0x40012870,4,base=16,bitRange=0-31
+sfr = "ADC_DIGCOMP_HYS",                      "Memory",0x40012874,4,base=16
+sfr = "ADC_DIGCOMP_HYS.HYS",                      "Memory",0x40012874,4,base=16,bitRange=0-31
+sfr = "ADC_DIGCOMCON",                      "Memory",0x40012878,4,base=16
+sfr = "ADC_DIGCOMCON.CON",                      "Memory",0x40012878,4,base=16,bitRange=0-31
+sfr = "ADC_BOOSTMOD",                      "Memory",0x40012880,4,base=16
+sfr = "ADC_BOOSTMOD.MOD_BOOST",                      "Memory",0x40012880,4,base=16,bitRange=0
+sfr = "ADC_BOOSTMOD.MOD_BOOST2",                      "Memory",0x40012880,4,base=16,bitRange=1
+sfr = "ADC_SEQCFGCHN",                      "Memory",0x400128e0,4,base=16
+sfr = "ADC_SEQCFGCHP",                      "Memory",0x400128e4,4,base=16
+sfr = "ADC_SEQCFGOSR",                      "Memory",0x400128e8,4,base=16
+sfr = "ADC_SEQADCCLKCD",                      "Memory",0x400128ec,4,base=16
+sfr = "ADC_SEQCFGBOOST",                      "Memory",0x400128f0,4,base=16
+sfr = "ADC_SEQCFGGAIN",                      "Memory",0x400128f4,4,base=16
+
+
+
+
+[SfrGroupInfo]
+group = "ADC_ADC","ADC_CONFIG1","ADC_ADCCHCON","ADC_ADCBUFCON","ADC_ADC_CTRL","ADC_PGA_CTRL","ADC_PGACTRL1","ADC_PGA_GAIN","ADC_ADCGAINDIFF","ADC_ADCOFFSETDIFF","ADC_ADCGAINSE","ADC_ADCOFFSETSE","ADC_ADCDATA[5:0]","ADC_SEQCFGDIFFCH","ADC_ADCDIGCON","ADC_TEMPGAIN","ADC_TEMPOFFSET","ADC_DIGCOMTH","ADC_DIGCOMP_HYS","ADC_DIGCOMCON","ADC_BOOSTMOD","ADC_ADCCHOP","ADC_ADCTST0","ADC_ADCTST1","ADC_PGATST","ADC_SEQCFGCHN","ADC_SEQCFGCHP","ADC_SEQCFGOSR","ADC_SEQADCCLKCD","ADC_SEQCFGBOOST","ADC_SEQCFGGAIN"
+
+
+[Sfr]
+;*-------------*
+;  TIMER1  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "TIMER1_TIMx_CR1",                      "Memory",0x40012c00,4,base=16
+sfr = "TIMER1_TIMx_CR1.CEN",                      "Memory",0x40012c00,4,base=16,bitRange=0
+sfr = "TIMER1_TIMx_CR1.UDIS",                      "Memory",0x40012c00,4,base=16,bitRange=1
+sfr = "TIMER1_TIMx_CR1.URS",                      "Memory",0x40012c00,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_CR1.OPM",                      "Memory",0x40012c00,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_CR1.DIR",                      "Memory",0x40012c00,4,base=16,bitRange=4
+sfr = "TIMER1_TIMx_CR1.CMS",                      "Memory",0x40012c00,4,base=16,bitRange=5-6
+sfr = "TIMER1_TIMx_CR1.ARPE",                      "Memory",0x40012c00,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_CR2",                      "Memory",0x40012c04,4,base=16
+sfr = "TIMER1_TIMx_CR2.CCUS",                      "Memory",0x40012c04,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_CR2.CCDS",                      "Memory",0x40012c04,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_CR2.MMS",                      "Memory",0x40012c04,4,base=16,bitRange=4-6
+sfr = "TIMER1_TIMx_CR2.TI1S",                      "Memory",0x40012c04,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_CR2.OIS1",                      "Memory",0x40012c04,4,base=16,bitRange=8
+sfr = "TIMER1_TIMx_CR2.OIS1N",                      "Memory",0x40012c04,4,base=16,bitRange=9
+sfr = "TIMER1_TIMx_CR2.OIS2",                      "Memory",0x40012c04,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_CR2.OIS2N",                      "Memory",0x40012c04,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_CR2.OIS3",                      "Memory",0x40012c04,4,base=16,bitRange=12
+sfr = "TIMER1_TIMx_CR2.OIS3N",                      "Memory",0x40012c04,4,base=16,bitRange=13
+sfr = "TIMER1_TIMx_CR2.OIS4",                      "Memory",0x40012c04,4,base=16,bitRange=14
+sfr = "TIMER1_TIMx_SMCR",                      "Memory",0x40012c08,4,base=16
+sfr = "TIMER1_TIMx_SMCR.SMS",                      "Memory",0x40012c08,4,base=16,bitRange=0-2
+sfr = "TIMER1_TIMx_SMCR.TS",                      "Memory",0x40012c08,4,base=16,bitRange=4-6
+sfr = "TIMER1_TIMx_SMCR.MSM",                      "Memory",0x40012c08,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_SMCR.ETF",                      "Memory",0x40012c08,4,base=16,bitRange=8-11
+sfr = "TIMER1_TIMx_SMCR.ETPS",                      "Memory",0x40012c08,4,base=16,bitRange=12-13
+sfr = "TIMER1_TIMx_SMCR.ECE",                      "Memory",0x40012c08,4,base=16,bitRange=14
+sfr = "TIMER1_TIMx_SMCR.ETP",                      "Memory",0x40012c08,4,base=16,bitRange=15
+sfr = "TIMER1_TIMx_DIER",                      "Memory",0x40012c0c,4,base=16
+sfr = "TIMER1_TIMx_DIER.UIE",                      "Memory",0x40012c0c,4,base=16,bitRange=0
+sfr = "TIMER1_TIMx_DIER.CC1IE",                      "Memory",0x40012c0c,4,base=16,bitRange=1
+sfr = "TIMER1_TIMx_DIER.CC2IE",                      "Memory",0x40012c0c,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_DIER.CC3IE",                      "Memory",0x40012c0c,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_DIER.CC4IE",                      "Memory",0x40012c0c,4,base=16,bitRange=4
+sfr = "TIMER1_TIMx_DIER.COMIE",                      "Memory",0x40012c0c,4,base=16,bitRange=5
+sfr = "TIMER1_TIMx_DIER.TIE",                      "Memory",0x40012c0c,4,base=16,bitRange=6
+sfr = "TIMER1_TIMx_DIER.BIE",                      "Memory",0x40012c0c,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_DIER.UDE",                      "Memory",0x40012c0c,4,base=16,bitRange=8
+sfr = "TIMER1_TIMx_DIER.CC1DE",                      "Memory",0x40012c0c,4,base=16,bitRange=9
+sfr = "TIMER1_TIMx_DIER.CC2DE",                      "Memory",0x40012c0c,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_DIER.CC3DE",                      "Memory",0x40012c0c,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_DIER.CC4DE",                      "Memory",0x40012c0c,4,base=16,bitRange=12
+sfr = "TIMER1_TIMx_DIER.COMDE",                      "Memory",0x40012c0c,4,base=16,bitRange=13
+sfr = "TIMER1_TIMx_DIER.TDE",                      "Memory",0x40012c0c,4,base=16,bitRange=14
+sfr = "TIMER1_TIMx_SR",                      "Memory",0x40012c10,4,base=16
+sfr = "TIMER1_TIMx_SR.UIF",                      "Memory",0x40012c10,4,base=16,bitRange=0
+sfr = "TIMER1_TIMx_SR.CC1IF",                      "Memory",0x40012c10,4,base=16,bitRange=1
+sfr = "TIMER1_TIMx_SR.CC2IF",                      "Memory",0x40012c10,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_SR.CC3IF",                      "Memory",0x40012c10,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_SR.CC4IF",                      "Memory",0x40012c10,4,base=16,bitRange=4
+sfr = "TIMER1_TIMx_SR.COMIF",                      "Memory",0x40012c10,4,base=16,bitRange=5
+sfr = "TIMER1_TIMx_SR.TIF",                      "Memory",0x40012c10,4,base=16,bitRange=6
+sfr = "TIMER1_TIMx_SR.BIF",                      "Memory",0x40012c10,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_SR.CC1OF",                      "Memory",0x40012c10,4,base=16,bitRange=9
+sfr = "TIMER1_TIMx_SR.CC2OF",                      "Memory",0x40012c10,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_SR.CC3OF",                      "Memory",0x40012c10,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_SR.CC4OF",                      "Memory",0x40012c10,4,base=16,bitRange=12
+sfr = "TIMER1_TIMx_EGR",                      "Memory",0x40012c14,4,base=16
+sfr = "TIMER1_TIMx_EGR.UG",                      "Memory",0x40012c14,4,base=16,bitRange=0
+sfr = "TIMER1_TIMx_EGR.CC1G",                      "Memory",0x40012c14,4,base=16,bitRange=1
+sfr = "TIMER1_TIMx_EGR.CC2G",                      "Memory",0x40012c14,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_EGR.CC3G",                      "Memory",0x40012c14,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_EGR.CC4G",                      "Memory",0x40012c14,4,base=16,bitRange=4
+sfr = "TIMER1_TIMx_EGR.COMG",                      "Memory",0x40012c14,4,base=16,bitRange=5
+sfr = "TIMER1_TIMx_EGR.TG",                      "Memory",0x40012c14,4,base=16,bitRange=6
+sfr = "TIMER1_TIMx_EGR.BG",                      "Memory",0x40012c14,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_CCMR1",                      "Memory",0x40012c18,4,base=16
+sfr = "TIMER1_TIMx_CCMR1.CC1S",                      "Memory",0x40012c18,4,base=16,bitRange=0-1
+sfr = "TIMER1_TIMx_CCMR1.OC1FE",                      "Memory",0x40012c18,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_CCMR1.OC1PE",                      "Memory",0x40012c18,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_CCMR1.OC1M",                      "Memory",0x40012c18,4,base=16,bitRange=4-6
+sfr = "TIMER1_TIMx_CCMR1.OC1CE",                      "Memory",0x40012c18,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_CCMR1.CC2S",                      "Memory",0x40012c18,4,base=16,bitRange=8-9
+sfr = "TIMER1_TIMx_CCMR1.OC2FE",                      "Memory",0x40012c18,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_CCMR1.OC2PE",                      "Memory",0x40012c18,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_CCMR1.OC2M",                      "Memory",0x40012c18,4,base=16,bitRange=12-14
+sfr = "TIMER1_TIMx_CCMR1.OC2CE",                      "Memory",0x40012c18,4,base=16,bitRange=15
+sfr = "TIMER1_TIMx_CCMR2",                      "Memory",0x40012c1c,4,base=16
+sfr = "TIMER1_TIMx_CCMR2.CC3S",                      "Memory",0x40012c1c,4,base=16,bitRange=0-1
+sfr = "TIMER1_TIMx_CCMR2.OC3FE",                      "Memory",0x40012c1c,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_CCMR2.OC3PE",                      "Memory",0x40012c1c,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_CCMR2.OC3M",                      "Memory",0x40012c1c,4,base=16,bitRange=4-6
+sfr = "TIMER1_TIMx_CCMR2.OC3CE",                      "Memory",0x40012c1c,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_CCMR2.CC4S",                      "Memory",0x40012c1c,4,base=16,bitRange=8-9
+sfr = "TIMER1_TIMx_CCMR2.OC4FE",                      "Memory",0x40012c1c,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_CCMR2.OC4PE",                      "Memory",0x40012c1c,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_CCMR2.OC4M",                      "Memory",0x40012c1c,4,base=16,bitRange=12-14
+sfr = "TIMER1_TIMx_CCMR2.OC4CE",                      "Memory",0x40012c1c,4,base=16,bitRange=15
+sfr = "TIMER1_TIMx_CCER",                      "Memory",0x40012c20,4,base=16
+sfr = "TIMER1_TIMx_CCER.CC1E",                      "Memory",0x40012c20,4,base=16,bitRange=0
+sfr = "TIMER1_TIMx_CCER.CC1P",                      "Memory",0x40012c20,4,base=16,bitRange=1
+sfr = "TIMER1_TIMx_CCER.CC1NE",                      "Memory",0x40012c20,4,base=16,bitRange=2
+sfr = "TIMER1_TIMx_CCER.CC1NP",                      "Memory",0x40012c20,4,base=16,bitRange=3
+sfr = "TIMER1_TIMx_CCER.CC2E",                      "Memory",0x40012c20,4,base=16,bitRange=4
+sfr = "TIMER1_TIMx_CCER.CC2P",                      "Memory",0x40012c20,4,base=16,bitRange=5
+sfr = "TIMER1_TIMx_CCER.CC2NE",                      "Memory",0x40012c20,4,base=16,bitRange=6
+sfr = "TIMER1_TIMx_CCER.CC2NP",                      "Memory",0x40012c20,4,base=16,bitRange=7
+sfr = "TIMER1_TIMx_CCER.CC3E",                      "Memory",0x40012c20,4,base=16,bitRange=8
+sfr = "TIMER1_TIMx_CCER.CC3P",                      "Memory",0x40012c20,4,base=16,bitRange=9
+sfr = "TIMER1_TIMx_CCER.CC3NE",                      "Memory",0x40012c20,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_CCER.CC3NP",                      "Memory",0x40012c20,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_CCER.CC4E",                      "Memory",0x40012c20,4,base=16,bitRange=12
+sfr = "TIMER1_TIMx_CCER.CC4P",                      "Memory",0x40012c20,4,base=16,bitRange=13
+sfr = "TIMER1_TIMx_CNT",                      "Memory",0x40012c24,4,base=16
+sfr = "TIMER1_TIMx_CNT.CNT",                      "Memory",0x40012c24,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_PSC",                      "Memory",0x40012c28,4,base=16
+sfr = "TIMER1_TIMx_PSC.PSC",                      "Memory",0x40012c28,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_ARR",                      "Memory",0x40012c2c,4,base=16
+sfr = "TIMER1_TIMx_ARR.ARR",                      "Memory",0x40012c2c,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_RCR",                      "Memory",0x40012c30,4,base=16
+sfr = "TIMER1_TIMx_RCR.REP",                      "Memory",0x40012c30,4,base=16,bitRange=0-7
+sfr = "TIMER1_TIMx_CCR1",                      "Memory",0x40012c34,4,base=16
+sfr = "TIMER1_TIMx_CCR1.CCR1",                      "Memory",0x40012c34,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_CCR2",                      "Memory",0x40012c38,4,base=16
+sfr = "TIMER1_TIMx_CCR2.CCR2",                      "Memory",0x40012c38,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_CCR3",                      "Memory",0x40012c3c,4,base=16
+sfr = "TIMER1_TIMx_CCR3.CCR3",                      "Memory",0x40012c3c,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_CCR4",                      "Memory",0x40012c40,4,base=16
+sfr = "TIMER1_TIMx_CCR4.CCR4",                      "Memory",0x40012c40,4,base=16,bitRange=0-15
+sfr = "TIMER1_TIMx_BDTR",                      "Memory",0x40012c44,4,base=16
+sfr = "TIMER1_TIMx_BDTR.UTG",                      "Memory",0x40012c44,4,base=16,bitRange=0-7
+sfr = "TIMER1_TIMx_BDTR.LOCK",                      "Memory",0x40012c44,4,base=16,bitRange=8-9
+sfr = "TIMER1_TIMx_BDTR.OSSI",                      "Memory",0x40012c44,4,base=16,bitRange=10
+sfr = "TIMER1_TIMx_BDTR.OSSR",                      "Memory",0x40012c44,4,base=16,bitRange=11
+sfr = "TIMER1_TIMx_BDTR.BKE",                      "Memory",0x40012c44,4,base=16,bitRange=12
+sfr = "TIMER1_TIMx_BDTR.BKP",                      "Memory",0x40012c44,4,base=16,bitRange=13
+sfr = "TIMER1_TIMx_BDTR.AOE",                      "Memory",0x40012c44,4,base=16,bitRange=14
+sfr = "TIMER1_TIMx_BDTR.MOE",                      "Memory",0x40012c44,4,base=16,bitRange=15
+sfr = "TIMER1_TIMx_DCR",                      "Memory",0x40012c48,4,base=16
+sfr = "TIMER1_TIMx_DCR.DBA",                      "Memory",0x40012c48,4,base=16,bitRange=0-4
+sfr = "TIMER1_TIMx_DCR.DBL",                      "Memory",0x40012c48,4,base=16,bitRange=8-12
+sfr = "TIMER1_TIMx_DMAR",                      "Memory",0x40012c4c,4,base=16
+sfr = "TIMER1_TIMx_DMAR.DMAB",                      "Memory",0x40012c4c,4,base=16,bitRange=0-15
+
+
+
+
+[SfrGroupInfo]
+group = "TIMER1_TIMER1","TIMER1_TIMx_CR1","TIMER1_TIMx_CR2","TIMER1_TIMx_SMCR","TIMER1_TIMx_DIER","TIMER1_TIMx_SR","TIMER1_TIMx_EGR","TIMER1_TIMx_CCMR1","TIMER1_TIMx_CCMR2","TIMER1_TIMx_CCER","TIMER1_TIMx_CNT","TIMER1_TIMx_PSC","TIMER1_TIMx_ARR","TIMER1_TIMx_RCR","TIMER1_TIMx_CCR1","TIMER1_TIMx_CCR2","TIMER1_TIMx_CCR3","TIMER1_TIMx_CCR4","TIMER1_TIMx_BDTR","TIMER1_TIMx_DCR","TIMER1_TIMx_DMAR"
+
+
+[Sfr]
+;*-------------*
+;  SPI  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "SPI_CTL",                      "Memory",0x40013000,2,base=16
+sfr = "SPI_CTL.SPIEN",                      "Memory",0x40013000,2,base=16,bitRange=0
+sfr = "SPI_CTL.MASEN",                      "Memory",0x40013000,2,base=16,bitRange=1
+sfr = "SPI_CTL.TIM",                      "Memory",0x40013000,2,base=16,bitRange=2
+sfr = "SPI_CTL.ZEN",                      "Memory",0x40013000,2,base=16,bitRange=3
+sfr = "SPI_CTL.RXOF",                      "Memory",0x40013000,2,base=16,bitRange=4
+sfr = "SPI_CTL.OEN",                      "Memory",0x40013000,2,base=16,bitRange=5
+sfr = "SPI_CTL.LSB",                      "Memory",0x40013000,2,base=16,bitRange=6
+sfr = "SPI_CTL.RFLUSH",                      "Memory",0x40013000,2,base=16,bitRange=7
+sfr = "SPI_CTL.TFLUSH",                      "Memory",0x40013000,2,base=16,bitRange=8
+sfr = "SPI_CTL.LOOPBACK",                      "Memory",0x40013000,2,base=16,bitRange=9
+sfr = "SPI_CTL.CON",                      "Memory",0x40013000,2,base=16,bitRange=10
+sfr = "SPI_CTL.CSRST",                      "Memory",0x40013000,2,base=16,bitRange=11
+sfr = "SPI_CTL.CPHA",                      "Memory",0x40013000,2,base=16,bitRange=12
+sfr = "SPI_CTL.CPOL",                      "Memory",0x40013000,2,base=16,bitRange=13
+sfr = "SPI_CTL.WOM",                      "Memory",0x40013000,2,base=16,bitRange=14
+sfr = "SPI_IEN",                      "Memory",0x40013004,2,base=16
+sfr = "SPI_IEN.CS",                      "Memory",0x40013004,2,base=16,bitRange=0
+sfr = "SPI_IEN.TXUNDR",                      "Memory",0x40013004,2,base=16,bitRange=1
+sfr = "SPI_IEN.TXDONE",                      "Memory",0x40013004,2,base=16,bitRange=2
+sfr = "SPI_IEN.TXEMPTY",                      "Memory",0x40013004,2,base=16,bitRange=3
+sfr = "SPI_IEN.RXOVR",                      "Memory",0x40013004,2,base=16,bitRange=4
+sfr = "SPI_IEN.RDY",                      "Memory",0x40013004,2,base=16,bitRange=5
+sfr = "SPI_IEN.XFRDONE",                      "Memory",0x40013004,2,base=16,bitRange=6
+sfr = "SPI_IEN.IRQMODE",                      "Memory",0x40013004,2,base=16,bitRange=7-9
+sfr = "SPI_STAT",                      "Memory",0x40013008,2,base=16
+sfr = "SPI_STAT.IRQ",                      "Memory",0x40013008,2,base=16,bitRange=0
+sfr = "SPI_STAT.TXEMPTY",                      "Memory",0x40013008,2,base=16,bitRange=1
+sfr = "SPI_STAT.TXDONE",                      "Memory",0x40013008,2,base=16,bitRange=2
+sfr = "SPI_STAT.TXUNDR",                      "Memory",0x40013008,2,base=16,bitRange=3
+sfr = "SPI_STAT.TXIRQ",                      "Memory",0x40013008,2,base=16,bitRange=4
+sfr = "SPI_STAT.RXIRQ",                      "Memory",0x40013008,2,base=16,bitRange=5
+sfr = "SPI_STAT.RXOVR",                      "Memory",0x40013008,2,base=16,bitRange=6
+sfr = "SPI_STAT.XFRDONE",                      "Memory",0x40013008,2,base=16,bitRange=7
+sfr = "SPI_STAT.CS",                      "Memory",0x40013008,2,base=16,bitRange=8
+sfr = "SPI_STAT.CSERR",                      "Memory",0x40013008,2,base=16,bitRange=9
+sfr = "SPI_STAT.CSRISE",                      "Memory",0x40013008,2,base=16,bitRange=10
+sfr = "SPI_STAT.CSFALL",                      "Memory",0x40013008,2,base=16,bitRange=11
+sfr = "SPI_FIFOSTAT",                      "Memory",0x4001300c,2,base=16
+sfr = "SPI_FIFOSTAT.TX",                      "Memory",0x4001300c,2,base=16,bitRange=0-3
+sfr = "SPI_FIFOSTAT.RX",                      "Memory",0x4001300c,2,base=16,bitRange=8-11
+sfr = "SPI_RX",                      "Memory",0x40013010,2,base=16
+sfr = "SPI_RX.BYTE1",                      "Memory",0x40013010,2,base=16,bitRange=0-7
+sfr = "SPI_RX.BYTE2",                      "Memory",0x40013010,2,base=16,bitRange=8-15
+sfr = "SPI_TX",                      "Memory",0x40013014,2,base=16
+sfr = "SPI_TX.BYTE1",                      "Memory",0x40013014,2,base=16,bitRange=0-7
+sfr = "SPI_TX.BYTE2",                      "Memory",0x40013014,2,base=16,bitRange=8-15
+sfr = "SPI_DIV",                      "Memory",0x40013018,2,base=16
+sfr = "SPI_DIV.DIV",                      "Memory",0x40013018,2,base=16,bitRange=0-5
+sfr = "SPI_CNT",                      "Memory",0x4001301c,2,base=16
+sfr = "SPI_CNT.VALUES",                      "Memory",0x4001301c,2,base=16,bitRange=0-13
+sfr = "SPI_CNT.FRAMECOUNT",                      "Memory",0x4001301c,2,base=16,bitRange=14
+sfr = "SPI_DMA",                      "Memory",0x40013020,2,base=16
+sfr = "SPI_DMA.EN",                      "Memory",0x40013020,2,base=16,bitRange=0
+sfr = "SPI_DMA.TXEN",                      "Memory",0x40013020,2,base=16,bitRange=1
+sfr = "SPI_DMA.RXEN",                      "Memory",0x40013020,2,base=16,bitRange=2
+sfr = "SPI_DMA.CMDEN",                      "Memory",0x40013020,2,base=16,bitRange=3
+sfr = "SPI_DMA.OVERLAP",                      "Memory",0x40013020,2,base=16,bitRange=4
+sfr = "SPI_DMA.TXBYTES",                      "Memory",0x40013020,2,base=16,bitRange=5-8
+sfr = "SPI_DMA.THREEPIN",                      "Memory",0x40013020,2,base=16,bitRange=9
+
+
+
+
+[SfrGroupInfo]
+group = "SPI_SPI","SPI_CTL","SPI_IEN","SPI_STAT","SPI_FIFOSTAT","SPI_RX","SPI_TX","SPI_DIV","SPI_CNT","SPI_DMA"
+
+
+[Sfr]
+;*-------------*
+;  USART  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "USART_USART_SR",                      "Memory",0x40013800,4,base=16
+sfr = "USART_USART_SR.PE",                      "Memory",0x40013800,4,base=16,bitRange=0
+sfr = "USART_USART_SR.FE",                      "Memory",0x40013800,4,base=16,bitRange=1
+sfr = "USART_USART_SR.NE",                      "Memory",0x40013800,4,base=16,bitRange=2
+sfr = "USART_USART_SR.ORE",                      "Memory",0x40013800,4,base=16,bitRange=3
+sfr = "USART_USART_SR.IDLE",                      "Memory",0x40013800,4,base=16,bitRange=4
+sfr = "USART_USART_SR.RXNE",                      "Memory",0x40013800,4,base=16,bitRange=5
+sfr = "USART_USART_SR.TC",                      "Memory",0x40013800,4,base=16,bitRange=6
+sfr = "USART_USART_SR.TXE",                      "Memory",0x40013800,4,base=16,bitRange=7
+sfr = "USART_USART_SR.LBD",                      "Memory",0x40013800,4,base=16,bitRange=8
+sfr = "USART_USART_SR.CTS",                      "Memory",0x40013800,4,base=16,bitRange=9
+sfr = "USART_USART_DR",                      "Memory",0x40013804,4,base=16
+sfr = "USART_USART_DR.DR",                      "Memory",0x40013804,4,base=16,bitRange=0-7
+sfr = "USART_USART_BRR",                      "Memory",0x40013808,4,base=16
+sfr = "USART_USART_BRR.DIV_Fraction",                      "Memory",0x40013808,4,base=16,bitRange=0-3
+sfr = "USART_USART_BRR.DIV_Mantissa",                      "Memory",0x40013808,4,base=16,bitRange=4-15
+sfr = "USART_USART_CR1",                      "Memory",0x4001380c,4,base=16
+sfr = "USART_USART_CR1.SBK",                      "Memory",0x4001380c,4,base=16,bitRange=0
+sfr = "USART_USART_CR1.RWU",                      "Memory",0x4001380c,4,base=16,bitRange=1
+sfr = "USART_USART_CR1.RE",                      "Memory",0x4001380c,4,base=16,bitRange=2
+sfr = "USART_USART_CR1.TE",                      "Memory",0x4001380c,4,base=16,bitRange=3
+sfr = "USART_USART_CR1.IDLEIE",                      "Memory",0x4001380c,4,base=16,bitRange=4
+sfr = "USART_USART_CR1.RXNEIE",                      "Memory",0x4001380c,4,base=16,bitRange=5
+sfr = "USART_USART_CR1.TCIE",                      "Memory",0x4001380c,4,base=16,bitRange=6
+sfr = "USART_USART_CR1.TXEIE",                      "Memory",0x4001380c,4,base=16,bitRange=7
+sfr = "USART_USART_CR1.PEIE",                      "Memory",0x4001380c,4,base=16,bitRange=8
+sfr = "USART_USART_CR1.PS",                      "Memory",0x4001380c,4,base=16,bitRange=9
+sfr = "USART_USART_CR1.PCE",                      "Memory",0x4001380c,4,base=16,bitRange=10
+sfr = "USART_USART_CR1.WAKE",                      "Memory",0x4001380c,4,base=16,bitRange=11
+sfr = "USART_USART_CR1.M",                      "Memory",0x4001380c,4,base=16,bitRange=12
+sfr = "USART_USART_CR1.UE",                      "Memory",0x4001380c,4,base=16,bitRange=13
+sfr = "USART_USART_CR2",                      "Memory",0x40013810,4,base=16
+sfr = "USART_USART_CR2.ADD",                      "Memory",0x40013810,4,base=16,bitRange=0-3
+sfr = "USART_USART_CR2.LBDL",                      "Memory",0x40013810,4,base=16,bitRange=5
+sfr = "USART_USART_CR2.LBDIE",                      "Memory",0x40013810,4,base=16,bitRange=6
+sfr = "USART_USART_CR2.LBCL",                      "Memory",0x40013810,4,base=16,bitRange=8
+sfr = "USART_USART_CR2.CPHA",                      "Memory",0x40013810,4,base=16,bitRange=9
+sfr = "USART_USART_CR2.CPOL",                      "Memory",0x40013810,4,base=16,bitRange=10
+sfr = "USART_USART_CR2.CLKEN",                      "Memory",0x40013810,4,base=16,bitRange=11
+sfr = "USART_USART_CR2.STOP",                      "Memory",0x40013810,4,base=16,bitRange=12-13
+sfr = "USART_USART_CR2.LINEN",                      "Memory",0x40013810,4,base=16,bitRange=14
+sfr = "USART_USART_CR3",                      "Memory",0x40013814,4,base=16
+sfr = "USART_USART_CR3.EIE",                      "Memory",0x40013814,4,base=16,bitRange=0
+sfr = "USART_USART_CR3.IREN",                      "Memory",0x40013814,4,base=16,bitRange=1
+sfr = "USART_USART_CR3.IRLP",                      "Memory",0x40013814,4,base=16,bitRange=2
+sfr = "USART_USART_CR3.HDSEL",                      "Memory",0x40013814,4,base=16,bitRange=3
+sfr = "USART_USART_CR3.NACK",                      "Memory",0x40013814,4,base=16,bitRange=4
+sfr = "USART_USART_CR3.SCEN",                      "Memory",0x40013814,4,base=16,bitRange=5
+sfr = "USART_USART_CR3.DMAR",                      "Memory",0x40013814,4,base=16,bitRange=6
+sfr = "USART_USART_CR3.DMAT",                      "Memory",0x40013814,4,base=16,bitRange=7
+sfr = "USART_USART_CR3.RTSE",                      "Memory",0x40013814,4,base=16,bitRange=8
+sfr = "USART_USART_CR3.CTSE",                      "Memory",0x40013814,4,base=16,bitRange=9
+sfr = "USART_USART_CR3.CTSIE",                      "Memory",0x40013814,4,base=16,bitRange=10
+sfr = "USART_USART_GTPR",                      "Memory",0x40013818,4,base=16
+sfr = "USART_USART_GTPR.PSC",                      "Memory",0x40013818,4,base=16,bitRange=0-7
+sfr = "USART_USART_GTPR.GT",                      "Memory",0x40013818,4,base=16,bitRange=8-15
+
+
+
+
+[SfrGroupInfo]
+group = "USART_USART","USART_USART_SR","USART_USART_DR","USART_USART_BRR","USART_USART_CR1","USART_USART_CR2","USART_USART_CR3","USART_USART_GTPR"
+
+
+[Sfr]
+;*-------------*
+;  DMA  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "DMA_ISR",                      "Memory",0x40020000,4,base=16
+sfr = "DMA_ISR.TCIF",                      "Memory",0x40020000,4,base=16,bitRange=0
+sfr = "DMA_ISR.TEIF",                      "Memory",0x40020000,4,base=16,bitRange=1
+sfr = "DMA_ISR.LCIF",                      "Memory",0x40020000,4,base=16,bitRange=2
+sfr = "DMA_IFCR",                      "Memory",0x40020004,4,base=16
+sfr = "DMA_IFCR.CTCIF",                      "Memory",0x40020004,4,base=16,bitRange=0
+sfr = "DMA_IFCR.CTEIF",                      "Memory",0x40020004,4,base=16,bitRange=1
+sfr = "DMA_IFCR.CLCIF",                      "Memory",0x40020004,4,base=16,bitRange=2
+sfr = "DMA_CCR",                      "Memory",0x40020008,4,base=16
+sfr = "DMA_CCR.TCIE",                      "Memory",0x40020008,4,base=16,bitRange=1
+sfr = "DMA_CCR.TEIE",                      "Memory",0x40020008,4,base=16,bitRange=2
+sfr = "DMA_CCR.SRCINC",                      "Memory",0x40020008,4,base=16,bitRange=3
+sfr = "DMA_CCR.DSTINC",                      "Memory",0x40020008,4,base=16,bitRange=4
+sfr = "DMA_CCR.SRCSIZE",                      "Memory",0x40020008,4,base=16,bitRange=5-6
+sfr = "DMA_CCR.DSTSIZE",                      "Memory",0x40020008,4,base=16,bitRange=7-8
+sfr = "DMA_CCR.REQMODE",                      "Memory",0x40020008,4,base=16,bitRange=9
+sfr = "DMA_CCR.CIRC",                      "Memory",0x40020008,4,base=16,bitRange=15
+sfr = "DMA_CNDTR",                      "Memory",0x4002000c,4,base=16
+sfr = "DMA_CNDTR.DNT",                      "Memory",0x4002000c,4,base=16,bitRange=0-15
+sfr = "DMA_CDAR",                      "Memory",0x40020010,4,base=16
+sfr = "DMA_CDAR.DA",                      "Memory",0x40020010,4,base=16,bitRange=0-31
+sfr = "DMA_CSAR",                      "Memory",0x40020014,4,base=16
+sfr = "DMA_CSAR.SA",                      "Memory",0x40020014,4,base=16,bitRange=0-31
+sfr = "DMA_SETUP",                      "Memory",0x40020018,4,base=16
+sfr = "DMA_SETUP.EN",                      "Memory",0x40020018,4,base=16,bitRange=0
+sfr = "DMA_SETUP.MODE",                      "Memory",0x40020018,4,base=16,bitRange=1
+sfr = "DMA_SETUP.LCIE",                      "Memory",0x40020018,4,base=16,bitRange=2
+sfr = "DMA_SETUP.HWREQEN",                      "Memory",0x40020018,4,base=16,bitRange=8-14
+sfr = "DMA_LBAR",                      "Memory",0x4002001c,4,base=16
+sfr = "DMA_LBAR.LBA",                      "Memory",0x4002001c,4,base=16,bitRange=0-31
+sfr = "DMA_PIXEL0",                      "Memory",0x40020020,4,base=16
+sfr = "DMA_PIXEL0.PIXEL0",                      "Memory",0x40020020,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL1",                      "Memory",0x40020024,4,base=16
+sfr = "DMA_PIXEL1.PIXEL1",                      "Memory",0x40020024,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL2",                      "Memory",0x40020028,4,base=16
+sfr = "DMA_PIXEL2.PIXEL2",                      "Memory",0x40020028,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL3",                      "Memory",0x4002002c,4,base=16
+sfr = "DMA_PIXEL3.PIXEL3",                      "Memory",0x4002002c,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL4",                      "Memory",0x40020030,4,base=16
+sfr = "DMA_PIXEL4.PIXEL4",                      "Memory",0x40020030,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL5",                      "Memory",0x40020034,4,base=16
+sfr = "DMA_PIXEL5.PIXEL5",                      "Memory",0x40020034,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL6",                      "Memory",0x40020038,4,base=16
+sfr = "DMA_PIXEL6.PIXEL6",                      "Memory",0x40020038,4,base=16,bitRange=0-15
+sfr = "DMA_PIXEL7",                      "Memory",0x4002003c,4,base=16
+sfr = "DMA_PIXEL7.PIXEL7",                      "Memory",0x4002003c,4,base=16,bitRange=0-15
+sfr = "DMA_LISTNUM",                      "Memory",0x40020040,4,base=16
+sfr = "DMA_LISTNUM.NUM",                      "Memory",0x40020040,4,base=16,bitRange=0-10
+
+
+
+
+[SfrGroupInfo]
+group = "DMA_DMA","DMA_ISR","DMA_IFCR","DMA_CCR","DMA_CNDTR","DMA_CDAR","DMA_CSAR","DMA_SETUP","DMA_LBAR","DMA_PIXEL0","DMA_PIXEL1","DMA_PIXEL2","DMA_PIXEL3","DMA_PIXEL4","DMA_PIXEL5","DMA_PIXEL6","DMA_PIXEL7","DMA_LISTNUM"
+
+
+[Sfr]
+;*-------------*
+;  RCC  
+;*-------------*
+;    Name                                  Zone   Address   Bytesize   Radix   Range
+;*--------------------------------------------------------------------------------------*
+
+sfr = "RCC_RCC_CR",                      "Memory",0x40021000,4,base=16
+sfr = "RCC_RCC_CR.HSION",                      "Memory",0x40021000,4,base=16,bitRange=0
+sfr = "RCC_RCC_CR.PVDRSTEN",                      "Memory",0x40021000,4,base=16,bitRange=2
+sfr = "RCC_RCC_CFGR",                      "Memory",0x40021004,4,base=16
+sfr = "RCC_RCC_CFGR.SW",                      "Memory",0x40021004,4,base=16,bitRange=0-1
+sfr = "RCC_RCC_CFGR.SWS",                      "Memory",0x40021004,4,base=16,bitRange=2-3
+sfr = "RCC_RCC_CFGR.HPRE",                      "Memory",0x40021004,4,base=16,bitRange=4-7
+sfr = "RCC_RCC_CFGR.PPRE1",                      "Memory",0x40021004,4,base=16,bitRange=8-10
+sfr = "RCC_RCC_CFGR.PPRE2",                      "Memory",0x40021004,4,base=16,bitRange=11-13
+sfr = "RCC_RCC_CFGR.MCO",                      "Memory",0x40021004,4,base=16,bitRange=24-26
+sfr = "RCC_RCC_CFGR.ADCDIV",                      "Memory",0x40021004,4,base=16,bitRange=28-31
+sfr = "RCC_RCC_CIR",                      "Memory",0x40021008,4,base=16
+sfr = "RCC_RCC_CIR.LSIRDYF",                      "Memory",0x40021008,4,base=16,bitRange=0
+sfr = "RCC_RCC_CIR.LSIRDYIE",                      "Memory",0x40021008,4,base=16,bitRange=8
+sfr = "RCC_RCC_CIR.LSIRDYC",                      "Memory",0x40021008,4,base=16,bitRange=1
+sfr = "RCC_RCC_APB2RSTR",                      "Memory",0x4002100c,4,base=16
+sfr = "RCC_RCC_APB2RSTR.IOPRST",                      "Memory",0x4002100c,4,base=16,bitRange=2
+sfr = "RCC_RCC_APB2RSTR.DISPRST",                      "Memory",0x4002100c,4,base=16,bitRange=6
+sfr = "RCC_RCC_APB2RSTR.ADC1RST",                      "Memory",0x4002100c,4,base=16,bitRange=9
+sfr = "RCC_RCC_APB2RSTR.TIM1RST",                      "Memory",0x4002100c,4,base=16,bitRange=11
+sfr = "RCC_RCC_APB2RSTR.SPI1RST",                      "Memory",0x4002100c,4,base=16,bitRange=12
+sfr = "RCC_RCC_APB2RSTR.USART1RST",                      "Memory",0x4002100c,4,base=16,bitRange=14
+sfr = "RCC_RCC_APB1RSTR",                      "Memory",0x40021010,4,base=16
+sfr = "RCC_RCC_APB1RSTR.TIM2RST",                      "Memory",0x40021010,4,base=16,bitRange=0
+sfr = "RCC_RCC_APB1RSTR.QSPIRST",                      "Memory",0x40021010,4,base=16,bitRange=15
+sfr = "RCC_RCC_APB1RSTR.BEEPRST",                      "Memory",0x40021010,4,base=16,bitRange=20
+sfr = "RCC_RCC_APB1RSTR.I2C1RST",                      "Memory",0x40021010,4,base=16,bitRange=21
+sfr = "RCC_RCC_APB1RSTR.BKPRST",                      "Memory",0x40021010,4,base=16,bitRange=27
+sfr = "RCC_RCC_APB1RSTR.PWRRST",                      "Memory",0x40021010,4,base=16,bitRange=28
+sfr = "RCC_RCC_APB1RSTR.AFERST",                      "Memory",0x40021010,4,base=16,bitRange=29
+sfr = "RCC_RCC_AHBENR",                      "Memory",0x40021014,4,base=16
+sfr = "RCC_RCC_AHBENR.DMA1EN",                      "Memory",0x40021014,4,base=16,bitRange=0
+sfr = "RCC_RCC_AHBENR.SRAMEN",                      "Memory",0x40021014,4,base=16,bitRange=2
+sfr = "RCC_RCC_AHBENR.FILTFEN",                      "Memory",0x40021014,4,base=16,bitRange=4
+sfr = "RCC_RCC_APB2ENR",                      "Memory",0x40021018,4,base=16
+sfr = "RCC_RCC_APB2ENR.IOPEN",                      "Memory",0x40021018,4,base=16,bitRange=2
+sfr = "RCC_RCC_APB2ENR.DISPEN",                      "Memory",0x40021018,4,base=16,bitRange=6
+sfr = "RCC_RCC_APB2ENR.ADC1EN",                      "Memory",0x40021018,4,base=16,bitRange=9
+sfr = "RCC_RCC_APB2ENR.TIM1EN",                      "Memory",0x40021018,4,base=16,bitRange=11
+sfr = "RCC_RCC_APB2ENR.SPI1EN",                      "Memory",0x40021018,4,base=16,bitRange=12
+sfr = "RCC_RCC_APB2ENR.USART1EN",                      "Memory",0x40021018,4,base=16,bitRange=14
+sfr = "RCC_RCC_APB1ENR",                      "Memory",0x4002101c,4,base=16
+sfr = "RCC_RCC_APB1ENR.TIM2EN",                      "Memory",0x4002101c,4,base=16,bitRange=0
+sfr = "RCC_RCC_APB1ENR.QSPIEN",                      "Memory",0x4002101c,4,base=16,bitRange=15
+sfr = "RCC_RCC_APB1ENR.BEEPEN",                      "Memory",0x4002101c,4,base=16,bitRange=20
+sfr = "RCC_RCC_APB1ENR.I2C1EN",                      "Memory",0x4002101c,4,base=16,bitRange=21
+sfr = "RCC_RCC_APB1ENR.BKPEN",                      "Memory",0x4002101c,4,base=16,bitRange=27
+sfr = "RCC_RCC_APB1ENR.PWREN",                      "Memory",0x4002101c,4,base=16,bitRange=28
+sfr = "RCC_RCC_APB1ENR.AFEEN",                      "Memory",0x4002101c,4,base=16,bitRange=29
+sfr = "RCC_RCC_BDCR",                      "Memory",0x40021020,4,base=16
+sfr = "RCC_RCC_BDCR.LSEON",                      "Memory",0x40021020,4,base=16,bitRange=0
+sfr = "RCC_RCC_BDCR.IWDGCLKSEL",                      "Memory",0x40021020,4,base=16,bitRange=3
+sfr = "RCC_RCC_BDCR.BEEPCLKSEL",                      "Memory",0x40021020,4,base=16,bitRange=4
+sfr = "RCC_RCC_BDCR.DISPCLKSEL",                      "Memory",0x40021020,4,base=16,bitRange=5-6
+sfr = "RCC_RCC_BDCR.RTCSEL",                      "Memory",0x40021020,4,base=16,bitRange=8-9
+sfr = "RCC_RCC_BDCR.RTCEN",                      "Memory",0x40021020,4,base=16,bitRange=15
+sfr = "RCC_RCC_BDCR.BDRST",                      "Memory",0x40021020,4,base=16,bitRange=16
+sfr = "RCC_RCC_CSR",                      "Memory",0x40021024,4,base=16
+sfr = "RCC_RCC_CSR.LSIRDY",                      "Memory",0x40021024,4,base=16,bitRange=1
+sfr = "RCC_RCC_CSR.GPIO_RETAIN",                      "Memory",0x40021024,4,base=16,bitRange=2
+sfr = "RCC_RCC_CSR.ANA_RETAIN",                      "Memory",0x40021024,4,base=16,bitRange=3
+sfr = "RCC_RCC_CSR.RMVF",                      "Memory",0x40021024,4,base=16,bitRange=24
+sfr = "RCC_RCC_CSR.PVDRSTF",                      "Memory",0x40021024,4,base=16,bitRange=25
+sfr = "RCC_RCC_CSR.PINRSTF",                      "Memory",0x40021024,4,base=16,bitRange=26
+sfr = "RCC_RCC_CSR.PORRSTF",                      "Memory",0x40021024,4,base=16,bitRange=27
+sfr = "RCC_RCC_CSR.SFTRSTF",                      "Memory",0x40021024,4,base=16,bitRange=28
+sfr = "RCC_RCC_CSR.IWDGRSTF",                      "Memory",0x40021024,4,base=16,bitRange=29
+
+
+
+
+[SfrGroupInfo]
+group = "RCC_RCC","RCC_RCC_CR","RCC_RCC_CFGR","RCC_RCC_CIR","RCC_RCC_APB2RSTR","RCC_RCC_APB1RSTR","RCC_RCC_AHBENR","RCC_RCC_APB2ENR","RCC_RCC_APB1ENR","RCC_RCC_BDCR","RCC_RCC_CSR"
+
+

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<flash_board>
+  <pass>
+    <loader>FlashLH32M0S3x.flash</loader>
+	<range>CODE 0x00000000 0x0001FFFF</range>
+  </pass>
+</flash_board>
+

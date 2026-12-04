@@ -1,0 +1,10 @@
+# PyModRTU - Modbus RTU 主站工具 依赖
+# 安装方式：pip install -r requirements.txt
+#
+# 如使用本地 pymodbus 源码：
+#   pip install d:\QK\software\OpenModScan-1.14.1\pymodbus-3.12.1[serial]
+# 否则从 PyPI 安装：
+#   pip install pymodbus[serial]>=3.12.0
+
+pymodbus[serial]>=3.12.0
+PySide6>=6.5.0
