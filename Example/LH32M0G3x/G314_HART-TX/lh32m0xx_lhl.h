@@ -18,7 +18,7 @@
 /* Define to use LHL Peripheral Drivers --------------------------------------*/
 #define USE_LHL_DRIVERS                 /* 使用LHL驱动库                       */
 
-#define LHL_UART_PRINTF pUART0          /* !!! 启用此定义则调用lhl.c的printf实现 */
+//#define LHL_UART_PRINTF pUART1        /* 本板pUART0为HART调制解调器接口，恒定4mA固件不启用串口打印以降低功耗 */
 
 /* Select the right Package and Pinout ---------------------------------------*/
 //#define QFN48_PKG

@@ -8,6 +8,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "lh32m0xx_lhl.h"
+#include "hart_tx.h"
 
 /* Private define ------------------------------------------------------------*/
 
@@ -73,6 +74,26 @@ void SysTick_Handler(void)
 /*  available peripheral interrupt handler's name please refer to the startup */
 /*  file (startup.s).                                                         */
 /******************************************************************************/
+
+/**
+  * @brief  This function handles UART0 interrupt request.
+  * @param  None
+  * @retval None
+  */
+void UART0_IRQHandler(void)
+{
+    hart_tx_uart0_irq_handler();
+}
+
+/**
+  * @brief  This function handles BTIMER_0 (TIM5) interrupt request.
+  * @param  None
+  * @retval None
+  */
+void TIM5_IRQHandler(void)
+{
+    hart_tx_btim0_irq_handler();
+}
 
 /**
   * @brief  This function handles PPP interrupt request.

@@ -49,7 +49,7 @@
             <InvalidFlash>1</InvalidFlash>
           </TargetStatus>
           <OutputDirectory>.\Objects\</OutputDirectory>
-          <OutputName>G314_HART</OutputName>
+          <OutputName>G314_HART-TX</OutputName>
           <CreateExecutable>1</CreateExecutable>
           <CreateLib>0</CreateLib>
           <CreateHexFile>1</CreateHexFile>
@@ -393,6 +393,11 @@
               <FileName>lh32m0xx_it.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\lh32m0xx_it.c</FilePath>
+            </File>
+            <File>
+              <FileName>hart_tx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\hart_tx.c</FilePath>
             </File>
           </Files>
         </Group>
