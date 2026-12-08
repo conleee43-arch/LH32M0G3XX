@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LH32M0G3xx 多通道采集+恒流源激励+ DMA 自动化切换</title>
 <style>
   :root {
@@ -79,40 +79,42 @@
   #header {
     height: 52px;
     flex-shrink: 0;
-    padding: 0 14px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
 
   .header-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
 
   .title-accent {
-    width: 5px;
-    height: 28px;
+    width: 4px;
+    height: 24px;
     border-radius: 3px;
     background: linear-gradient(180deg, var(--step1-blue) 0%, var(--step2-purple) 55%, var(--group3-green) 100%);
     flex-shrink: 0;
   }
 
   .main-title {
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 700;
     color: var(--navy);
-    letter-spacing: 0.2px;
+    letter-spacing: 0.1px;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .header-right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
@@ -120,9 +122,10 @@
     background: #EFF6FF;
     border: 1px solid #BFDBFE;
     color: #1E3A8A;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    padding: 5px 11px;
+    letter-spacing: -0.2px;
+    padding: 4px 8px;
     border-radius: 999px;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
@@ -131,7 +134,7 @@
   #controls {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
     background: #F1F5F9;
     padding: 3px;
     border-radius: 8px;
@@ -145,8 +148,9 @@
     font-family: inherit;
     font-size: 11px;
     font-weight: 600;
-    padding: 4px 8px;
+    padding: 4px 7px;
     border-radius: 5px;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.15s;
   }
@@ -261,11 +265,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 3px 7px;
+    padding: 3.5px 8px;
     border-radius: 6px;
     background: #F8FAFC;
     border: 1px solid #E2E8F0;
-    font-size: 11px;
+    font-size: 11.5px;
     line-height: 1.25;
   }
 
@@ -293,13 +297,14 @@
     font-weight: 700;
     color: var(--navy);
     white-space: nowrap;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 
   .reg-val {
     font-weight: 600;
     color: var(--text-main);
     white-space: nowrap;
+    font-size: 11.5px;
     font-variant-numeric: tabular-nums;
   }
 
@@ -307,7 +312,7 @@
     display: inline-block;
     font-size: 11px;
     font-weight: 700;
-    padding: 1px 6px;
+    padding: 1px 7px;
     border-radius: 4px;
     white-space: nowrap;
   }
@@ -332,7 +337,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 11.5px;
     color: var(--text-muted);
     margin-bottom: 2px;
   }
@@ -371,15 +376,15 @@
   .insight-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
   }
 
   .insight-item {
     display: flex;
     align-items: baseline;
     gap: 6px;
-    font-size: 11px;
-    line-height: 1.3;
+    font-size: 11.5px;
+    line-height: 1.35;
     color: #334155;
     padding: 3px 6px;
     border-radius: 5px;
@@ -436,7 +441,7 @@
     background: #F8FAFC;
     border: 1.5px solid #E2E8F0;
     border-radius: 7px;
-    padding: 5px 9px;
+    padding: 7px 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -481,22 +486,22 @@
   }
 
   .ps-title {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--navy);
     white-space: nowrap;
   }
 
   .ps-time {
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
     color: var(--text-muted);
     white-space: nowrap;
   }
 
   .ps-desc {
-    font-size: 11px;
-    line-height: 1.28;
+    font-size: 11.5px;
+    line-height: 1.32;
     color: #334155;
     white-space: nowrap;
     overflow: hidden;
@@ -520,6 +525,7 @@
         <button class="ctrl-btn" id="btn-p1" onclick="jumpPhase(1)">P2</button>
         <button class="ctrl-btn" id="btn-p2" onclick="jumpPhase(2)">P3</button>
         <button class="ctrl-btn" id="btn-p3" onclick="jumpPhase(3)">P4</button>
+        <button class="ctrl-btn" id="btn-frame" onclick="toggleFrame()">当前写入: 帧A</button>
       </div>
     </div>
   </header>
@@ -541,28 +547,28 @@
           <defs>
             <!-- 精致紧凑型箭头 Marker: refX="7.5" 配合 path 终点回缩 2px，精准抵住框边不刺入 -->
             <marker id="arr-muted" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4.8" markerHeight="4.8" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8" />
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"></path>
             </marker>
             <marker id="arr-blue" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB" />
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2563EB"></path>
             </marker>
             <marker id="arr-purple" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED" />
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7C3AED"></path>
             </marker>
             <marker id="arr-green" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669" />
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"></path>
             </marker>
             <marker id="arr-amber" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706" />
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"></path>
             </marker>
             <marker id="arr-red" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626" />
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"></path>
             </marker>
             <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
               <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
+                <feMergeNode in="blur"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
               </feMerge>
             </filter>
           </defs>
@@ -570,280 +576,282 @@
           <!-- ================= 1. 左侧列: 同步触发 + IEXC 路由 + AIN MUX ================= -->
           <!-- Box A1: TIM2 + XLINK0 -->
           <g id="box-tim2">
-            <rect x="8" y="8" width="252" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="18" y="25" font-size="12" font-weight="700" fill="#0F2942">同步节拍与触发路由</text>
-            <rect x="200" y="12" width="52" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE" />
-            <text x="226" y="25" font-size="11" font-weight="700" text-anchor="middle" fill="#1D4ED8" class="mono">4 MHz</text>
+            <rect x="8" y="8" width="252" height="106" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="18" y="25" font-size="12.5" font-weight="700" fill="#0F2942">同步节拍与触发路由</text>
+            <rect x="200" y="12" width="52" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+            <text x="226" y="24.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1D4ED8" class="mono">4 MHz</text>
 
-            <rect id="sub-tim2" x="14" y="35" width="114" height="52" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+            <rect id="sub-tim2" x="14" y="35" width="114" height="52" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"></rect>
             <text x="71" y="51" font-size="12" font-weight="700" text-anchor="middle" fill="#0F2942">TIM2</text>
-            <text x="71" y="66" font-size="11" font-weight="600" text-anchor="middle" fill="#334155" class="mono">PSC=3999 ARR=319</text>
-            <text x="71" y="81" font-size="11" font-weight="600" text-anchor="middle" fill="#2563EB">320ms · TRGO</text>
+            <text x="71" y="66" font-size="10.5" font-weight="600" text-anchor="middle" fill="#334155" class="mono">PSC=3999 ARR=319</text>
+            <text x="71" y="81" font-size="10.5" font-weight="600" text-anchor="middle" fill="#2563EB">320ms · TRGO</text>
 
-            <rect id="sub-xlink" x="150" y="35" width="104" height="52" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+            <rect id="sub-xlink" x="150" y="35" width="104" height="52" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"></rect>
             <text x="202" y="51" font-size="12" font-weight="700" text-anchor="middle" fill="#0F2942">XLINK0</text>
-            <text x="202" y="66" font-size="11" font-weight="600" text-anchor="middle" fill="#334155" class="mono">TIM2_TRGO</text>
-            <text x="202" y="81" font-size="11" font-weight="600" text-anchor="middle" fill="#2563EB" class="mono">→ ADC0_TRIG</text>
+            <text x="202" y="66" font-size="10.5" font-weight="600" text-anchor="middle" fill="#334155" class="mono">TIM2_TRGO</text>
+            <text x="202" y="81" font-size="10.5" font-weight="600" text-anchor="middle" fill="#2563EB" class="mono">→ ADC0_TRIG</text>
 
-            <text x="134" y="104" font-size="11" font-weight="600" text-anchor="middle" fill="#475569" class="mono">HCLK=PCLK1=4MHz (HSI/2÷4)</text>
+            <text x="134" y="104" font-size="10.5" font-weight="600" text-anchor="middle" fill="#475569" class="mono">HCLK=PCLK1=4MHz (HSI/2÷4)</text>
           </g>
 
           <!-- Box A2: 恒流激励 IEXC0 (LOCK) & IEXC1 (寄存器动态路由) -->
           <g id="box-iexc">
-            <rect x="8" y="122" width="252" height="148" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="18" y="139" font-size="12" font-weight="700" fill="#0F2942">恒流源 IEXC 通道路由</text>
-            <rect x="200" y="126" width="52" height="18" rx="4" fill="#ECFDF5" stroke="#A7F3D0" />
-            <text x="226" y="139" font-size="11" font-weight="700" text-anchor="middle" fill="#047857" class="mono">200 µA</text>
+            <rect x="8" y="122" width="252" height="148" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="18" y="139" font-size="12.5" font-weight="700" fill="#0F2942">恒流源 IEXC 通道路由</text>
+            <rect x="200" y="126" width="52" height="18" rx="4" fill="#ECFDF5" stroke="#A7F3D0"></rect>
+            <text x="226" y="138.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857" class="mono">200 µA</text>
 
             <!-- IEXC0 固定组3 -->
-            <rect x="14" y="152" width="58" height="26" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.3" />
+            <rect x="14" y="152" width="58" height="26" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"></rect>
             <text x="43" y="169" font-size="11.5" font-weight="700" text-anchor="middle" fill="#065F46" class="mono">IEXC0</text>
-            <line x1="72" y1="165" x2="171" y2="165" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)" />
-            <rect x="94" y="155" width="52" height="20" rx="4" fill="#D1FAE5" stroke="#059669" />
-            <text x="120" y="169" font-size="11" font-weight="700" text-anchor="middle" fill="#065F46">LOCK</text>
-            <rect x="174" y="152" width="78" height="26" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4" />
-            <text x="213" y="169" font-size="11.5" font-weight="700" text-anchor="middle" fill="#065F46">AIN3 (组3)</text>
+            <line x1="72" y1="165" x2="171" y2="165" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"></line>
+            <rect x="94" y="155" width="52" height="20" rx="4" fill="#D1FAE5" stroke="#059669"></rect>
+            <text x="120" y="168.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#065F46">LOCK</text>
+            <rect x="174" y="152" width="78" height="26" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.4"></rect>
+            <text x="213" y="169" font-size="11" font-weight="700" text-anchor="middle" fill="#065F46">AIN3 (组3)</text>
 
             <!-- 分隔线 -->
-            <line x1="16" y1="186" x2="252" y2="186" stroke="#E2E8F0" stroke-dasharray="3 3" />
+            <line x1="16" y1="186" x2="252" y2="186" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
 
             <!-- IEXC1 片内 MUX 动态路由 -->
-            <rect id="iexc1-src-box" x="14" y="218" width="58" height="26" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+            <rect id="iexc1-src-box" x="14" y="218" width="58" height="26" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"></rect>
             <text x="43" y="235" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">IEXC1</text>
-            <line id="iexc1-feed" x1="72" y1="231" x2="96" y2="231" stroke="#2563EB" stroke-width="2.2" />
+            <line id="iexc1-feed" x1="72" y1="231" x2="96" y2="231" stroke="#2563EB" stroke-width="2.2"></line>
 
             <!-- 片内路由 MUX 节点 -->
-            <rect id="iexc1-mux-box" x="96" y="216" width="42" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
+            <rect id="iexc1-mux-box" x="96" y="216" width="42" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"></rect>
             <text id="iexc1-mux-txt" x="117" y="235" font-size="11" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">MUX</text>
 
             <!-- 路由连线至 AIN2 / AIN5 (带方向箭头) -->
-            <path id="iexc1-path-ain2" d="M 138 225 L 150 225 Q 154 225 154 221 L 154 213 Q 154 209 158 209 L 171 209" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)" />
-            <path id="iexc1-path-ain5" d="M 138 237 L 150 237 Q 154 237 154 241 L 154 249 Q 154 253 158 253 L 171 253" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" marker-end="url(#arr-muted)" />
+            <path id="iexc1-path-ain2" d="M 138 225 L 150 225 Q 154 225 154 221 L 154 213 Q 154 209 158 209 L 171 209" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)"></path>
+            <path id="iexc1-path-ain5" d="M 138 237 L 150 237 Q 154 237 154 241 L 154 249 Q 154 253 158 253 L 171 253" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
             <text x="117" y="261" font-size="10.5" font-weight="700" text-anchor="middle" fill="#B45309">寄存器路由</text>
 
             <!-- 输出端子 -->
-            <rect id="term-ain2" x="174" y="196" width="78" height="25" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" />
-            <text id="term-ain2-txt" x="213" y="213" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF">AIN2 (组1)</text>
+            <rect id="term-ain2" x="174" y="196" width="78" height="25" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"></rect>
+            <text id="term-ain2-txt" x="213" y="212.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1E40AF">AIN2 (组1)</text>
 
-            <rect id="term-ain5" x="174" y="240" width="78" height="25" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
-            <text id="term-ain5-txt" x="213" y="257" font-size="11.5" font-weight="700" text-anchor="middle" fill="#64748B">AIN5 (组2)</text>
+            <rect id="term-ain5" x="174" y="240" width="78" height="25" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
+            <text id="term-ain5-txt" x="213" y="256.5" font-size="11" font-weight="700" text-anchor="middle" fill="#64748B">AIN5 (组2)</text>
           </g>
 
           <!-- Box A3: 模拟输入 & 片内通道复用 MUX -->
           <g id="box-ain">
-            <rect x="8" y="278" width="252" height="204" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="18" y="295" font-size="12" font-weight="700" fill="#0F2942">模拟输入 &amp; 通道复用 MUX</text>
-            <rect x="188" y="282" width="64" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" />
-            <text x="220" y="295" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942">3 组信号</text>
+            <rect x="8" y="278" width="252" height="204" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="18" y="295" font-size="12.5" font-weight="700" fill="#0F2942">模拟输入 &amp; 通道复用 MUX</text>
+            <rect x="190" y="282" width="62" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+            <text x="221" y="294.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0F2942">3 组信号</text>
 
             <!-- 组3 ADC0 固定单端 -->
-            <rect x="14" y="309" width="154" height="28" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.5" />
+            <rect x="14" y="309" width="154" height="28" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"></rect>
             <text x="91" y="327" font-size="11.5" font-weight="700" text-anchor="middle" fill="#065F46" class="mono">AIN4(+) - AVSS(-)</text>
-            <rect x="174" y="312" width="58" height="22" rx="4" fill="#D1FAE5" stroke="#059669" />
-            <text x="203" y="327" font-size="11" font-weight="700" text-anchor="middle" fill="#065F46">LOCK 组3</text>
+            <rect x="174" y="312" width="58" height="22" rx="4" fill="#D1FAE5" stroke="#059669"></rect>
+            <text x="203" y="326.5" font-size="10" font-weight="700" text-anchor="middle" fill="#065F46">LOCK 组3</text>
 
-            <line x1="16" y1="345" x2="252" y2="345" stroke="#E2E8F0" stroke-dasharray="3 3" />
+            <line x1="16" y1="345" x2="252" y2="345" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
 
             <!-- 组1 (Step 1) 差分输入 -->
-            <rect id="term-ain0" x="14" y="357" width="90" height="23" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-            <text id="term-ain0-txt" x="59" y="373" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">AIN0(+) 组1</text>
+            <rect id="term-ain0" x="14" y="357" width="90" height="23" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"></rect>
+            <text id="term-ain0-txt" x="59" y="372.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">AIN0(+) 组1</text>
 
-            <rect id="term-ain1" x="14" y="383" width="90" height="23" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" />
-            <text id="term-ain1-txt" x="59" y="399" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">AIN1(-) 组1</text>
+            <rect id="term-ain1" x="14" y="383" width="90" height="23" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"></rect>
+            <text id="term-ain1-txt" x="59" y="398.5" font-size="11" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">AIN1(-) 组1</text>
 
             <!-- 组2 (Step 2) 差分输入 -->
-            <rect id="term-ain7" x="14" y="421" width="90" height="23" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
-            <text id="term-ain7-txt" x="59" y="437" font-size="11.5" font-weight="700" text-anchor="middle" fill="#64748B" class="mono">AIN7(+) 组2</text>
+            <rect id="term-ain7" x="14" y="421" width="90" height="23" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
+            <text id="term-ain7-txt" x="59" y="436.5" font-size="11" font-weight="700" text-anchor="middle" fill="#64748B" class="mono">AIN7(+) 组2</text>
 
-            <rect id="term-ain8" x="14" y="447" width="90" height="23" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
-            <text id="term-ain8-txt" x="59" y="463" font-size="11.5" font-weight="700" text-anchor="middle" fill="#64748B" class="mono">AIN8(-) 组2</text>
+            <rect id="term-ain8" x="14" y="447" width="90" height="23" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
+            <text id="term-ain8-txt" x="59" y="462.5" font-size="11" font-weight="700" text-anchor="middle" fill="#64748B" class="mono">AIN8(-) 组2</text>
 
             <!-- 片内差分 MUX 路由连线 (带圆角与终点微箭头) -->
-            <path id="mux-path-ain0" d="M 104 369 L 152 369 Q 156 369 156 373 L 156 400 Q 156 404 160 404 L 193 404" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)" />
-            <path id="mux-path-ain1" d="M 104 395 L 142 395 Q 146 395 146 399 L 146 416 Q 146 420 150 420 L 193 420" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)" />
-            <path id="mux-path-ain7" d="M 104 433 L 142 433 Q 146 433 146 429 L 146 412 Q 146 408 150 408 L 193 408" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" marker-end="url(#arr-muted)" />
-            <path id="mux-path-ain8" d="M 104 459 L 152 459 Q 156 459 156 455 L 156 428 Q 156 424 160 424 L 193 424" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" marker-end="url(#arr-muted)" />
+            <path id="mux-path-ain0" d="M 104 369 L 152 369 Q 156 369 156 373 L 156 400 Q 156 404 160 404 L 193 404" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)"></path>
+            <path id="mux-path-ain1" d="M 104 395 L 142 395 Q 146 395 146 399 L 146 416 Q 146 420 150 420 L 193 420" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-blue)"></path>
+            <path id="mux-path-ain7" d="M 104 433 L 142 433 Q 146 433 146 429 L 146 412 Q 146 408 150 408 L 193 408" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+            <path id="mux-path-ain8" d="M 104 459 L 152 459 Q 156 459 156 455 L 156 428 Q 156 424 160 424 L 193 424" fill="none" stroke="#CBD5E1" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
             <!-- MUX 输出至 ADC1 -->
-            <rect id="mux-out-box" x="196" y="392" width="56" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4" />
-            <text x="224" y="410" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942">MUX</text>
+            <rect id="mux-out-box" x="196" y="392" width="56" height="44" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.4"></rect>
+            <text x="224" y="410" font-size="11.5" font-weight="700" text-anchor="middle" fill="#0F2942">MUX</text>
             <text id="mux-out-sub" x="224" y="426" font-size="11" font-weight="700" text-anchor="middle" fill="#2563EB" class="mono">+ / -</text>
           </g>
 
           <!-- ================= 2. 中间列: 双 ADC 内核 + DMA0 + DMA1 ================= -->
           <!-- Box B1: 双 ADC 同步内核 -->
           <g id="box-adc">
-            <rect x="292" y="8" width="248" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="302" y="25" font-size="12" font-weight="700" fill="#0F2942">双 ADC 同步采样内核</text>
-            <rect x="444" y="12" width="88" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1" />
-            <text x="488" y="25" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942">VREF 2.5V · 10SPS</text>
-            <text x="416" y="40" font-size="11" font-weight="600" text-anchor="middle" fill="#475569" class="mono">PGA=1x · Single · HW Trig · Bipolar</text>
+            <rect x="292" y="8" width="248" height="190" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="302" y="25" font-size="12.5" font-weight="700" fill="#0F2942">双 ADC 同步采样内核</text>
+            <rect x="432" y="12" width="100" height="18" rx="4" fill="#F1F5F9" stroke="#CBD5E1"></rect>
+            <text x="482" y="24.5" font-size="10" font-weight="700" text-anchor="middle" fill="#0F2942">VREF 2.5V · 10SPS</text>
+            <text x="416" y="40" font-size="10.5" font-weight="600" text-anchor="middle" fill="#475569" class="mono">PGA=1x · Single · HW Trig · Bipolar</text>
 
             <!-- ADC0 主 ADC -->
-            <rect id="card-adc0" x="302" y="46" width="228" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.6" />
+            <rect id="card-adc0" x="302" y="46" width="228" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"></rect>
             <text x="311" y="63" font-size="12" font-weight="700" fill="#065F46">ADC0 [SIMU=1 主]</text>
-            <rect x="454" y="51" width="68" height="18" rx="4" fill="#D1FAE5" stroke="#059669" />
-            <text x="488" y="64" font-size="11" font-weight="700" text-anchor="middle" fill="#065F46">CFG_0 LOCK</text>
+            <rect x="454" y="51" width="68" height="18" rx="4" fill="#D1FAE5" stroke="#059669"></rect>
+            <text x="488" y="63.5" font-size="10" font-weight="700" text-anchor="middle" fill="#065F46">CFG_0 LOCK</text>
             <text x="311" y="81" font-size="11" font-weight="600" fill="#1E293B" class="mono">AIN4(+) - AVSS(-) [组3]</text>
-            <text x="311" y="96" font-size="11" font-weight="600" fill="#047857" class="mono">FILTER_0 建立 ≥300,000µs</text>
+            <text x="311" y="96" font-size="10.5" font-weight="600" fill="#047857" class="mono">FILTER_0 建立 ≥300,000µs</text>
 
             <!-- SIMU 同步标志 -->
-            <rect x="364" y="106" width="112" height="17" rx="4" fill="#ECFDF5" stroke="#A7F3D0" />
-            <text x="420" y="119" font-size="11" font-weight="700" text-anchor="middle" fill="#047857">SIMU=1 同步跟随</text>
+            <rect x="364" y="106" width="112" height="17" rx="4" fill="#ECFDF5" stroke="#A7F3D0"></rect>
+            <text x="420" y="118" font-size="10.5" font-weight="700" text-anchor="middle" fill="#047857">SIMU=1 同步跟随</text>
 
             <!-- ADC1 从 ADC -->
-            <rect id="card-adc1" x="302" y="126" width="228" height="64" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6" />
+            <rect id="card-adc1" x="302" y="126" width="228" height="64" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"></rect>
             <text x="311" y="143" font-size="12" font-weight="700" fill="#0F2942">ADC1 [从同步]</text>
-            <rect id="adc1-pill" x="434" y="131" width="88" height="19" rx="4" fill="#DBEAFE" stroke="#2563EB" />
-            <text id="adc1-pill-txt" x="478" y="145" font-size="11" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">AIN0-AIN1</text>
+            <rect id="adc1-pill" x="434" y="131" width="88" height="19" rx="4" fill="#DBEAFE" stroke="#2563EB"></rect>
+            <text id="adc1-pill-txt" x="478" y="144" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">AIN0-AIN1</text>
             <text id="adc1-cfg-txt" x="311" y="162" font-size="11" font-weight="600" fill="#1E293B" class="mono">CHANNEL_CFG_1 (组1激活)</text>
-            <text x="311" y="179" font-size="11" font-weight="600" fill="#475569" class="mono">FILTER_1 建立 ≥300,000µs</text>
+            <text x="311" y="179" font-size="10.5" font-weight="600" fill="#475569" class="mono">FILTER_1 建立 ≥300,000µs</text>
           </g>
 
           <!-- Box B2: DMA0 结果搬运链 -->
           <g id="box-dma0">
-            <rect id="card-dma0" x="292" y="210" width="248" height="132" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="302" y="227" font-size="12" font-weight="700" fill="#0F2942">DMA0 结果搬运链</text>
-            <rect x="424" y="214" width="108" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D" />
-            <text x="478" y="227" font-size="11" font-weight="700" text-anchor="middle" fill="#92400E" class="mono">DMAMUX←ADC0</text>
+            <rect id="card-dma0" x="292" y="210" width="248" height="132" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="302" y="227" font-size="12.5" font-weight="700" fill="#0F2942">DMA0 结果搬运链</text>
+            <rect x="424" y="214" width="108" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D"></rect>
+            <text x="478" y="226.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400E" class="mono">DMAMUX←ADC0</text>
 
-            <text x="302" y="246" font-size="11" font-weight="600" fill="#334155" class="mono">Interval 16B×2 · Factor=3 (跳48B)</text>
-            <text x="302" y="263" font-size="11" font-weight="600" fill="#475569" class="mono">0x10 IO_CTRL → 0x40 LO_COMP (32B)</text>
+            <text x="302" y="246" font-size="10.5" font-weight="600" fill="#334155" class="mono">Interval 16B×2 · Factor=3 (跳48B)</text>
+            <text x="302" y="263" font-size="10.5" font-weight="600" fill="#475569" class="mono">0x10 IO_CTRL → 0x40 LO_COMP (32B)</text>
 
             <!-- 4x TCD 环链 -->
-            <rect id="dma0-tcd0" x="300" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="dma0-tcd0" x="300" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="327" y="288" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942" class="mono">TCD0</text>
-            <text x="327" y="303" font-size="11" font-weight="600" text-anchor="middle" fill="#475569" class="mono">A.S1</text>
+            <text x="327" y="303" font-size="10.5" font-weight="600" text-anchor="middle" fill="#475569" class="mono">A.S1</text>
 
-            <rect id="dma0-tcd1" x="359" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="dma0-tcd1" x="359" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="386" y="288" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942" class="mono">TCD1*</text>
-            <text x="386" y="303" font-size="11" font-weight="600" text-anchor="middle" fill="#DC2626" class="mono">A.S2</text>
+            <text x="386" y="303" font-size="10.5" font-weight="600" text-anchor="middle" fill="#DC2626" class="mono">A.S2</text>
 
-            <rect id="dma0-tcd2" x="418" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="dma0-tcd2" x="418" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="445" y="288" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942" class="mono">TCD2</text>
-            <text x="445" y="303" font-size="11" font-weight="600" text-anchor="middle" fill="#475569" class="mono">B.S1</text>
+            <text x="445" y="303" font-size="10.5" font-weight="600" text-anchor="middle" fill="#475569" class="mono">B.S1</text>
 
-            <rect id="dma0-tcd3" x="477" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="dma0-tcd3" x="477" y="272" width="54" height="40" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="504" y="288" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942" class="mono">TCD3*</text>
-            <text x="504" y="303" font-size="11" font-weight="600" text-anchor="middle" fill="#DC2626" class="mono">B.S2</text>
+            <text x="504" y="303" font-size="10.5" font-weight="600" text-anchor="middle" fill="#DC2626" class="mono">B.S2</text>
 
-            <text x="416" y="331" font-size="11" font-weight="700" text-anchor="middle" fill="#B45309" class="mono">Chaining: MAJORELINK → DMA1 (*INT_Major)</text>
+            <text x="416" y="331" font-size="10" font-weight="700" text-anchor="middle" fill="#B45309" class="mono">Chaining: MAJORELINK → DMA1 (*INT_Major)</text>
           </g>
 
           <!-- Box B3: DMA1 脚本切换链 -->
           <g id="box-dma1">
-            <rect id="card-dma1" x="292" y="354" width="248" height="128" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="302" y="371" font-size="12" font-weight="700" fill="#0F2942">DMA1 脚本切换链</text>
-            <rect x="430" y="358" width="102" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D" />
-            <text x="481" y="371" font-size="11" font-weight="700" text-anchor="middle" fill="#92400E" class="mono">4B×2 成对自启</text>
+            <rect id="card-dma1" x="292" y="354" width="248" height="128" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="302" y="371" font-size="12.5" font-weight="700" fill="#0F2942">DMA1 脚本切换链</text>
+            <rect x="430" y="358" width="102" height="18" rx="4" fill="#FFFBEB" stroke="#FCD34D"></rect>
+            <text x="481" y="370.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400E" class="mono">4B×2 成对自启</text>
 
-            <text x="302" y="389" font-size="11" font-weight="600" fill="#334155" class="mono">AFE_StepScript_t[2] (__ALIGN 32)</text>
+            <text x="302" y="389" font-size="10.5" font-weight="600" fill="#334155" class="mono">AFE_StepScript_t[2] (__ALIGN 32)</text>
 
-            <rect id="dma1-pair1" x="300" y="396" width="112" height="58" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="dma1-pair1" x="300" y="396" width="112" height="58" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="356" y="412" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942" class="mono">TCD0 → TCD1</text>
-            <text x="356" y="427" font-size="11" font-weight="600" text-anchor="middle" fill="#B45309" class="mono">Auto_Start=1</text>
-            <text x="356" y="444" font-size="11" font-weight="600" text-anchor="middle" fill="#7C3AED">切Step2: AIN5/7-8</text>
+            <text x="356" y="427" font-size="10.5" font-weight="600" text-anchor="middle" fill="#B45309" class="mono">Auto_Start=1</text>
+            <text x="356" y="444" font-size="10" font-weight="600" text-anchor="middle" fill="#7C3AED">切Step2: AIN5/7-8</text>
 
-            <rect id="dma1-pair2" x="420" y="396" width="112" height="58" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="dma1-pair2" x="420" y="396" width="112" height="58" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="476" y="412" font-size="11" font-weight="700" text-anchor="middle" fill="#0F2942" class="mono">TCD2 → TCD3</text>
-            <text x="476" y="427" font-size="11" font-weight="600" text-anchor="middle" fill="#B45309" class="mono">Auto_Start=1</text>
-            <text x="476" y="444" font-size="11" font-weight="600" text-anchor="middle" fill="#2563EB">切Step1: AIN2/0-1</text>
+            <text x="476" y="427" font-size="10.5" font-weight="600" text-anchor="middle" fill="#B45309" class="mono">Auto_Start=1</text>
+            <text x="476" y="444" font-size="10" font-weight="600" text-anchor="middle" fill="#2563EB">切Step1: AIN2/0-1</text>
 
-            <text x="416" y="473" font-size="11" font-weight="700" text-anchor="middle" fill="#92400E">切采分离: 写后不写START · 等下拍TRGO</text>
+            <text x="416" y="473" font-size="10.5" font-weight="700" text-anchor="middle" fill="#92400E">切采分离: 写后不写START · 等下拍TRGO</text>
           </g>
 
           <!-- ================= 3. 右侧列: 乒乓缓存 + CPU IRQ + UART0 ================= -->
           <!-- Box C1: 128B 对齐乒乓缓存 -->
           <g id="box-buf">
-            <rect x="560" y="8" width="230" height="222" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="570" y="25" font-size="12" font-weight="700" fill="#0F2942" class="mono">g_afeFrameBuffer</text>
-            <rect x="700" y="12" width="82" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE" />
-            <text x="741" y="25" font-size="11" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">ALIGN(128)</text>
+            <rect x="560" y="8" width="230" height="222" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="570" y="25" font-size="12.5" font-weight="700" fill="#0F2942" class="mono">g_afeFrameBuffer</text>
+            <rect x="700" y="12" width="82" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE"></rect>
+            <text x="741" y="24.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1E40AF" class="mono">ALIGN(128)</text>
 
             <!-- 4 个 32B 内存槽位 -->
-            <rect id="slot-a1" x="568" y="40" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="slot-a1" x="568" y="40" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="576" y="56" font-size="11.5" font-weight="700" fill="#0F2942" class="mono">0x00 frameA.step1</text>
-            <text id="slot-a1-sub" x="576" y="72" font-size="11" font-weight="600" fill="#475569">32B (组1+3) · 无IRQ</text>
+            <text id="slot-a1-sub" x="576" y="72" font-size="10.5" font-weight="600" fill="#475569">32B (组1+3) · 无IRQ</text>
 
-            <rect id="slot-a2" x="568" y="84" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="slot-a2" x="568" y="84" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="576" y="100" font-size="11.5" font-weight="700" fill="#0F2942" class="mono">0x20 frameA.step2</text>
-            <text id="slot-a2-sub" x="576" y="116" font-size="11" font-weight="600" fill="#DC2626">32B (组2+3) · INT_Major</text>
+            <text id="slot-a2-sub" x="576" y="116" font-size="10.5" font-weight="600" fill="#DC2626">32B (组2+3) · INT_Major</text>
 
-            <rect id="slot-b1" x="568" y="128" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="slot-b1" x="568" y="128" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="576" y="144" font-size="11.5" font-weight="700" fill="#475569" class="mono">0x40 frameB.step1</text>
-            <text x="576" y="160" font-size="11" font-weight="600" fill="#64748B">32B (乒乓交替) · 无IRQ</text>
+            <text id="slot-b1-sub" x="576" y="160" font-size="10.5" font-weight="600" fill="#64748B">32B (乒乓交替) · 无IRQ</text>
 
-            <rect id="slot-b2" x="568" y="172" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3" />
+            <rect id="slot-b2" x="568" y="172" width="214" height="39" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"></rect>
             <text x="576" y="188" font-size="11.5" font-weight="700" fill="#475569" class="mono">0x60 frameB.step2</text>
-            <text x="576" y="204" font-size="11" font-weight="600" fill="#64748B">32B (乒乓交替) · INT_Major</text>
+            <text id="slot-b2-sub" x="576" y="204" font-size="10.5" font-weight="600" fill="#64748B">32B (乒乓交替) · INT_Major</text>
 
-            <text x="675" y="224" font-size="11" font-weight="600" text-anchor="middle" fill="#475569" class="mono">1 Frame = Step1 + Step2 (64B)</text>
+            <text x="675" y="224" font-size="10.5" font-weight="600" text-anchor="middle" fill="#475569" class="mono">1 Frame = Step1 + Step2 (64B)</text>
           </g>
 
           <!-- Box C2: CPU 中断与标志位 -->
           <g id="box-cpu">
-            <rect id="card-cpu" x="560" y="242" width="230" height="124" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="570" y="259" font-size="12" font-weight="700" fill="#0F2942" class="mono">DMA1_CH0_IRQHandler</text>
+            <rect id="card-cpu" x="560" y="242" width="230" height="124" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="570" y="259" font-size="12.5" font-weight="700" fill="#0F2942" class="mono">DMA1_CH0_IRQHandler</text>
 
             <text x="570" y="279" font-size="11" font-weight="600" fill="#334155">清 pending · 判 A/B 帧地址</text>
-            <rect id="flag-ready-box" x="570" y="287" width="210" height="20" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
-            <text id="flag-ready-txt" x="577" y="301" font-size="11" font-weight="600" fill="#475569" class="mono">g_afeFrameReadyFlag = 0</text>
+            <rect id="flag-ready-box" x="570" y="287" width="210" height="20" rx="4" fill="#F8FAFC" stroke="#E2E8F0"></rect>
+            <text id="flag-ready-txt" x="577" y="300.5" font-size="10.5" font-weight="600" fill="#475569" class="mono">g_afeFrameReadyFlag = 0</text>
 
-            <rect id="flag-log-box" x="570" y="311" width="210" height="20" rx="4" fill="#F8FAFC" stroke="#E2E8F0" />
-            <text id="flag-log-txt" x="577" y="325" font-size="11" font-weight="600" fill="#475569" class="mono">g_afeLogRequestFlag = 0</text>
+            <rect id="flag-log-box" x="570" y="311" width="210" height="20" rx="4" fill="#F8FAFC" stroke="#E2E8F0"></rect>
+            <text id="flag-log-txt" x="577" y="324.5" font-size="10.5" font-weight="600" fill="#475569" class="mono">g_afeLogRequestFlag = 0</text>
 
             <!-- LED P0.0 -->
-            <rect id="led-box" x="570" y="336" width="210" height="23" rx="5" fill="#F8FAFC" stroke="#CBD5E1" />
-            <circle id="led-dot" cx="585" cy="347.5" r="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2" />
-            <text id="led-txt" x="598" y="352" font-size="11" font-weight="700" fill="#475569">LED P0.0 等待整帧完成</text>
+            <rect id="led-box" x="570" y="336" width="210" height="23" rx="5" fill="#F8FAFC" stroke="#CBD5E1"></rect>
+            <circle id="led-dot" cx="585" cy="347.5" r="6" fill="#CBD5E1" stroke="#64748B" stroke-width="1.2"></circle>
+            <text id="led-txt" x="598" y="351.5" font-size="11" font-weight="700" fill="#475569">LED P0.0 等待整帧完成</text>
           </g>
 
           <!-- Box C3: 主循环故障监控 & UART0 -->
           <g id="box-uart">
-            <rect id="card-uart" x="560" y="378" width="230" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
-            <text x="570" y="395" font-size="12" font-weight="700" fill="#0F2942">主循环监控 &amp; UART0</text>
-            <text x="570" y="413" font-size="11" font-weight="600" fill="#334155" class="mono">AFE_HandleFaults (DMA/ADC)</text>
-            <text x="570" y="429" font-size="11" font-weight="600" fill="#334155" class="mono">AFE_Log_FormatMillivolts</text>
-            <rect id="uart-pill" x="570" y="437" width="210" height="21" rx="4" fill="#F8FAFC" stroke="#CBD5E1" />
-            <text id="uart-pill-txt" x="675" y="452" font-size="11" font-weight="700" text-anchor="middle" fill="#475569" class="mono">UART0 P0.1/P0.2 115200-8N1</text>
-            <text x="675" y="473" font-size="11" font-weight="600" text-anchor="middle" fill="#047857">ISR 零阻塞 printf · 极低CPU</text>
+            <rect id="card-uart" x="560" y="378" width="230" height="104" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"></rect>
+            <text x="570" y="395" font-size="12.5" font-weight="700" fill="#0F2942">主循环监控 &amp; UART0</text>
+            <text x="570" y="413" font-size="10.5" font-weight="600" fill="#334155" class="mono">AFE_HandleFaults (DMA/ADC)</text>
+            <text x="570" y="429" font-size="10.5" font-weight="600" fill="#334155" class="mono">AFE_Log_FormatMillivolts</text>
+            <rect id="uart-pill" x="570" y="437" width="210" height="21" rx="4" fill="#F8FAFC" stroke="#CBD5E1"></rect>
+            <text id="uart-pill-txt" x="675" y="451" font-size="10.5" font-weight="700" text-anchor="middle" fill="#475569" class="mono">UART0 P0.1/P0.2 115200-8N1</text>
+            <text x="675" y="473" font-size="10.5" font-weight="600" text-anchor="middle" fill="#047857">ISR 零阻塞 printf · 极低CPU</text>
           </g>
 
           <!-- ================= 4. 信号/控制连线路径层 (置顶确保不被框边遮挡) ================= -->
           <!-- TIM2 -> XLINK0 -> ADC0_TRIG -->
-          <path id="w-tim-xlink" d="M 128 61 L 147 61" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
-          <path id="w-xlink-adc0" d="M 254 61 L 299 61" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-tim-xlink" d="M 128 61 L 147 61" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+          <path id="w-xlink-adc0" d="M 254 61 L 299 61" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- 组3 固定模拟线 AIN4-AVSS -> ADC0 (避让并行通道并回缩终点) -->
-          <path id="w-g3-adc0" d="M 232 323 L 274 323 Q 279 323 279 318 L 279 93 Q 279 88 284 88 L 299 88" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-green)" />
+          <path id="w-g3-adc0" d="M 232 323 L 274 323 Q 279 323 279 318 L 279 93 Q 279 88 284 88 L 299 88" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-green)"></path>
 
           <!-- ADC1 动态输入总线 MUX Output -> ADC1 -->
-          <path id="w-ain-adc1" d="M 252 414 L 266 414 Q 271 414 271 409 L 271 169 Q 271 164 276 164 L 299 164" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-ain-adc1" d="M 252 414 L 266 414 Q 271 414 271 409 L 271 169 Q 271 164 276 164 L 299 164" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- ADC0 -> ADC1 SIMU 同步 -->
-          <path id="w-simu" d="M 346 104 L 346 123" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-green)" />
+          <path id="w-simu" d="M 346 104 L 346 123" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-green)"></path>
 
           <!-- ADC0_RDY / DMAMUX_CH0 -> DMA0 -->
-          <path id="w-adc-dma0" d="M 416 198 L 416 207" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-adc-dma0" d="M 416 198 L 416 207" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- DMA0 MAJORELINK -> DMA1 -->
-          <path id="w-majorlink" d="M 416 342 L 416 351" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-majorlink" d="M 416 342 L 416 351" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- DMA1 琥珀色回写控制线: 独立双轨道分离走线，彻底消除重合并精准对齐目标框边 -->
-          <path id="w-dma1-mux" d="M 292 442 L 255 442" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-muted)" />
-          <path id="w-dma1-iexc" d="M 292 430 L 268 430 Q 263 430 263 425 L 263 236 Q 263 231 258 231 L 255 231" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-muted)" />
-          <path id="w-dma1-adc1" d="M 540 398 L 545 398 Q 550 398 550 393 L 550 169 Q 550 164 545 164 L 533 164" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-dma1-mux" d="M 292 442 L 255 442" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+          <path id="w-dma1-iexc" d="M 292 430 L 268 430 Q 263 430 263 425 L 263 236 Q 263 231 258 231 L 255 231" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+          <path id="w-dma1-adc1" d="M 540 398 L 545 398 Q 550 398 550 393 L 550 169 Q 550 164 545 164 L 533 164" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- DMA0 -> g_afeFrameBuffer 乒乓槽位 -->
-          <path id="w-dma0-bufA1" d="M 540 245 L 548 245 Q 552 245 552 241 L 552 65 Q 552 61 556 61 L 565 61" fill="none" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)" />
-          <path id="w-dma0-bufA2" d="M 540 245 L 548 245 Q 552 245 552 241 L 552 109 Q 552 105 556 105 L 565 105" fill="none" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-dma0-bufA1" d="M 540 245 L 548 245 Q 552 245 552 241 L 552 65 Q 552 61 556 61 L 565 61" fill="none" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+          <path id="w-dma0-bufA2" d="M 540 245 L 548 245 Q 552 245 552 241 L 552 109 Q 552 105 556 105 L 565 105" fill="none" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+          <path id="w-dma0-bufB1" d="M 540 245 L 548 245 Q 552 245 552 241 L 552 153 Q 552 149 556 149 L 565 149" fill="none" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
+          <path id="w-dma0-bufB2" d="M 540 245 L 548 245 Q 552 245 552 241 L 552 197 Q 552 193 556 193 L 565 193" fill="none" stroke="#CBD5E1" stroke-width="2.1" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- DMA0 (INT_Major) -> CPU IRQ -->
-          <path id="w-dma0-irq" d="M 540 300 L 557 300" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-dma0-irq" d="M 540 300 L 557 300" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- CPU IRQ -> Main Loop UART0 -->
-          <path id="w-irq-uart" d="M 675 366 L 675 375" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)" />
+          <path id="w-irq-uart" d="M 675 366 L 675 375" fill="none" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arr-muted)"></path>
 
           <!-- ================= 5. 流动发光粒子层 ================= -->
           <g id="particles-layer"></g>
@@ -904,21 +912,21 @@
         </div>
         <svg id="timing-svg" viewBox="0 0 398 158">
           <!-- 背景分区 -->
-          <rect x="62" y="4" width="330" height="120" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+          <rect x="62" y="4" width="330" height="120" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"></rect>
           <!-- Phase 1: 62..178 | Phase 2: 178..228 | Phase 3: 228..344 | Phase 4: 344..392 -->
-          <rect x="62"  y="4" width="116" height="120" fill="#EFF6FF" opacity="0.55" />
-          <rect x="178" y="4" width="50"  height="120" fill="#FFFBEB" opacity="0.75" />
-          <rect x="228" y="4" width="116" height="120" fill="#F5F3FF" opacity="0.55" />
-          <rect x="344" y="4" width="48"  height="120" fill="#FEF2F2" opacity="0.65" />
+          <rect x="62" y="4" width="116" height="120" fill="#EFF6FF" opacity="0.55"></rect>
+          <rect x="178" y="4" width="50" height="120" fill="#FFFBEB" opacity="0.75"></rect>
+          <rect x="228" y="4" width="116" height="120" fill="#F5F3FF" opacity="0.55"></rect>
+          <rect x="344" y="4" width="48" height="120" fill="#FEF2F2" opacity="0.65"></rect>
 
           <!-- 分界虚线 -->
           <g stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 2">
-            <line x1="178" y1="4" x2="178" y2="124" />
-            <line x1="228" y1="4" x2="228" y2="124" />
-            <line x1="344" y1="4" x2="344" y2="124" />
+            <line x1="178" y1="4" x2="178" y2="124"></line>
+            <line x1="228" y1="4" x2="228" y2="124"></line>
+            <line x1="344" y1="4" x2="344" y2="124"></line>
           </g>
 
-          <!-- 左侧通道标签 (>=11px) -->
+          <!-- 左侧通道标签 -->
           <g font-size="11" font-weight="700" fill="#0F2942" text-anchor="end">
             <text x="57" y="23">TIM2</text>
             <text x="57" y="52">ADC0</text>
@@ -927,48 +935,48 @@
           </g>
 
           <!-- 轨道 1: TIM2_TRGO 脉冲 (0ms, 320ms, 640ms) -->
-          <polyline points="62,26 65,26 65,12 70,12 70,26 225,26 225,12 230,12 230,26 387,26 387,12 392,12 392,26" fill="none" stroke="#0F2942" stroke-width="1.8" />
-          <text x="76" y="21" font-size="11" font-weight="600" fill="#1E40AF">TRGO#1 (0ms)</text>
-          <text x="236" y="21" font-size="11" font-weight="600" fill="#5B21B6">TRGO#2 (320ms)</text>
+          <polyline points="62,26 65,26 65,12 70,12 70,26 225,26 225,12 230,12 230,26 387,26 387,12 392,12 392,26" fill="none" stroke="#0F2942" stroke-width="1.8"></polyline>
+          <text x="76" y="21" font-size="10.5" font-weight="600" fill="#1E40AF">TRGO#1 (0ms)</text>
+          <text x="236" y="21" font-size="10.5" font-weight="600" fill="#5B21B6">TRGO#2 (320ms)</text>
 
           <!-- 轨道 2: ADC0 固定组3 (AIN4-AVSS) -->
-          <rect x="66" y="38" width="110" height="18" rx="3" fill="#059669" opacity="0.88" />
-          <text x="121" y="51" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN4-AVSS (S1)</text>
-          <rect x="230" y="38" width="112" height="18" rx="3" fill="#059669" opacity="0.88" />
-          <text x="286" y="51" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN4-AVSS (S2)</text>
+          <rect x="66" y="38" width="110" height="18" rx="3" fill="#059669" opacity="0.88"></rect>
+          <text x="121" y="50.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN4-AVSS (S1)</text>
+          <rect x="230" y="38" width="112" height="18" rx="3" fill="#059669" opacity="0.88"></rect>
+          <text x="286" y="50.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN4-AVSS (S2)</text>
 
           <!-- 轨道 3: ADC1 + IEXC1 交替 -->
-          <rect x="66" y="67" width="110" height="18" rx="3" fill="#2563EB" opacity="0.9" />
-          <text x="121" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN0-1 / AIN2</text>
-          <rect x="230" y="67" width="112" height="18" rx="3" fill="#7C3AED" opacity="0.9" />
-          <text x="286" y="80" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN7-8 / AIN5</text>
+          <rect x="66" y="67" width="110" height="18" rx="3" fill="#2563EB" opacity="0.9"></rect>
+          <text x="121" y="79.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN0-1 / AIN2</text>
+          <rect x="230" y="67" width="112" height="18" rx="3" fill="#7C3AED" opacity="0.9"></rect>
+          <text x="286" y="79.5" font-size="10.5" font-weight="700" text-anchor="middle" fill="#FFFFFF">AIN7-8 / AIN5</text>
 
           <!-- 轨道 4: DMA0 + DMA1 + IRQ (切采分离放大窗) -->
-          <rect x="180" y="96" width="22" height="18" rx="3" fill="#D97706" />
-          <text x="191" y="109" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">D0</text>
-          <rect x="204" y="96" width="22" height="18" rx="3" fill="#B45309" />
-          <text x="215" y="109" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">D1</text>
+          <rect x="180" y="96" width="22" height="18" rx="3" fill="#D97706"></rect>
+          <text x="191" y="108.5" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">D0</text>
+          <rect x="204" y="96" width="22" height="18" rx="3" fill="#B45309"></rect>
+          <text x="215" y="108.5" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">D1</text>
 
-          <rect x="346" y="96" width="15" height="18" rx="2.5" fill="#D97706" />
-          <rect x="362" y="96" width="15" height="18" rx="2.5" fill="#B45309" />
-          <rect x="378" y="96" width="12" height="18" rx="2.5" fill="#DC2626" />
-          <text x="368" y="109" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">IRQ</text>
+          <rect x="346" y="96" width="15" height="18" rx="2.5" fill="#D97706"></rect>
+          <rect x="362" y="96" width="15" height="18" rx="2.5" fill="#B45309"></rect>
+          <rect x="378" y="96" width="12" height="18" rx="2.5" fill="#DC2626"></rect>
+          <text x="368" y="108.5" font-size="10" font-weight="700" text-anchor="middle" fill="#FFFFFF">IRQ</text>
 
-          <!-- X 轴时间刻度 (>=11px) -->
-          <g font-size="11" font-weight="600" fill="#475569" text-anchor="middle" class="mono">
+          <!-- X 轴时间刻度 -->
+          <g font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle" class="mono">
             <text x="64" y="138">0ms</text>
             <text x="178" y="138">300</text>
             <text x="228" y="138">320ms</text>
             <text x="344" y="138">620</text>
             <text x="385" y="138">640</text>
           </g>
-          <text x="227" y="153" font-size="11" font-weight="600" text-anchor="middle" fill="#64748B">切采区(20ms=10µs DMA+10µs建立+19.98ms裕量)非等比放大</text>
+          <text x="227" y="153" font-size="10" font-weight="600" text-anchor="middle" fill="#64748B">切采区(20ms=10µs DMA+10µs建立+19.98ms裕量)非等比放大</text>
 
           <!-- 动态移动时间游标 -->
           <g id="timing-cursor" transform="translate(118, 0)">
-            <line x1="0" y1="4" x2="0" y2="124" stroke="#DC2626" stroke-width="2.2" />
-            <polygon points="-5,1 5,1 0,8" fill="#DC2626" />
-            <circle cx="0" cy="124" r="3" fill="#DC2626" />
+            <line x1="0" y1="4" x2="0" y2="124" stroke="#DC2626" stroke-width="2.2"></line>
+            <polygon points="-5,1 5,1 0,8" fill="#DC2626"></polygon>
+            <circle cx="0" cy="124" r="3" fill="#DC2626"></circle>
           </g>
         </svg>
       </div>
@@ -1063,8 +1071,10 @@
 
     // Phase 1: DMA0 写入 frameA.step1 + MAJORELINK 触发 DMA1 切至 Step 2
     { pathId: "w-adc-dma0",   color: "#D97706", speed: 2.8, offset: 0.0, phases: [1] },
-    { pathId: "w-dma0-bufA1", color: "#2563EB", speed: 2.2, offset: 0.1, phases: [1] },
-    { pathId: "w-dma0-bufA1", color: "#2563EB", speed: 2.2, offset: 0.6, phases: [1] },
+    { pathId: "w-dma0-bufA1", color: "#2563EB", speed: 2.2, offset: 0.1, phases: [1], frame: "A" },
+    { pathId: "w-dma0-bufA1", color: "#2563EB", speed: 2.2, offset: 0.6, phases: [1], frame: "A" },
+    { pathId: "w-dma0-bufB1", color: "#2563EB", speed: 2.2, offset: 0.1, phases: [1], frame: "B" },
+    { pathId: "w-dma0-bufB1", color: "#2563EB", speed: 2.2, offset: 0.6, phases: [1], frame: "B" },
     { pathId: "w-majorlink",  color: "#D97706", speed: 2.8, offset: 0.2, phases: [1] },
     { pathId: "w-dma1-iexc",  color: "#D97706", speed: 2.0, offset: 0.0, phases: [1] },
     { pathId: "w-dma1-iexc",  color: "#D97706", speed: 2.0, offset: 0.5, phases: [1] },
@@ -1082,8 +1092,10 @@
 
     // Phase 3: DMA0 写入 frameA.step2 + IRQ + DMA1 切回 Step 1 + UART0
     { pathId: "w-adc-dma0",   color: "#D97706", speed: 2.8, offset: 0.0, phases: [3] },
-    { pathId: "w-dma0-bufA2", color: "#7C3AED", speed: 2.2, offset: 0.1, phases: [3] },
-    { pathId: "w-dma0-bufA2", color: "#7C3AED", speed: 2.2, offset: 0.6, phases: [3] },
+    { pathId: "w-dma0-bufA2", color: "#7C3AED", speed: 2.2, offset: 0.1, phases: [3], frame: "A" },
+    { pathId: "w-dma0-bufA2", color: "#7C3AED", speed: 2.2, offset: 0.6, phases: [3], frame: "A" },
+    { pathId: "w-dma0-bufB2", color: "#7C3AED", speed: 2.2, offset: 0.1, phases: [3], frame: "B" },
+    { pathId: "w-dma0-bufB2", color: "#7C3AED", speed: 2.2, offset: 0.6, phases: [3], frame: "B" },
     { pathId: "w-majorlink",  color: "#D97706", speed: 2.8, offset: 0.2, phases: [3] },
     { pathId: "w-dma1-iexc",  color: "#D97706", speed: 2.0, offset: 0.0, phases: [3] },
     { pathId: "w-dma1-mux",   color: "#D97706", speed: 2.6, offset: 0.3, phases: [3] },
@@ -1118,32 +1130,26 @@
     return { spec, pathEl, totalLen, g };
   });
 
-  // 路由状态判定: false = Step 1 (AIN2 / AIN0-1), true = Step 2 (AIN5 / AIN7-8)
+  const PHASE_T  = [0, 0.25, 0.50, 0.75, 1];
+  const PHASE_MS = [0, 300, 320, 620, 640];
+  const PHASE_X  = [62, 178, 228, 344, 392];
+  const MUX_SWITCH_FRACTION = 0.28;
+
   function isStep2Active(t) {
-    return t >= 0.32 && t < 0.82;
+    const onT  = PHASE_T[1] + (PHASE_T[2] - PHASE_T[1]) * MUX_SWITCH_FRACTION;
+    const offT = PHASE_T[3] + (PHASE_T[4] - PHASE_T[3]) * MUX_SWITCH_FRACTION;
+    return t >= onT && t < offT;
   }
 
-  // 时序波形游标 X 坐标 & ms 读数
   function getTimingCursor(t) {
-    let x, ms;
-    if (t < 0.25) {
-      const k = t / 0.25;
-      x = lerp(62, 178, k);
-      ms = lerp(0, 300, k);
-    } else if (t < 0.50) {
-      const k = (t - 0.25) / 0.25;
-      x = lerp(178, 228, k);
-      ms = lerp(300, 320, k);
-    } else if (t < 0.75) {
-      const k = (t - 0.50) / 0.25;
-      x = lerp(228, 344, k);
-      ms = lerp(320, 620, k);
-    } else {
-      const k = (t - 0.75) / 0.25;
-      x = lerp(344, 392, k);
-      ms = lerp(620, 640, k);
+    for (let i = 0; i < PHASE_T.length - 1; i++) {
+      const isLastSeg = i === PHASE_T.length - 2;
+      if (t < PHASE_T[i + 1] || isLastSeg) {
+        const k = (t - PHASE_T[i]) / (PHASE_T[i + 1] - PHASE_T[i]);
+        return { x: lerp(PHASE_X[i], PHASE_X[i + 1], k), ms: lerp(PHASE_MS[i], PHASE_MS[i + 1], k) };
+      }
     }
-    return { x, ms };
+    return { x: PHASE_X[0], ms: PHASE_MS[0] };
   }
 
   const MARKER_MAP = {
@@ -1192,6 +1198,14 @@
     el.setAttribute("stroke-width", strokeW || "1.4");
   }
 
+  let currentFrame = "A";
+  const frameCompleted = { A: false, B: false };
+  const FRAME_SLOTS = {
+    A: { tcd0: "dma0-tcd0", tcd1: "dma0-tcd1", slot1: "slot-a1", slot1sub: "slot-a1-sub", slot2: "slot-a2", slot2sub: "slot-a2-sub", buf1Wire: "w-dma0-bufA1", buf2Wire: "w-dma0-bufA2", idx0: 0, idx1: 1, label: "A" },
+    B: { tcd0: "dma0-tcd2", tcd1: "dma0-tcd3", slot1: "slot-b1", slot1sub: "slot-b1-sub", slot2: "slot-b2", slot2sub: "slot-b2-sub", buf1Wire: "w-dma0-bufB1", buf2Wire: "w-dma0-bufB2", idx0: 2, idx1: 3, label: "B" }
+  };
+  function otherFrame(f) { return f === "A" ? "B" : "A"; }
+
   const PHASE_CFG = [
     {
       pill: "阶段 1/4 · Step 1 同步采样 (组1+组3)",
@@ -1200,7 +1214,7 @@
       stepClass: "cur-blue",
       insIdx: 1, insClass: "lit-green",
       regBadge: "Step 1 采样中", regTagClass: "tag-s1",
-      dmaText: "DMA0:TCD0 待命 | DMA1:TCD0 待命",
+      dmaText: (fr) => `DMA0:TCD${fr.idx0} 待命 | DMA1:TCD0 待命`,
       adc1CfgText: "CHANNEL_CFG_1 (组1激活)",
       wires: {
         "w-tim-xlink": "#2563EB",
@@ -1217,12 +1231,12 @@
       stepClass: "cur-amber",
       insIdx: 2, insClass: "lit-amber",
       regBadge: "DMA1 切至 Step2", regTagClass: "tag-dma",
-      dmaText: "DMA0:TCD0→A.S1 | DMA1:TCD0→1(Auto)",
+      dmaText: (fr) => `DMA0:TCD${fr.idx0}→${fr.label}.S1 | DMA1:TCD0→1(Auto)`,
       adc1CfgText: "DMA1 改写 CFG_1 → AIN7-AIN8",
       wires: {
         "w-g3-adc0": "#059669",
         "w-adc-dma0": "#D97706",
-        "w-dma0-bufA1": "#2563EB",
+        "w-dma0-buf1": "#2563EB",
         "w-majorlink": "#D97706",
         "w-dma1-iexc": "#D97706",
         "w-dma1-mux": "#D97706",
@@ -1236,7 +1250,7 @@
       stepClass: "cur-purple",
       insIdx: 0, insClass: "lit-purple",
       regBadge: "Step 2 采样中", regTagClass: "tag-s2",
-      dmaText: "DMA0:TCD1 待命 | DMA1:TCD2 待命",
+      dmaText: (fr) => `DMA0:TCD${fr.idx1} 待命 | DMA1:TCD2 待命`,
       adc1CfgText: "CHANNEL_CFG_1 (组2激活)",
       wires: {
         "w-tim-xlink": "#7C3AED",
@@ -1253,12 +1267,12 @@
       stepClass: "cur-green",
       insIdx: 3, insClass: "lit-green",
       regBadge: "整帧IRQ & 切回S1", regTagClass: "tag-irq",
-      dmaText: "DMA0:TCD1→A.S2(IRQ) | DMA1:TCD2→3",
+      dmaText: (fr) => `DMA0:TCD${fr.idx1}→${fr.label}.S2(IRQ) | DMA1:TCD2→3`,
       adc1CfgText: "DMA1 改写 CFG_1 → AIN0-AIN1",
       wires: {
         "w-g3-adc0": "#059669",
         "w-adc-dma0": "#D97706",
-        "w-dma0-bufA2": "#7C3AED",
+        "w-dma0-buf2": "#7C3AED",
         "w-majorlink": "#D97706",
         "w-dma1-iexc": "#D97706",
         "w-dma1-mux": "#D97706",
@@ -1272,13 +1286,16 @@
   const ALL_WIRES = [
     "w-tim-xlink", "w-xlink-adc0", "w-g3-adc0", "w-ain-adc1", "w-simu",
     "w-adc-dma0", "w-majorlink", "w-dma1-mux", "w-dma1-iexc", "w-dma1-adc1",
-    "w-dma0-bufA1", "w-dma0-bufA2", "w-dma0-irq", "w-irq-uart"
+    "w-dma0-buf1", "w-dma0-buf2", "w-dma0-irq", "w-irq-uart"
   ];
 
-  window.setTimelineProgress = function (rawT) {
+  window.setTimelineProgress = function (rawT, frameOverride) {
     let t = Number(rawT);
     if (!Number.isFinite(t)) t = 0;
     t = ((t % 1) + 1) % 1;
+    if (frameOverride === "A" || frameOverride === "B") currentFrame = frameOverride;
+    const fr = FRAME_SLOTS[currentFrame];
+    const otherFr = FRAME_SLOTS[otherFrame(currentFrame)];
 
     const phaseIdx = Math.min(3, Math.floor(t * 4));
     const cfg = PHASE_CFG[phaseIdx];
@@ -1303,7 +1320,7 @@
 
     // 2. 左图标题胶囊
     const pillEl = document.getElementById("topo-phase-pill");
-    pillEl.textContent = cfg.pill;
+    pillEl.textContent = `${cfg.pill} · 帧${fr.label}`;
     pillEl.style.background = cfg.pillBg;
     pillEl.style.color = cfg.pillColor;
     pillEl.style.borderColor = cfg.pillBorder;
@@ -1351,8 +1368,10 @@
 
     // DMA0 TCD 高亮
     highlightRect("card-dma0", (phaseIdx === 1 || phaseIdx === 3) ? "#FFFBEB" : "#FFFFFF", (phaseIdx === 1 || phaseIdx === 3) ? "#D97706" : "#CBD5E1", (phaseIdx === 1 || phaseIdx === 3) ? "2.0" : "1.5");
-    highlightRect("dma0-tcd0", phaseIdx === 1 ? "#FEF3C7" : "#F8FAFC", phaseIdx === 1 ? "#D97706" : "#CBD5E1", phaseIdx === 1 ? "2.0" : "1.3");
-    highlightRect("dma0-tcd1", phaseIdx === 3 ? "#FEE2E2" : "#F8FAFC", phaseIdx === 3 ? "#DC2626" : "#CBD5E1", phaseIdx === 3 ? "2.0" : "1.3");
+    highlightRect(fr.tcd0, phaseIdx === 1 ? "#FEF3C7" : "#F8FAFC", phaseIdx === 1 ? "#D97706" : "#CBD5E1", phaseIdx === 1 ? "2.0" : "1.3");
+    highlightRect(fr.tcd1, phaseIdx === 3 ? "#FEE2E2" : "#F8FAFC", phaseIdx === 3 ? "#DC2626" : "#CBD5E1", phaseIdx === 3 ? "2.0" : "1.3");
+    highlightRect(otherFr.tcd0, "#F1F5F9", "#CBD5E1", "1.2");
+    highlightRect(otherFr.tcd1, "#F1F5F9", "#CBD5E1", "1.2");
 
     // DMA1 脚本对高亮
     highlightRect("card-dma1", (phaseIdx === 1 || phaseIdx === 3) ? "#FFFBEB" : "#FFFFFF", (phaseIdx === 1 || phaseIdx === 3) ? "#D97706" : "#CBD5E1", (phaseIdx === 1 || phaseIdx === 3) ? "2.0" : "1.5");
@@ -1362,17 +1381,24 @@
     // 6. 乒乓缓存高亮
     const s1Written = phaseIdx >= 1;
     const s2Written = phaseIdx === 3;
-    highlightRect("slot-a1", phaseIdx === 1 ? "#DBEAFE" : (s1Written ? "#EFF6FF" : "#F8FAFC"), s1Written ? "#2563EB" : "#CBD5E1", phaseIdx === 1 ? "2.2" : "1.3");
-    document.getElementById("slot-a1-sub").textContent = phaseIdx === 1 ? "写入中 32B (组1+3) · 无IRQ" : (s1Written ? "已就绪 32B (组1+3) ✓" : "32B (组1+3) · 无IRQ");
+    highlightRect(fr.slot1, phaseIdx === 1 ? "#DBEAFE" : (s1Written ? "#EFF6FF" : "#F8FAFC"), s1Written ? "#2563EB" : "#CBD5E1", phaseIdx === 1 ? "2.2" : "1.3");
+    document.getElementById(fr.slot1sub).textContent = phaseIdx === 1 ? "写入中 32B (组1+3) · 无IRQ" : (s1Written ? "已就绪 32B (组1+3) ✓" : "32B (组1+3) · 无IRQ");
 
-    highlightRect("slot-a2", s2Written ? "#EDE9FE" : "#F8FAFC", s2Written ? "#7C3AED" : "#CBD5E1", s2Written ? "2.2" : "1.3");
-    document.getElementById("slot-a2-sub").textContent = s2Written ? "整帧写完 32B · 触发 INT_Major!" : "32B (组2+3) · INT_Major";
+    highlightRect(fr.slot2, s2Written ? "#EDE9FE" : "#F8FAFC", s2Written ? "#7C3AED" : "#CBD5E1", s2Written ? "2.2" : "1.3");
+    document.getElementById(fr.slot2sub).textContent = s2Written ? "整帧写完 32B · 触发 INT_Major!" : "32B (组2+3) · INT_Major";
+    if (s2Written) frameCompleted[currentFrame] = true;
+
+    const otherReady = frameCompleted[otherFrame(currentFrame)];
+    highlightRect(otherFr.slot1, "#F8FAFC", otherReady ? "#94A3B8" : "#CBD5E1", "1.3");
+    highlightRect(otherFr.slot2, "#F8FAFC", otherReady ? "#94A3B8" : "#CBD5E1", "1.3");
+    document.getElementById(otherFr.slot1sub).textContent = otherReady ? "已就绪, 供CPU读取 ✓" : "32B (乒乓交替) · 无IRQ";
+    document.getElementById(otherFr.slot2sub).textContent = otherReady ? "已就绪, 供CPU读取 ✓" : "32B (乒乓交替) · INT_Major";
 
     // 7. CPU IRQ / LED P0.0 / UART0 仅在阶段4点亮
     const irqOn = phaseIdx === 3;
     highlightRect("card-cpu", irqOn ? "#FEF2F2" : "#FFFFFF", irqOn ? "#DC2626" : "#CBD5E1", irqOn ? "2.0" : "1.5");
     highlightRect("flag-ready-box", irqOn ? "#FEE2E2" : "#F8FAFC", irqOn ? "#DC2626" : "#E2E8F0", "1.2");
-    document.getElementById("flag-ready-txt").textContent = irqOn ? "g_afeFrameReadyFlag = 1  [A帧]" : "g_afeFrameReadyFlag = 0";
+    document.getElementById("flag-ready-txt").textContent = irqOn ? `g_afeFrameReadyFlag = 1  [${fr.label}帧]` : "g_afeFrameReadyFlag = 0";
     document.getElementById("flag-ready-txt").setAttribute("fill", irqOn ? "#991B1B" : "#475569");
 
     highlightRect("flag-log-box", irqOn ? "#FEF3C7" : "#F8FAFC", irqOn ? "#D97706" : "#E2E8F0", "1.2");
@@ -1390,13 +1416,19 @@
     document.getElementById("uart-pill-txt").setAttribute("fill", irqOn ? "#065F46" : "#475569");
 
     // 8. 连线着色
+    setWire(otherFr.buf1Wire, null);
+    setWire(otherFr.buf2Wire, null);
     ALL_WIRES.forEach((wid) => {
-      setWire(wid, cfg.wires[wid], cfg.wires[wid] ? "2.4" : "1.9");
+      const color = cfg.wires[wid];
+      let realId = wid;
+      if (wid === "w-dma0-buf1") realId = fr.buf1Wire;
+      if (wid === "w-dma0-buf2") realId = fr.buf2Wire;
+      setWire(realId, color, color ? "2.4" : "1.9");
     });
 
     // 9. 沿路径发光粒子
     particleNodes.forEach(({ spec, pathEl, totalLen, g }) => {
-      if (!spec.phases.includes(phaseIdx)) {
+      if (!spec.phases.includes(phaseIdx) || (spec.frame && spec.frame !== currentFrame)) {
         g.setAttribute("opacity", "0");
         return;
       }
@@ -1424,7 +1456,7 @@
     document.getElementById("reg-tag-adc1").textContent = isStep2Target ? "组2" : "组1";
     document.getElementById("reg-tag-adc1").className = `tag-chip ${isStep2Target ? "tag-s2" : "tag-s1"}`;
 
-    document.getElementById("reg-val-dma").textContent = cfg.dmaText;
+    document.getElementById("reg-val-dma").textContent = cfg.dmaText(fr);
 
     // 11. 右中：640ms 时序波形游标
     const cur = getTimingCursor(t);
@@ -1441,10 +1473,8 @@
     }
   };
 
-  // 默认首帧渲染
   window.setTimelineProgress(0);
 
-  // 普通交互模式: 12 秒无缝循环播放
   let playing = !isRecord;
   let currentT = 0;
   let lastTs = null;
@@ -1453,11 +1483,21 @@
   function tick(ts) {
     if (!playing || isRecord) return;
     if (lastTs !== null) {
+      const prevT = currentT;
       currentT = (currentT + (ts - lastTs) / DURATION_MS) % 1;
+      if (currentT < prevT) {
+        currentFrame = otherFrame(currentFrame);
+        updateFrameButton();
+      }
       window.setTimelineProgress(currentT);
     }
     lastTs = ts;
     requestAnimationFrame(tick);
+  }
+
+  function updateFrameButton() {
+    const btn = document.getElementById("btn-frame");
+    if (btn) btn.textContent = `当前写入: 帧${currentFrame}`;
   }
 
   window.togglePlay = function () {
@@ -1474,6 +1514,12 @@
     if (isRecord) return;
     const keyTs = [0.12, 0.38, 0.62, 0.88];
     currentT = keyTs[idx] ?? 0.12;
+    window.setTimelineProgress(currentT);
+  };
+
+  window.toggleFrame = function () {
+    currentFrame = otherFrame(currentFrame);
+    updateFrameButton();
     window.setTimelineProgress(currentT);
   };
 
