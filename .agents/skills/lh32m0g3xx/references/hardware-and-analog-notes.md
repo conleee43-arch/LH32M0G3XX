@@ -24,7 +24,8 @@
 3. **IEXC 激励电流源引脚限制**：`IEXC_CHANNEL_t` 仅支持 **`AIN2, AIN3, AIN4, AIN5, AIN7, AIN8, AIN10, AIN11`**（`AIN0/1/6/9` 不支持）。`EXC_CURRENT_DUAL` 将 SRC0+SRC1 并联到同一引脚（最高 2000uA）。
 4. **RTD 比例测量（推荐工程法）**：参考 `High_REF3WRTD` / `2CH3WRTD`，激励电流经 `Rref` 回 `AGND` 产生 `REFP-REFN`，`ReferenceSelect = ADC_REF_REFP_to_REFN`，`Reference = Rref_Ohms`（以欧姆为单位，抵消 IDAC 温漂）；每次切换激励引脚斩波后必须等待外部 RC 建立时间再发起单次转换。
 5. **基准源与换算口径核对（高风险）**：`LHL_REF_Init()`（内部 `1.25V/2.048V/2.5V/4.096V`）、外部参考（`EXTREFP-EXTREFN`）与 RTD 比例参考三者选型必须先与原理图确认；`ReferenceSelect` 与 `ADC_InitTypeDef.Reference` 须与板级实际基准严格一致（测温 `LHL_ADC_GetTemperature()` 须传 **mV** 如 `2500.0f`；`LHL_ADC_GetVoltage()` 返回值与 `Reference` 同单位，按伏换算填 **V** 如 `2.5f`、与测温不可共用同一数值；比例基准传 `Rref` 欧姆值），配错或单位混用会导致全部读数系统性偏差。
-6. **回流路径物理隔离**：IEXC 激励电流经传感器和参考电阻回片外 **`AGND`**；DAC 4-20mA 电流环回流走 **`Loop- / LOOPN`**，两者在 PCB 上严禁混接。
+6. **内部参考 `ReferenceSelect` 与 `REFN` 接地硬约束**：启用片上内部参考（`LHL_REF_Init()`）时，若 `ReferenceSelect = ADC_REF_REFP_to_REFN`，板级硬件 **`REFN` 引脚必须接 `AGND`**；若硬件未接或无法将 `REFN` 接 `AGND`，必须改配为 **`ADC_REF_REFP_to_AVSS`**。否则 ADC 采集值会持续饱和在满量程（等于参考源电压），仅信号短接时为 `0`，输入其他任意信号均为满值。
+7. **回流路径物理隔离**：IEXC 激励电流经传感器和参考电阻回片外 **`AGND`**；DAC 4-20mA 电流环回流走 **`Loop- / LOOPN`**，两者在 PCB 上严禁混接。
 
 ---
 

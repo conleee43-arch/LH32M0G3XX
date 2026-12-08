@@ -84,6 +84,7 @@
 | **刚启动就触发 HardFault** | 1. 新芯片直接调 `LHL_EEPROM_Init()`；2. Flash 写入未 4 字节对齐；3. 访问未开启时钟的 `pMACL` 或引用过期 `ADDR_MACL_*` |
 | **调用 `LHL_Delay()` 死循环卡死** | 未调用 `LHL_SysTick_Init()`，或 `SysTick_Handler()` 未调用 `LHL_IncTick()`，或在中断上下文中调用 `LHL_Delay()` |
 | **片温传感器读出 `-272°C`** | `ADC_InitTypeDef.Reference` 误填了 `2.5f`（V）而非 `2500.0f`（mV），或未用 `ADC_1` + `GAIN_1` + `BIPOLAR` |
+| **ADC 测量值一直满量程（等于参考源电压），仅短接输入为 `0`，输入其他任意信号均满值** | 使用内部参考时 `ReferenceSelect` 设为 `ADC_REF_REFP_to_REFN` 但板级 `REFN` 引脚未接 `AGND`；确认硬件将 `REFN` 接 `AGND`，或将 `ReferenceSelect` 改为 `ADC_REF_REFP_to_AVSS` |
 | **辅助模拟控制（IEXC/Bias/Temp/Burnout）完全无效** | 在 `LHL_REF_Init()` / `LHL_ADC_Init()` 之前调用，此时 `RCC_APB2ENR_AFEEN_Msk` 尚未开启 |
 | **`printf` 无任何输出** | 1. 误用 `USE_LHL_PRINTF`（应为 `LHL_UART_PRINTF`）；2. Keil 未勾选 `Use MicroLIB`；3. 波特率不满足 `< PCLKx / 16` |
 | **RS485 发送最后 1~2 字节丢失/乱码** | 只判断了 `TXE`/`THRE` 就拉低 DE/RE，必须轮询等待 `LHL_UART_GetFlag(pUARTx, UART_FLAG_TEMT) == SET` |
